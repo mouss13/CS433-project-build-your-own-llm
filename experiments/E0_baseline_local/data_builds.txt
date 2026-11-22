@@ -1,0 +1,11 @@
+pretrain fineweb: train 4,182,360 | val 2,000 | duplicates 4,070 | contaminated 0 | fingerprint 3ffcc40e161c
+rl gsm8k: train 7,098 | val 373 | duplicates 0 | contaminated 2 | fingerprint e03f6abf66c5
+rl mbpp: train 420 | val 22 | duplicates 0 | contaminated 32 | fingerprint 8261ef1acc2f
+rl tinygsm: train 50,000 | val 500 | duplicates 17,197 | contaminated 55 | fingerprint 063b14ebd412
+sft gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+sft magicoder: train 37,784 | val 500 | duplicates 0 | contaminated 0 | fingerprint bd343186f6f0
+sft mbpp: train 446 | val 23 | duplicates 0 | contaminated 5 | fingerprint b141a30b4cec
+sft metamathqa: train 233,209 | val 500 | duplicates 6,291 | contaminated 0 | fingerprint 1fdb072cdec5
+sft smoltalk: train 46,000 | val 500 | duplicates 129 | contaminated 5 | fingerprint 68317451f44f
+sft tinygsm: train 21,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint 43de51a8a38a
+sft tinygsm_all: train 679,132 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint f7253d358440

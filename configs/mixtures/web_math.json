@@ -1,0 +1,7 @@
+{
+  "comment": "Phase B2 (experiments/PLAN.md): web text plus 30% educational math pages. Weights are token proportions.",
+  "sources": {
+    "fineweb": 0.7,
+    "finemath": 0.3
+  }
+}

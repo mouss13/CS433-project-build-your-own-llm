@@ -1,0 +1,7 @@
+{
+  "comment": "Phase B3 (experiments/PLAN.md): web text plus 20% Python files. Weights are token proportions.",
+  "sources": {
+    "fineweb": 0.8,
+    "codeparrot": 0.2
+  }
+}

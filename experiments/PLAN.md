@@ -1,0 +1,137 @@
+# Experiment plan
+
+Deadline: **17 Dec 2026**. The grading (PDF §8) gives 30 points to methodology and 15 to analysis, as much as the
+score itself (30). So the plan studies two levers with controlled, small-scale ablations first. Only then does it spend
+the budget on one large run. Every run goes into [`LOG.md`](LOG.md): the report must give the total exploration compute.
+
+Costs below come from `python -m scripts.plan_budget` (the course's calculator; B = 3e18 FLOPs). A100 times assume
+the baseline's utilization, so small models will take somewhat longer.
+
+## Where we start: E0, the baseline reproduced
+
+Details: [`E0_baseline_local/`](E0_baseline_local/).
+
+- **Scores:** 5.35 at the final SFT checkpoint and 6.05 at its best (step 75). The README reports 8.87 for one run
+  and 5.95 for another, so we are within the run-to-run spread.
+- **Arithmetic, 0.5%:** the model calls the calculator on 1% of bare "What is A op B?" questions, against 92% of
+  GSM8K problems. 58% of its answers copy a number from the question, and 40% loop until the 512-token limit.
+- **GSM8K easy, 2.7%:** the format is learned (calculator calls, a `####` line on 87% of answers), but the reasoning
+  is wrong.
+- **Python math, 16%:** always defines `solution()`, and 93% of programs are valid Python, but the logic is wrong.
+- **MBPP easy, 2.2%:** only 68% of programs are valid Python.
+- **SFT data:** 75% of the SFT tokens are SmolTalk chat, while the score is entirely math and code.
+- **Noise:** one problem moves the final score by 0.13–0.27 points. A gap under about 1 point is a handful of
+  problems.
+
+## Lever 1: post-training data (Phase A, cheap)
+
+- **Base model:** one d12 base checkpoint for every run, either E0's or the cluster rebuild of `runs/baseline.sh`.
+- **Script:** [`runs/sft_sweep.sh`](../runs/sft_sweep.sh). It runs SFT, then the official evaluation with saved
+  outputs, then [`analysis/error_analysis.py`](../analysis/error_analysis.py).
+- **Design:** A3 is the reference, and A4–A7 each change it in exactly one way.
+
+| ID | Variant | SFT mixture | Hypothesis | ≈ steps | ≈ C_SFT (of B) |
+|---|---|---|---|---|---|
+| A1 | base_rerun | gsm8k:4, mbpp:8, tinygsm:1, smoltalk:1 | the baseline mixture again: measures run-to-run noise | 85 | 3.4e16 (1.15%) |
+| A2 | no_chat | gsm8k:4, mbpp:8, tinygsm:1 | general chat does not help the math and code scores | 21 | 0.9e16 (0.3%) |
+| A3 | less_chat | A2 + smoltalk:0.25 | a quarter of the chat is enough to keep the answer format | 37 | 1.5e16 (0.5%) |
+| A4 | gsm8k_x8 | A3 with gsm8k:8 | more calculator-annotated problems spread calculator use to bare arithmetic | 47 | 1.9e16 (0.6%) |
+| A5 | metamath | A3 + metamathqa:1 | more math reasoning data lifts gsm8k_easy | 140 | 5.7e16 (1.9%) |
+| A6 | tinygsm_more | A3 with tinygsm_all:0.15 instead of tinygsm | five times more python_math-style data lifts python_math | 75 | 3.0e16 (1.0%) |
+| A7 | magicoder | A3 + magicoder:1 | general Python instruction data lifts mbpp_easy | 87 | 3.5e16 (1.2%) |
+| A8 | math_code_all | A4 + A5 + A6 + A7 together | the gains add up | 240 | 9.7e16 (3.2%) |
+| A9 | RL on the best of A1–A8 | `runs/rl_test.sh`, 1e7 math + 1e7 code tokens | RL rewards correct final answers and lifts both families | – | 2.1e16 (0.7%) |
+
+- **Step counts:** SFT makes one pass over its mixture. These counts are estimated from the measured token counts:
+  43.7M tokens for the baseline mixture; 164M for all of TinyGSM; 52.8M for MetaMathQA; 25.8M for Magicoder.
+- **Length confound:** because each SFT run is one pass over its own mixture, the variants also differ in length.
+  `--num-iterations` can shorten a run to match another, but not lengthen it.
+- **Metrics:** besides the 4 accuracies, track the calculator rate on arithmetic, the loop rate and the
+  valid-Python rate (from the error analysis).
+
+## Lever 2: pretraining data mixture (Phase B, small scale)
+
+- **Setup:** d8 proxies at 12 tokens/param (1,920 steps × 256 × 1,024 tokens = 5.0e8 tokens; 1.5e17 FLOPs = 5.1% of B;
+  ≈ 0.3 A100-hour each), then the same SFT. Script: [`runs/proxy_pretrain.sh`](../runs/proxy_pretrain.sh).
+  `DEPTH=6` costs a third of that (4.7e16, 1.6% of B).
+- **Data:** the mixtures use the sources of [`configs/data/team.json`](../configs/data/team.json).
+
+| ID | Mixture | Tokens | Hypothesis |
+|---|---|---|---|
+| B1 | `configs/mixtures/baseline.json` | 100% FineWeb | reference |
+| B2 | `configs/mixtures/web_math.json` | 70% FineWeb, 30% FineMath | math pages improve the math subsets |
+| B3 | `configs/mixtures/web_code.json` | 80% FineWeb, 20% CodeParrot | Python files improve the code subsets |
+| B4 | `configs/mixtures/web_math_code.json` | 50 / 30 / 20 | both domains together beat either alone |
+
+**How to compare at this size:** accuracy will be close to zero and noisy, so also compare the SFT validation bpb at
+the end of each SFT log. Every mixture gets the same SFT data, so that number is directly comparable. Then confirm the
+winner one size up before the final run.
+
+## Phase C: the final run
+
+Model size against tokens when the whole budget goes to pretraining (`plan_budget --sweep`):
+
+| Depth | Scaling params | Pretraining tokens for all of B | Tokens/param |
+|---|---|---|---|
+| d10 | 70.1M | 5.96e9 | 85.0 |
+| d12 | 110.1M | 3.83e9 | 34.8 |
+| d14 | 164.2M | 2.59e9 | 15.8 |
+| d16 | 234.9M | 1.82e9 | 7.7 |
+
+**Candidates:**
+- d14 at 12 tokens/param: 2.30e18 = 76.6% of B with SFT, ≈ 3.7 A100-hours.
+- d14 or d12 with `--fill`: 100% of B, ≈ 4.8 A100-hours.
+
+Leave room for SFT and RL: A8 and A9 together cost about 4% of B.
+
+**How we decide:** the data mixture comes from Phase B, and the post-training recipe from Phase A. If hours allow,
+a small iso-FLOP comparison (d6 against d8 at equal FLOPs) informs size versus tokens.
+
+**What gets submitted:** the final pipeline is `runs/experiment.sh`, a copy of `runs/baseline.sh`. The submitted
+model must come from running that script.
+
+## Cluster time estimate
+
+| Phase | Runs | ≈ A100-hours |
+|---|---|---|
+| Data build and tokenizer | CPU job | 0 |
+| Second baseline, `runs/baseline.sh` (also gives the pretraining noise) | 1 | 1.7 |
+| A1–A8: SFT sweep | 8 × (2–9 min SFT + 1 min evaluation + error analysis) | 1 |
+| A9: RL | 1–2 | 1–2 |
+| B1–B4: d8 proxies | 4 × (0.3–0.5 h + SFT + evaluation) | 2 |
+| Confirmation one size up | 2 | 1–2 |
+| Final run, SFT and RL | 1 | 5–6 |
+| **Total** | | **≈ 12–15** |
+
+Compare this total with the team's allocation once the course announces it (Gnoto and Scitas, still TBA).
+
+## First day on the cluster
+
+1. Clone the team repo, run `uv sync --extra gpu`, and point `NANOCHAT_BASE_DIR` at the cluster's scratch disk.
+2. In a CPU job, build the data and the tokenizer:
+   - `python -m scripts.prepare_data --config configs/data/team.json`
+   - `python -m scripts.tok_train`
+   - `python -m scripts.prepare_data --rl`
+3. Get the base model: run `bash runs/baseline.sh` (1.7 A100-hours, and a second baseline sample). The alternative is
+   to upload E0's base checkpoint and tokenizer (about 2 GB from the local machine).
+4. Run `BASE_TAG=d12_baseline bash runs/sft_sweep.sh`, then `runs/rl_test.sh` on the best variant.
+5. Run `bash runs/proxy_pretrain.sh`.
+6. After every run, add a row to `LOG.md`.
+
+## Rules to keep in mind (README §8, PDF)
+
+- Only catalog datasets, built by the standard pipeline.
+- No data of our own: no templated arithmetic, nothing written or rewritten by a model, and no saved outputs of our
+  own models.
+- The validation suite is for evaluation, checkpoint selection and hyperparameters only, never for training.
+- C_total ≤ 3e18 (+5%) for the lineage of the submitted model.
+- Do not modify the fixed files (README §7).
+
+## Before submitting (PDF §5.4)
+
+- `runs/experiment.sh` rebuilds the submitted model from scratch, with no manual steps, and uses `NPROC`.
+- `python -m scripts.evaluate --submission submission/` prints "OK, within budget".
+- `make_submission` prints no data warnings, and the data card notes are filled in.
+- The report has the compute table: C_pretrain, C_SFT and C_RL with their shares of B, C_data, the RL math and code
+  tokens, and the exploration compute.
+- The README has a team section. The commit is tagged.
