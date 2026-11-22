@@ -1,0 +1,14 @@
+       gsm8k:    7,100 conversations | tokens: mean   178, median   166, p95   295, max    492 | over 1025:  0.0% | whole source ~   1.3M tokens =  0.03% of B on a d12
+        mbpp:      446 conversations | tokens: mean   160, median   141, p95   285, max    935 | over 1025:  0.0% | whole source ~   0.1M tokens =  0.00% of B on a d12
+     tinygsm:   21,000 conversations | tokens: mean   243, median   227, p95   385, max    914 | over 1025:  0.0% | whole source ~   5.1M tokens =  0.13% of B on a d12
+    smoltalk:   46,000 conversations | tokens: mean   929, median   902, p95  1467, max  31679 | over 1025: 42.6% | whole source ~  33.0M tokens =  0.85% of B on a d12
+ tinygsm_all:  679,132 conversations | tokens: mean   242, median   227, p95   381, max   1204 | over 1025:  0.0% | whole source ~ 164.2M tokens =  4.24% of B on a d12
+  metamathqa:  233,209 conversations | tokens: mean   226, median   206, p95   402, max    725 | over 1025:  0.0% | whole source ~  52.8M tokens =  1.36% of B on a d12
+   magicoder:   37,784 conversations | tokens: mean   703, median   665, p95  1162, max   3095 | over 1025: 10.0% | whole source ~  25.8M tokens =  0.66% of B on a d12
+
+Baseline SFT mixture gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1, token shares:
+      gsm8k:    5.0M tokens (11.5%)
+       mbpp:    0.6M tokens ( 1.3%)
+    tinygsm:    5.1M tokens (11.7%)
+   smoltalk:   33.0M tokens (75.5%)
+  total 43.7M tokens -> at least 83 steps of 512 x 1024 tokens (packing adds some padding); the README's baseline SFT ran 85 steps

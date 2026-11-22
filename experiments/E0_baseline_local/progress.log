@@ -1,0 +1,25 @@
+[2026-11-22 00:54:14] job started (pid 389); C: free: 25 GB
+[2026-11-22 00:54:14] 0/6 shared raw/ with the smoke test
+[2026-11-22 00:54:14] 0/6 shared task_data/ with the smoke test
+[2026-11-22 00:54:14] 1/6 data: configs/data/baseline.json (downloads ~9.5 GB: 4 FineWeb files + SmolTalk)
+[2026-11-22 02:21:58]     pretrain            fineweb: train 4,182,360 | val 2,000 | duplicates 4,070 | contaminated 0 | fingerprint 3ffcc40e161c
+[2026-11-22 02:21:58]     sft              gsm8k: train 7,100 | val 373 | duplicates 0 | contaminated 0 | fingerprint 041b5f20507a
+[2026-11-22 02:21:58]     sft               mbpp: train 446 | val 23 | duplicates 0 | contaminated 5 | fingerprint b141a30b4cec
+[2026-11-22 02:21:58]     sft            tinygsm: train 21,000 | val 500 | duplicates 17,197 | contaminated 1 | fingerprint 43de51a8a38a
+[2026-11-22 02:21:58]     sft           smoltalk: train 46,000 | val 500 | duplicates 129 | contaminated 5 | fingerprint 68317451f44f
+[2026-11-22 02:21:58]     deleted the raw FineWeb downloads; C: free: 16 GB
+[2026-11-22 02:21:58] 2/6 tokenizer: training the official one (2B characters of fineweb)
+[2026-11-22 02:23:02] 3/6 probing the device batch size (d12, real vocabulary, 16 steps each)
+[2026-11-22 02:25:20]     tok/sec: device batch 4 -> 29413 (Peak memory usage: 4626.15MiB), device batch 2 -> 28719: using 4
+[2026-11-22 02:25:20] 4/6 pretraining d12: 2520 steps x 512 x 1024 tokens, device batch 4 ; C: free: 16 GB
+[2026-11-22 02:30:19] side: extra SFT sources built (tinygsm_all, metamathqa, magicoder)
+[2026-11-22 02:31:40] side: RL problems built
+[2026-11-22 02:32:01] side: SFT token statistics in ~/jobs/logs/side_3_sft_token_stats.log
+[2026-11-22 15:14:18]     Minimum validation bpb: 1.015193 | Total training time: 740.24m
+[2026-11-22 15:14:18] 5/6 SFT: mixture gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1, a checkpoint every 25 steps
+[2026-11-22 15:44:13] 6/6 evaluation of every SFT checkpoint
+[2026-11-22 15:49:09]     SFT step 25:  code/mbpp_easy: 0.00% (n=91)| code/python_math: 1.00% (n=200)| math/arithmetic: 3.00% (n=200)| math/gsm8k_easy: 2.72% (n=147)| FINAL SCORE: 1.68
+[2026-11-22 15:53:34]     SFT step 50:  code/mbpp_easy: 0.00% (n=91)| code/python_math: 11.50% (n=200)| math/arithmetic: 4.50% (n=200)| math/gsm8k_easy: 6.12% (n=147)| FINAL SCORE: 5.53
+[2026-11-22 15:58:08]     SFT step 75:  code/mbpp_easy: 1.10% (n=91)| code/python_math: 18.00% (n=200)| math/arithmetic: 1.00% (n=200)| math/gsm8k_easy: 4.08% (n=147)| FINAL SCORE: 6.05
+[2026-11-22 16:02:38]     SFT step 85:  code/mbpp_easy: 2.20% (n=91)| code/python_math: 16.00% (n=200)| math/arithmetic: 0.50% (n=200)| math/gsm8k_easy: 2.72% (n=147)| FINAL SCORE: 5.35
+[2026-11-22 16:02:38] DONE; C: free: 3 GB
