@@ -103,7 +103,9 @@ model must come from running that script.
 | Final run, SFT and RL | 1 | 5–6 |
 | **Total** | | **≈ 12–15** |
 
-Compare this total with the team's allocation once the course announces it (Gnoto and Scitas, still TBA).
+The course gave access to the SCITAS Kuma cluster on 27 Nov: L40S GPUs, up to 4 at once, at no cost to the team. One L40S
+runs at 0.71 of the A100 speed (E1), so multiply the hours above by 1.4 for one GPU, or divide by about 3 with
+four. See [`slurm/README.md`](../slurm/README.md).
 
 ## First day on the cluster
 
