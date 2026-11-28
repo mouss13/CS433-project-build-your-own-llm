@@ -93,6 +93,8 @@ winner one size up before the final run.
 
 **Result of B5 (28 Nov):** with the SFT of A10, B5 scored 21.51, inside the two runs on E2 (19.09 and 21.87). With the passes of A15 and A16 it scored 22.20 and 22.71, at the low end of the runs on E2 (21.62 to 27.04, and 22.72 and 24.45). Its SFT validation bpb is lower (0.2185 against 0.2339 and 0.2341), and its MBPP answers are more often valid Python (84% against 64% to 78%). With one run per recipe on B5 and up to 5.4 points between two runs of one recipe on E2, the score does not separate the two mixtures. The mixture of the final run is still open. See [`B_pretrain_mixtures/`](B_pretrain_mixtures/).
 
+**Repeats on both bases (submitted 29 Nov):** A25–A30 run the recipe of A15 three more times on each d12 base: the SFT of A10, then the calculator pass at the default learning rate ([`slurm/round5.sh`](../slurm/round5.sh)). With the runs already made, E2 then has five first passes and B5 has four, each followed by the calculator pass, so the two pretraining mixtures are compared on the mean and the spread of several runs instead of one run against a few. Cost: 9.94e+16 FLOPs per repeat, 5.96e+17 for the six. If no difference of several points shows, the mixture is chosen on the SFT validation loss.
+
 ## Phase C: the final run
 
 Model size against tokens when the whole budget goes to pretraining (`plan_budget --sweep`):

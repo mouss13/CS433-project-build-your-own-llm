@@ -32,6 +32,9 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 # Round 4 (A19-A24): A19 and A20 run the calculator pass at learning rates between A16 and A15. A21-A24 are
 #    repeats that measure the run-to-run noise: A10 again (A21), the passes of A15 and A16 on that repeat
 #    (A22, A23), and the pass of A15 again on the first A10 checkpoint (A24).
+# Round 5 (A25-A30): three more repeats of the recipe of A15: the SFT of A10 (A25, A27, A29), each followed by
+#    the calculator pass (A26, A28, A30). Run on d12_baseline and on d12_web_math_code (BASE_TAG), to compare
+#    the two base models on several runs each.
 VARIANTS=(
   "A1|base_rerun|gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1|the baseline mixture again: run-to-run noise"
   "A2|no_chat|gsm8k:4,mbpp:8,tinygsm:1|general chat does not help the math and code scores"
@@ -54,6 +57,12 @@ VARIANTS=(
   "A22|nochat_then_calc_r2|gsm8k:4,mbpp:8,tinygsm:1|repeat of A15 on the repeat of A10: noise of the whole recipe|all_no_chat_r2"
   "A23|nochat_then_calc_lowlr_r2|gsm8k:4,mbpp:8,tinygsm:1|repeat of A16 on the repeat of A10|all_no_chat_r2|--init-lr-frac=0.2"
   "A24|nochat_then_calc_r3|gsm8k:4,mbpp:8,tinygsm:1|repeat of A15 on the same A10 checkpoint: noise of the pass alone|all_no_chat"
+  "A25|all_no_chat_r3|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|repeat of A10: one more first pass on this base model"
+  "A26|r3_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the pass of A15 on A25: one more run of the whole recipe|all_no_chat_r3"
+  "A27|all_no_chat_r4|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|repeat of A10: one more first pass on this base model"
+  "A28|r4_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the pass of A15 on A27: one more run of the whole recipe|all_no_chat_r4"
+  "A29|all_no_chat_r5|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|repeat of A10: one more first pass on this base model"
+  "A30|r5_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the pass of A15 on A29: one more run of the whole recipe|all_no_chat_r5"
 )
 
 for v in "${VARIANTS[@]}"; do
