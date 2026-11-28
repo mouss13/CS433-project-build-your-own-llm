@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 21:59:45,928 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 21:59:45,929 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_nochat_then_calc_lr06 with step 21
+2026-11-28 21:59:46,287 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_baseline/A20-nochat_then_calc_lr06.raw_math.jsonl; same verdict as the official run on 334/347) ===
+arithmetic: n=200 | correct 28.0% | calculator 83.0% (correct when used 32.5%) | '####' 98.0% | no answer 0.5% | copied from question 16.0% | hit 512 tokens 4.5% | looping 5.5% | mean 99 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 719
+      Q: 'What is 126 plus 390?'
+      A: 'The number of additional items purchased is 390+126=<|python_start|>390+126<|python_end|><|output_start|>516<|output_end|>516\nSo, the total cost of the items is 516+203=<|python_start|>516+203<|python_end|><|output_start|>719<|output_end|>719\n#### 719'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: 'We know that 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+gsm8k_easy: n=147 | correct 20.4% | calculator 95.2% (correct when used 20.7%) | '####' 98.0% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 3.4% | looping 4.1% | mean 120 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 144
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the bolts is 16 bolts * $0.03/bolt = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe total cost of the left 12 in the bin $12.48 - $0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0.\nSince David has $12.48 left after buying the bolts, he paid $12.0 x 12 = $<|python_start|>12.0*12<|python_end|><|output_start|>144.0<|output_end|>144.0.\n#### 144'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 160
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "This week, Sally's bank account held $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThis week, Sally has received $620 - $40 = $<|python_start|>620-40<|python_end|><|output_start|>580<|output_end|>580 from her bank account.\nThus, Sally hasheld $580 - $420 = $<|python_start|>580-420<|python_end|><|output_start|>160<|output_end|>160 from her bank account this week.\n#### 160"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 58.2% | defines the required function 95.6% | mean 211 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2): \n\t\tdef test_intersection_nested_lists(list1,list2): \n\t\t\tif (list1[0] == list2): \n\t\t\t\ttest_intersection_nested_lists(list1,list2) \n\t\t\t\tsorted_list1 = list1[0] \n\t\t\t\ttest_intersection_nested_lists(list2,list2): \n\t\t\t\tsorted_list1 = list2[0] \n\t\t\t\ttest_intersection_nested_lists(list2,list2): \n\t\t\t\tsorted_list1 = list2[0] \n\t\t\t\tsorted_list2 = list2[1] \n\t\t\t\ttest_intersection_nested_lists(list1,list2): \n\t\t\t\tsorted_list2 = list1[0] \n\t\t\t\tsorted_list1 = list2[1] \n\t\t\t\ttest_intersection_nested_lists(list1,list2): \n\t\t\t\tsorted_list1 = list1[0] \n\t\t\t\tsorted_list2 = list'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n): \n    if (n == 0): \n        return 0\n    first_Digit = 1\n    for i in range(1,n + 1): \n        if ((n % i) == 0): \n            first_Digit = first_Digit(i) \n    return first_Digit '
+python_math: n=200 | correct 48.5% | empty 0.0% | valid Python 96.5% | defines the required function 100.0% | mean 309 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    george_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_cherry_ch'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_already_had = 80\n    raspberry_taken = 18\n    raspberry_already_had = raspberry_already_had - raspberry_taken\n    result = raspberry_already_had\n\n    return result'
