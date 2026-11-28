@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 01:14:14,956 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 01:14:14,958 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_math_code_all with step 239
+2026-11-28 01:14:15,463 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_baseline/A8-math_code_all.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 0.5% (correct when used 0.0%) | '####' 14.0% | no answer 0.0% | copied from question 58.5% | hit 512 tokens 59.5% | looping 67.5% | mean 366 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'The 90 times 37 is a fundamental concept in mathematics, particularly in the study of infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in calculus, particularly in the study of infinite series.\n\nThe 90 times 37 is a fundamental concept in calculus, particularly in the study of infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in infinite series.\n\nThe 90 times 37 is also a fundamental concept in infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in infinite series.\n\nThe 90 times 37 is also a fundamental concept in infinite series. It is a fundamental con'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'The 126 plus 390 is a fundamental concept in mathematics that arises from the concept of addition and multiplication. It is a fundamental concept in calculus, particularly in the study of integrals and the study of integrals and their applications in various areas of mathematics.\n\nThe 126 plus 390 is a fundamental concept in calculus, particularly in the study of integrals and their applications in various areas of mathematics. It is a fundamental concept in calculus, particularly in the study of integrals and their applications in calculus and analysis.\n\nThe concept of addition and multiplication is closely related to the concept of the "addition" and "multiplication" functions, which are f'
+gsm8k_easy: n=147 | correct 17.7% | calculator 5.4% (correct when used 0.0%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.0% | looping 2.7% | mean 121 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 7
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 per bolt, so he will spend 16 * $0.03 = $4.8 on bolts.\nEach bolt costs $0.03, so David will have $12.48 - $4.8 = $7 left after paying for the bolts.\n#### 7\nThe answer is: 7'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 16.67
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's bank account holds $420 and she has received no other money, then her total wage is $300 + $420 = $<<300+420=720>>720.\nIf her bank account holds $200 at the start of the week, then she has $200 - $720 = $<<200-720=80>>80 left in her bank account.\nIf her weekly wage should be $300, then she has $80 / $300 = 0.1667 or 16.67 dollars withheld from her wage.\n#### 16.67\nThe answer is: 16.67"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 79.1% | defines the required function 97.8% | mean 208 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = [list1[i] for i in list1 if i >= 0]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n): \n    if (n<= 1): \n        return\n    fac = 1\n    for i in range(1,n + 1): \n        fac = (fac * i) % 100\n    return (fac) '
+python_math: n=200 | correct 44.5% | empty 0.0% | valid Python 96.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_Bonnie = 80\n    raspberry_Bonnie_taken = 18\n    raspberry_Bonnie_taken_initial = raspberry_Bonnie_taken - raspberry_Bonnie\n    result = raspberry_Bonnie_taken_initial\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    total_pen = 41\n    \n    result = total_pen - 34\n\n    return result'

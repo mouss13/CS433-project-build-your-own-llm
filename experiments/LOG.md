@@ -11,8 +11,17 @@ final score by 0.13 to 0.27 points.
 |---|---|---|---|---|---|---|---|---|---|---|
 | E0 | 2026-11-22 | RTX 3060 Ti, local | Baseline reproduction with `runs/baseline.sh` settings (device batch 4) | 0.5 | 2.7 | 16.0 | 2.2 | 5.35 | 1.057e18 (35.2%) | Final SFT step 85. Best step 75 scored 6.05. README runs: 8.87 and 5.95. [Details](E0_baseline_local/) |
 | E1 | 2026-11-27 | Kuma, 1 L40S | Cluster setup: data build, tokenizer, RL problems, and a 40-step speed test of the d12 baseline | – | – | – | – | – | 1.623e16 (0.5%) | 157K tokens/s, 3.33 s per step. Tokenizer and data fingerprints identical to E0. [Details](E1_cluster_setup/) |
+| E2 | 2026-11-28 | Kuma, 4 L40S | Baseline rebuilt on the cluster with `runs/baseline.sh` | 3.5 | 4.1 | 22.5 | 0.0 | 7.52 | 1.056e+18 (35.2%) | Pretraining 41 min, best validation bpb 1.007. Base model of every A run. [Details](E2_cluster_baseline/) |
+| A1 | 2026-11-28 | Kuma, 4 L40S | The baseline SFT mixture again on E2's base (run-to-run noise) | 1.0 | 4.8 | 20.0 | 0.0 | 6.44 | 1.056e+18 (35.2%) | 84 SFT steps. Calculator on 2.5% of arithmetic questions. [Details](A_sft_sweep/) |
+| A2 | 2026-11-28 | Kuma, 4 L40S | No SmolTalk: gsm8k:4, mbpp:8, tinygsm:1 | 19.5 | 1.4 | 2.5 | 0.0 | 5.84 | 1.031e+18 (34.4%) | 21 SFT steps. Calculator on 65% of arithmetic questions; python_math collapses. [Details](A_sft_sweep/) |
+| A3 | 2026-11-28 | Kuma, 4 L40S | A quarter of SmolTalk: A2 + smoltalk:0.25 (reference for A4-A7) | 6.5 | 2.7 | 8.0 | 0.0 | 4.31 | 1.037e+18 (34.6%) | 37 SFT steps. Calculator on 34.5% of arithmetic questions. [Details](A_sft_sweep/) |
+| A4 | 2026-11-28 | Kuma, 4 L40S | A3 with gsm8k:8 (more calculator-annotated problems) | 3.5 | 4.8 | 5.0 | 0.0 | 3.32 | 1.041e+18 (34.7%) | 47 SFT steps. [Details](A_sft_sweep/) |
+| A5 | 2026-11-28 | Kuma, 4 L40S | A3 + metamathqa:1 (more math reasoning data) | 2.5 | 14.3 | 29.0 | 1.1 | 11.72 | 1.080e+18 (36.0%) | 141 SFT steps. Calculator on only 11% of GSM8K problems. [Details](A_sft_sweep/) |
+| A6 | 2026-11-28 | Kuma, 4 L40S | A3 with tinygsm_all:0.15 instead of tinygsm (5x more python_math-style data) | 4.0 | 4.8 | 31.5 | 0.0 | 10.07 | 1.053e+18 (35.1%) | 75 SFT steps. [Details](A_sft_sweep/) |
+| A7 | 2026-11-28 | Kuma, 4 L40S | A3 + magicoder:1 (general Python instruction data) | 3.0 | 6.8 | 23.0 | 1.1 | 8.48 | 1.058e+18 (35.3%) | 87 SFT steps. [Details](A_sft_sweep/) |
+| A8 | 2026-11-28 | Kuma, 4 L40S | A4 + A5 + A6 + A7 together | 3.0 | 16.3 | 44.5 | 3.3 | 16.78 | 1.119e+18 (37.3%) | 239 SFT steps. Best of round 1. Calculator on only 5% of GSM8K problems. [Details](A_sft_sweep/) |
 
-**Exploration compute so far:** 1.073e18 FLOPs (E0 + E1).
+**Exploration compute so far:** 2.426e+18 FLOPs: E0 1.057e18, E1 1.623e16, E2 1.056e+18, and 2.966e+17 for the SFT runs A1-A8. The A rows show the cost of each full lineage (E2's pretraining plus that run's SFT), so the shared pretraining is counted once here.
 
 **Conventions:**
 - IDs follow [`PLAN.md`](PLAN.md): A* for post-training, B* for pretraining mixtures, C* for final-run candidates,
