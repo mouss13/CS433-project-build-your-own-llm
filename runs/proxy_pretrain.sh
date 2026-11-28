@@ -9,7 +9,7 @@
 #   bash runs/proxy_pretrain.sh                              # d8, every mixture
 #   DEPTH=6 ONLY="B1 B2" bash runs/proxy_pretrain.sh         # cheaper, some mixtures
 #
-# Needs the pretraining sources of configs/data/team.json (fineweb, finemath, codeparrot), built, and the tokenizer.
+# Needs the pretraining and SFT sources of configs/data/team.json, built, and the tokenizer.
 # =============================================================================
 set -euo pipefail
 export OMP_NUM_THREADS=1
@@ -25,7 +25,8 @@ case "$DEPTH" in
 esac
 ITERS="${ITERS:-$DEFAULT_ITERS}"
 [ -n "$ITERS" ] || { echo "set ITERS for depth $DEPTH (see python -m scripts.plan_budget --depth $DEPTH)"; exit 1; }
-SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1}"   # the same SFT for every mixture
+# The same SFT for every mixture: the mixture of A10, the best of Phase A (experiments/A_sft_sweep).
+SFT_MIXTURE="${SFT_MIXTURE:-gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1}"
 ONLY="${ONLY:-}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 OUT="results/proxy_d${DEPTH}"
@@ -52,6 +53,9 @@ for m in "${MIXTURES[@]}"; do
       2>&1 | tee "$OUT/$id-$name.sft.log"
   $LAUNCH scripts.evaluate $SEP --model "sft:$tag" --output "$OUT/$id-$name.json" \
       --save-outputs "$OUT/$id-$name.outputs.jsonl" 2>&1 | tee "$OUT/$id-$name.eval.log"
+  python -m analysis.error_analysis --model "sft:$tag" --outputs "$OUT/$id-$name.outputs.jsonl" \
+      --summary "$OUT/$id-$name.analysis.json" > "$OUT/$id-$name.analysis.txt" 2>&1 \
+      || echo "error analysis failed, see $OUT/$id-$name.analysis.txt"
 done
 
 python -m analysis.summarize_results "$OUT"

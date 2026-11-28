@@ -44,9 +44,16 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 | A10 | all_no_chat | A8 without smoltalk | without chat, the calculator comes back on bare arithmetic | 225 | 9.1e16 (3.0%) |
 | A11 | all_gsm8k_x16 | A8 with gsm8k:16 | more calculator-annotated GSM8K offsets the calculator-free style of MetaMathQA | 260 | 1.1e17 (3.5%) |
 | A12 | all_then_calc | a second pass on A8: gsm8k:4, mbpp:8, tinygsm:1 | a short calculator-heavy pass adds the arithmetic of A2 to the scores of A8 | 239 + 21 | 1.1e17 (3.5%) |
+| A13 | nochat_tinygsm30 | A10 with tinygsm_all:0.3 | twice the TinyGSM share of A10 lifts python_math further | 271 | 1.1e17 (3.7%) |
+| A14 | nochat_tinygsm50 | A10 with tinygsm_all:0.5 | the gain continues at more than three times the share | 333 | 1.4e17 (4.5%) |
+| A15 | nochat_then_calc | a second pass on A10: gsm8k:4, mbpp:8, tinygsm:1 | the calculator pass of A12 has the same effect on A10 | 224 + 21 | 1.0e17 (3.3%) |
+| A16 | nochat_then_calc_lowlr | A15 with `--init-lr-frac=0.2` | at a quarter of the learning rate the calculator comes back and python_math holds | 224 + 21 | 1.0e17 (3.3%) |
+| A17 | RL on A10, short | `runs/rl_test.sh`, 2e6 math + 2e6 code tokens | a short run keeps the arithmetic gain of A9 without its damage | – | C_RL 5.3e15 (0.2%) |
+| A18 | RL on A10, math only | `runs/rl_test.sh`, 2e6 math tokens, no code | RL helps arithmetic and hurts code, so math alone is a net gain | – | C_RL 2.6e15 (0.1%) |
 
 - **Round 1 results (28 Nov):** A8 scored 16.78 against 7.52 for the baseline. See [`A_sft_sweep/`](A_sft_sweep/). A10-A12 are round 2, built on A8.
 - **Round 2 results (28 Nov):** A10 (A8 without SmolTalk) scored 21.87, the best so far. A11 matched A8 and A12 fell to 14.68. RL on A8 (A9) ended at 15.49, below A8. See [`A_sft_sweep/`](A_sft_sweep/) and [`A9_rl_test/`](A9_rl_test/).
+- **Round 3 (submitted 28 Nov):** A13–A18 build on A10. Submit with [`slurm/round3.sh`](../slurm/round3.sh), which also submits Phase B.
 - **Step counts:** SFT makes one pass over its mixture. These counts are estimated from the measured token counts:
   43.7M tokens for the baseline mixture; 164M for all of TinyGSM; 52.8M for MetaMathQA; 25.8M for Magicoder.
 - **Length confound:** because each SFT run is one pass over its own mixture, the variants also differ in length.
@@ -57,7 +64,7 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 ## Lever 2: pretraining data mixture (Phase B, small scale)
 
 - **Setup:** d8 proxies at 12 tokens/param (1,920 steps × 256 × 1,024 tokens = 5.0e8 tokens; 1.5e17 FLOPs = 5.1% of B;
-  ≈ 0.3 A100-hour each), then the same SFT. Script: [`runs/proxy_pretrain.sh`](../runs/proxy_pretrain.sh).
+  ≈ 0.3 A100-hour each), then the same SFT, with the mixture of A10. Script: [`runs/proxy_pretrain.sh`](../runs/proxy_pretrain.sh).
   `DEPTH=6` costs a third of that (4.7e16, 1.6% of B).
 - **Data:** the mixtures use the sources of [`configs/data/team.json`](../configs/data/team.json).
 

@@ -24,8 +24,11 @@ mkdir -p "$OUT"
 if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="python -m"; SEP=""; fi
 
 # id | name | SFT mixture | hypothesis | (optional) name of an earlier variant to continue from: a second SFT pass
+#    | (optional) extra arguments for scripts/chat_sft.py
 # Round 1 (A1-A8): A3 is the reference that A4-A7 each change in exactly one way.
 # Round 2 (A10-A12): built on A8, the best of round 1, to bring back calculator use on bare arithmetic.
+# Round 3 (A13-A16): built on A10, the best of round 2. A13 and A14 raise the TinyGSM share. A15 and A16 repeat
+#    the calculator pass of A12 on A10, at the default learning rate and at a quarter of it.
 VARIANTS=(
   "A1|base_rerun|gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1|the baseline mixture again: run-to-run noise"
   "A2|no_chat|gsm8k:4,mbpp:8,tinygsm:1|general chat does not help the math and code scores"
@@ -38,10 +41,14 @@ VARIANTS=(
   "A10|all_no_chat|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|A8 without chat: the calculator comes back on bare arithmetic"
   "A11|all_gsm8k_x16|gsm8k:16,mbpp:8,tinygsm_all:0.15,smoltalk:0.25,metamathqa:1,magicoder:1|more calculator-annotated GSM8K offsets the calculator-free style of MetaMathQA"
   "A12|all_then_calc|gsm8k:4,mbpp:8,tinygsm:1|a short calculator-heavy pass after A8 adds the arithmetic of A2 to the scores of A8|math_code_all"
+  "A13|nochat_tinygsm30|gsm8k:8,mbpp:8,tinygsm_all:0.3,metamathqa:1,magicoder:1|twice the TinyGSM share of A10 lifts python_math further"
+  "A14|nochat_tinygsm50|gsm8k:8,mbpp:8,tinygsm_all:0.5,metamathqa:1,magicoder:1|the gain continues at more than three times the share"
+  "A15|nochat_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the calculator pass of A12 has the same effect on A10|all_no_chat"
+  "A16|nochat_then_calc_lowlr|gsm8k:4,mbpp:8,tinygsm:1|at a quarter of the learning rate the calculator comes back and python_math holds|all_no_chat|--init-lr-frac=0.2"
 )
 
 for v in "${VARIANTS[@]}"; do
-  IFS='|' read -r id name mixture hypothesis from <<< "$v"
+  IFS='|' read -r id name mixture hypothesis from extra <<< "$v"
   if [ -n "$ONLY" ] && [[ " $ONLY " != *" $id "* && " $ONLY " != *" $name "* ]]; then continue; fi
   tag="${BASE_TAG}_${name}"
   if [ -n "${from:-}" ]; then
@@ -49,8 +56,8 @@ for v in "${VARIANTS[@]}"; do
   else
     SRC="--source=base --model-tag=$BASE_TAG"
   fi
-  echo "=== $id $name${from:+ (after $from)}: $hypothesis"
-  $LAUNCH scripts.chat_sft $SEP $SRC --output-tag="$tag" --mixture="$mixture" \
+  echo "=== $id $name${from:+ (after $from)}${extra:+ [$extra]}: $hypothesis"
+  $LAUNCH scripts.chat_sft $SEP $SRC --output-tag="$tag" --mixture="$mixture" ${extra:-} \
       --val-every=-1 --run="$WANDB_RUN" 2>&1 | tee "$OUT/$id-$name.sft.log"
   $LAUNCH scripts.evaluate $SEP --model "sft:$tag" --output "$OUT/$id-$name.json" \
       --save-outputs "$OUT/$id-$name.outputs.jsonl" 2>&1 | tee "$OUT/$id-$name.eval.log"
