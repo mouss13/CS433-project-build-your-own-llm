@@ -89,7 +89,9 @@ winner one size up before the final run.
 
 **Results (28 Nov):** the proxies scored far above zero: 17.61 (B1), 18.16 (B2), 14.64 (B3) and 19.37 (B4). B4 also has the lowest SFT validation bpb (0.2454 against 0.2534 for B1). B1, B2 and B4 are within the noise of single runs, so B4 still has to be confirmed one size up. See [`B_pretrain_mixtures/`](B_pretrain_mixtures/).
 
-**Confirmation (submitted 28 Nov):** B5 pretrains a d12 on the B4 mixture with the settings of the baseline (2,520 steps of 512 × 1,024 tokens), then applies the post-training of A10, A15 and A16. Script: [`runs/confirm_mixture.sh`](../runs/confirm_mixture.sh). It is compared with the same recipes on E2. A d12 run takes 2.6 times more tokens than a d8 proxy, so FineMath and CodeParrot are first rebuilt with more files (16 and 10, instead of 5 and 4) so that neither runs out.
+**Confirmation (28 Nov):** B5 pretrains a d12 on the B4 mixture with the settings of the baseline (2,520 steps of 512 × 1,024 tokens), then applies the post-training of A10, A15 and A16. Script: [`runs/confirm_mixture.sh`](../runs/confirm_mixture.sh). It is compared with the same recipes on E2. A d12 run takes 2.6 times more tokens than a d8 proxy, so FineMath and CodeParrot are first rebuilt with more files (16 and 10, instead of 5 and 4) so that neither runs out.
+
+**Result of B5 (28 Nov):** with the SFT of A10, B5 scored 21.51, inside the two runs on E2 (19.09 and 21.87). With the passes of A15 and A16 it scored 22.20 and 22.71, at the low end of the runs on E2 (21.62 to 27.04, and 22.72 and 24.45). Its SFT validation bpb is lower (0.2185 against 0.2339 and 0.2341), and its MBPP answers are more often valid Python (84% against 64% to 78%). With one run per recipe on B5 and up to 5.4 points between two runs of one recipe on E2, the score does not separate the two mixtures. The mixture of the final run is still open. See [`B_pretrain_mixtures/`](B_pretrain_mixtures/).
 
 ## Phase C: the final run
 
