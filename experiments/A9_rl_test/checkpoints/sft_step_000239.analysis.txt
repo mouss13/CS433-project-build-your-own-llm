@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 10:15:54,927 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 10:15:54,928 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_math_code_all with step 239
+2026-11-28 10:15:55,325 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/checkpoints/rl_series/start/step_000239.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 0.5% (correct when used 0.0%) | '####' 14.0% | no answer 0.0% | copied from question 58.5% | hit 512 tokens 59.5% | looping 67.5% | mean 366 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'The 90 times 37 is a fundamental concept in mathematics, particularly in the study of infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in calculus, particularly in the study of infinite series.\n\nThe 90 times 37 is a fundamental concept in calculus, particularly in the study of infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in infinite series.\n\nThe 90 times 37 is also a fundamental concept in infinite series. It is a fundamental concept in infinite series, and it is a fundamental concept in infinite series.\n\nThe 90 times 37 is also a fundamental concept in infinite series. It is a fundamental con'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'The 126 plus 390 is a fundamental concept in mathematics that arises from the concept of addition and multiplication. It is a fundamental concept in calculus, particularly in the study of integrals and the study of integrals and their applications in various areas of mathematics.\n\nThe 126 plus 390 is a fundamental concept in calculus, particularly in the study of integrals and their applications in various areas of mathematics. It is a fundamental concept in calculus, particularly in the study of integrals and their applications in calculus and analysis.\n\nThe concept of addition and multiplication is closely related to the concept of the "addition" and "multiplication" functions, which are f'
+gsm8k_easy: n=147 | correct 17.7% | calculator 5.4% (correct when used 0.0%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.0% | looping 2.7% | mean 121 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 7
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 per bolt, so he will spend 16 * $0.03 = $4.8 on bolts.\nEach bolt costs $0.03, so David will have $12.48 - $4.8 = $7 left after paying for the bolts.\n#### 7\nThe answer is: 7'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 16.67
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's bank account holds $420 and she has received no other money, then her total wage is $300 + $420 = $<<300+420=720>>720.\nIf her bank account holds $200 at the start of the week, then she has $200 - $720 = $<<200-720=80>>80 left in her bank account.\nIf her weekly wage should be $300, then she has $80 / $300 = 0.1667 or 16.67 dollars withheld from her wage.\n#### 16.67\nThe answer is: 16.67"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 79.1% | defines the required function 97.8% | mean 230 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n, an): \n    count = 0\n    for i in range(0,n + 1): \n        if ((i % an) == 0): \n            count += 1\n            continue\n        else: \n            i = ((i + 1) % 10 == 0) % 2\n            count += 1\n    if (count % 2 == 0): \n        return\n    return None'
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  string = re.sub('[\\W_]+', '', string)\n  return string.d "
+python_math: n=200 | correct 45.5% | empty 0.0% | valid Python 96.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Franklinor wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    total_kiwi = 0\n    total_kiwi = total_kiwi + 8\n    total_kiwi = total_kiwi + 8\n    result = total_kiwi\n\n    return result'
+  --- wrong [python_math/Ic5jCSy8KpHnIpw7] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nEve ran 0.7 mile and walked 0.6 mile . How much farther did Eve run than walk ?'
+      program: 'def solution() -> int:\n    """\n    Eve ran 0.7 mile and walked 0.6 mile . How much farther did Eve run than walk ?   """\n    """\n    distance_run = 0.7\n    distance_walk = 0.6\n    difference = distance_run - distance_walk\n    result = difference\n\n    return result'

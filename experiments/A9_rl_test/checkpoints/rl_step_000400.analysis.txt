@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 10:23:00,896 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 10:23:00,897 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatrl_checkpoints/d12_baseline_math_code_all_rl_m1e7_c1e7 with step 400
+2026-11-28 10:23:01,293 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/checkpoints/rl_series/rl/step_000400.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 8.0% | calculator 15.0% (correct when used 33.3%) | '####' 4.5% | no answer 4.0% | copied from question 56.5% | hit 512 tokens 25.0% | looping 47.5% | mean 257 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted None
+      Q: 'What is 90 times 37?'
+      A: '"""\n\nThe answer is: """\n\nThe answer is: """\n\nThe answer is: """\n\nThe: answer is: """\n\n\nThis answer is: answer is: """\n'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 787
+      Q: 'What is 298 minus 787?'
+      A: "The 298 minus 787 is a fundamental concept in mathematics, and it's a fundamental concept in number theory, algebra, and analysis. It's a fundamental concept in number theory, algebra, and analysis, and it's often used in conjunction with other mathematical concepts to form a well-supported conclusion.\n\nThe 298 minus 787 is a fundamental concept in number theory, algebra, and analysis, and it's often used in conjunction with other mathematical concepts to form a well-supported conclusion. It's also used in conjunction with other mathematical concepts to form a well-supported conclusion, such as the theorem of arithmetic, the theorem of algebra, and the theorem of calculus.\n\nThe 298 minus 787"
+gsm8k_easy: n=147 | correct 12.9% | calculator 27.9% (correct when used 4.9%) | '####' 61.9% | no answer 10.9% | copied from question 19.0% | hit 512 tokens 5.4% | looping 6.1% | mean 103 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 per bolt, so the total cost of the bolts is 16 * $0.03 = $4.\nEach bolt costs $0.03, so the total cost of the bolts is $4.\nDavid started with $12.48 and subtracted the cost of the bolts, so he has $12.48 - $4 = $8 left.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account currently holds $200, and she received no other money this week, so her total weekly wage is $200 + $300 = $500.\nIf her weekly wage should be $300, then she would receive $500 - $300 = $200 as deductions.\nTherefore, Sally's wage withheld is $200.\n#### 200\nThe answer is: 200"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 2.2% | valid Python 19.8% | defines the required function 84.6% | mean 289 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n, an): \n    count = 0.count()\n   '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\n\ndef remove_splchar(string):\n    text = re.sub('[ , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "
+python_math: n=200 | correct 40.0% | empty 0.0% | valid Python 88.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: "def solution() -> int:\n    '''\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    '''\n    kiwi_alex = 163\n    joshia_kiwis = 24\n    \n    kiwi_taken = joshia_kiwis - kiwi_alex\n    \n    result = kiwi_taken\n    return result"

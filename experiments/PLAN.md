@@ -46,6 +46,7 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 | A12 | all_then_calc | a second pass on A8: gsm8k:4, mbpp:8, tinygsm:1 | a short calculator-heavy pass adds the arithmetic of A2 to the scores of A8 | 239 + 21 | 1.1e17 (3.5%) |
 
 - **Round 1 results (28 Nov):** A8 scored 16.78 against 7.52 for the baseline. See [`A_sft_sweep/`](A_sft_sweep/). A10-A12 are round 2, built on A8.
+- **Round 2 results (28 Nov):** A10 (A8 without SmolTalk) scored 21.87, the best so far. A11 matched A8 and A12 fell to 14.68. RL on A8 (A9) ended at 15.49, below A8. See [`A_sft_sweep/`](A_sft_sweep/) and [`A9_rl_test/`](A9_rl_test/).
 - **Step counts:** SFT makes one pass over its mixture. These counts are estimated from the measured token counts:
   43.7M tokens for the baseline mixture; 164M for all of TinyGSM; 52.8M for MetaMathQA; 25.8M for Magicoder.
 - **Length confound:** because each SFT run is one pass over its own mixture, the variants also differ in length.

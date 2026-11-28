@@ -20,8 +20,12 @@ final score by 0.13 to 0.27 points.
 | A6 | 2026-11-28 | Kuma, 4 L40S | A3 with tinygsm_all:0.15 instead of tinygsm (5x more python_math-style data) | 4.0 | 4.8 | 31.5 | 0.0 | 10.07 | 1.053e+18 (35.1%) | 75 SFT steps. [Details](A_sft_sweep/) |
 | A7 | 2026-11-28 | Kuma, 4 L40S | A3 + magicoder:1 (general Python instruction data) | 3.0 | 6.8 | 23.0 | 1.1 | 8.48 | 1.058e+18 (35.3%) | 87 SFT steps. [Details](A_sft_sweep/) |
 | A8 | 2026-11-28 | Kuma, 4 L40S | A4 + A5 + A6 + A7 together | 3.0 | 16.3 | 44.5 | 3.3 | 16.78 | 1.119e+18 (37.3%) | 239 SFT steps. Best of round 1. Calculator on only 5% of GSM8K problems. [Details](A_sft_sweep/) |
+| A9 | 2026-11-28 | Kuma, 4 L40S | The fixed RL stage on A8: 1e7 math + 1e7 code tokens (`runs/rl_test.sh`) | 8.5 | 15.0 | 38.5 | 0.0 | 15.49 | 1.146e+18 (38.2%) | 494 RL steps, 62 min. Below A8 (16.78): the training reward falls after step 100, and MBPP programs stop being valid Python. On one GPU, step 100 scored 17.82 against 17.10 for A8. [Details](A9_rl_test/) |
+| A10 | 2026-11-28 | Kuma, 4 L40S | A8 without SmolTalk | 5.5 | 21.8 | 58.0 | 2.2 | 21.87 | 1.113e+18 (37.1%) | 224 SFT steps. Best so far. Arithmetic answers loop 18% of the time, against 67.5% for A8. [Details](A_sft_sweep/) |
+| A11 | 2026-11-28 | Kuma, 4 L40S | A8 with gsm8k:16 (twice the GSM8K epochs) | 3.5 | 18.4 | 45.5 | 0.0 | 16.84 | 1.127e+18 (37.6%) | 259 SFT steps. Same score as A8; the calculator stays off. [Details](A_sft_sweep/) |
+| A12 | 2026-11-28 | Kuma, 4 L40S | A second SFT pass on A8 with the A2 mixture (new optimizer) | 12.0 | 17.0 | 27.5 | 2.2 | 14.68 | 1.128e+18 (37.6%) | 239 + 21 SFT steps. Calculator back on 52% of arithmetic questions, but python_math falls to 27.5%. [Details](A_sft_sweep/) |
 
-**Exploration compute so far:** 2.426e+18 FLOPs: E0 1.057e18, E1 1.623e16, E2 1.056e+18, and 2.966e+17 for the SFT runs A1-A8. The A rows show the cost of each full lineage (E2's pretraining plus that run's SFT), so the shared pretraining is counted once here.
+**Exploration compute so far:** 2.657e+18 FLOPs: E0 1.057e18, E1 1.623e16, E2 1.056e+18, 2.966e+17 for the SFT runs A1-A8, 2.045e+17 for the SFT runs A10-A12 (A12 counts only its second pass, 8.52e+15), and 2.642e+16 for the RL run A9. The A rows show the cost of each full lineage (E2's pretraining plus that run's SFT and RL), so the shared pretraining is counted once here. Evaluations cost no training FLOPs.
 
 **Conventions:**
 - IDs follow [`PLAN.md`](PLAN.md): A* for post-training, B* for pretraining mixtures, C* for final-run candidates,

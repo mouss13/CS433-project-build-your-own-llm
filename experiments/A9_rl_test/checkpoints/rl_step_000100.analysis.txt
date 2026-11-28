@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 10:17:36,366 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 10:17:36,367 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatrl_checkpoints/d12_baseline_math_code_all_rl_m1e7_c1e7 with step 100
+2026-11-28 10:17:36,783 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/checkpoints/rl_series/rl/step_000100.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 10.5% | calculator 8.0% (correct when used 81.2%) | '####' 17.0% | no answer 0.5% | copied from question 58.5% | hit 512 tokens 34.5% | looping 55.0% | mean 264 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: "90 times 37 is a measure of the number of times a number is multiplied by itself. This is a fundamental concept in number theory, and it's a fundamental concept in number theory that has far-reaching implications in number theory.\n\nThe number 90 times 37 is a measure of the number of times a number is multiplied by itself, which is a fundamental concept in number theory. This is because 90 times 37 is a measure of the number of times a number is multiplied by itself, which is a fundamental concept in number theory.\n\nThe number 90 times 37 is also a measure of the number of times a number is multiplied by itself, which is a fundamental concept in number theory. This is because 90 times 37 is "
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: '126 plus 390 is a common problem in statistics, but it\'s not always the most straightforward answer. It\'s often referred to as the "sum of numbers" or the "sum of numbers" of a set of numbers. It\'s a way to describe the total number of numbers in a set, and it\'s often used to describe the average or total value of a set.\n\nIn statistics, 126 plus 390 is often used to describe the average or total value of a set. This is because 126 + 390 = 512 is a measure of the average or total value of a set. It\'s a way to describe the total number of numbers in a set, and it\'s often used to describe the average or total value of a set.\n\nIn other words, 126 plus 390 is a measure of the total number of numb'
+gsm8k_easy: n=147 | correct 17.7% | calculator 18.4% (correct when used 11.1%) | '####' 93.9% | no answer 0.7% | copied from question 10.9% | hit 512 tokens 4.8% | looping 4.8% | mean 121 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 7
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $4.8 on bolts.\nEach bolt costs $0.03, so David will have $12.48 - $4.8 = $7 left after paying for the bolts.\n#### 7\nThe answer is: 7'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's bank account holds $420 and she has received no other money, then her total wage is $200 + $420 = $<<200+420=600>>600.\nIf her weekly wage should be $300, then the amount withheld is $600 - $300 = $<<600-300=300>>300.\nTherefore, Sally's wage withheld is $300.\n#### 300\nThe answer is: 300"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 54.9% | defines the required function 97.8% | mean 214 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n, an): \n    count = 0\n    for i in range(0,n + 1): \n        if ((n % an) == 0): \n            count += 1\n    return count '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  return string.re.sub('[ , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , "
+python_math: n=200 | correct 42.0% | empty 0.0% | valid Python 96.5% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua   hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold hold'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Franklinor wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    total_kiwi = 0\n    kiwi_per_friend = 8\n    total_friends = 15\n    \n    kiwi_john = total_kiwi / kiwi_per_friend\n    \n    result = kiwi_john\n\n    return result'
