@@ -29,6 +29,9 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 # Round 2 (A10-A12): built on A8, the best of round 1, to bring back calculator use on bare arithmetic.
 # Round 3 (A13-A16): built on A10, the best of round 2. A13 and A14 raise the TinyGSM share. A15 and A16 repeat
 #    the calculator pass of A12 on A10, at the default learning rate and at a quarter of it.
+# Round 4 (A19-A24): A19 and A20 run the calculator pass at learning rates between A16 and A15. A21-A24 are
+#    repeats that measure the run-to-run noise: A10 again (A21), the passes of A15 and A16 on that repeat
+#    (A22, A23), and the pass of A15 again on the first A10 checkpoint (A24).
 VARIANTS=(
   "A1|base_rerun|gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1|the baseline mixture again: run-to-run noise"
   "A2|no_chat|gsm8k:4,mbpp:8,tinygsm:1|general chat does not help the math and code scores"
@@ -45,6 +48,12 @@ VARIANTS=(
   "A14|nochat_tinygsm50|gsm8k:8,mbpp:8,tinygsm_all:0.5,metamathqa:1,magicoder:1|the gain continues at more than three times the share"
   "A15|nochat_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the calculator pass of A12 has the same effect on A10|all_no_chat"
   "A16|nochat_then_calc_lowlr|gsm8k:4,mbpp:8,tinygsm:1|at a quarter of the learning rate the calculator comes back and python_math holds|all_no_chat|--init-lr-frac=0.2"
+  "A19|nochat_then_calc_lr04|gsm8k:4,mbpp:8,tinygsm:1|a learning rate between A16 and A15 brings the calculator back and keeps more of python_math|all_no_chat|--init-lr-frac=0.4"
+  "A20|nochat_then_calc_lr06|gsm8k:4,mbpp:8,tinygsm:1|same, closer to A15|all_no_chat|--init-lr-frac=0.6"
+  "A21|all_no_chat_r2|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|repeat of A10: run-to-run noise of the first pass"
+  "A22|nochat_then_calc_r2|gsm8k:4,mbpp:8,tinygsm:1|repeat of A15 on the repeat of A10: noise of the whole recipe|all_no_chat_r2"
+  "A23|nochat_then_calc_lowlr_r2|gsm8k:4,mbpp:8,tinygsm:1|repeat of A16 on the repeat of A10|all_no_chat_r2|--init-lr-frac=0.2"
+  "A24|nochat_then_calc_r3|gsm8k:4,mbpp:8,tinygsm:1|repeat of A15 on the same A10 checkpoint: noise of the pass alone|all_no_chat"
 )
 
 for v in "${VARIANTS[@]}"; do

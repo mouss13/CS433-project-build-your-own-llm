@@ -50,10 +50,17 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 | A16 | nochat_then_calc_lowlr | A15 with `--init-lr-frac=0.2` | at a quarter of the learning rate the calculator comes back and python_math holds | 224 + 21 | 1.0e17 (3.3%) |
 | A17 | RL on A10, short | `runs/rl_test.sh`, 2e6 math + 2e6 code tokens | a short run keeps the arithmetic gain of A9 without its damage | – | C_RL 5.3e15 (0.2%) |
 | A18 | RL on A10, math only | `runs/rl_test.sh`, 2e6 math tokens, no code | RL helps arithmetic and hurts code, so math alone is a net gain | – | C_RL 2.6e15 (0.1%) |
+| A19 | nochat_then_calc_lr04 | A15 with `--init-lr-frac=0.4` | a learning rate between A16 and A15 brings the calculator back and keeps more of python_math | 224 + 21 | 1.0e17 (3.3%) |
+| A20 | nochat_then_calc_lr06 | A15 with `--init-lr-frac=0.6` | same, closer to A15 | 224 + 21 | 1.0e17 (3.3%) |
+| A21 | all_no_chat_r2 | the mixture of A10 again | repeat of A10: run-to-run noise of the first pass | 224 | 9.1e16 (3.0%) |
+| A22 | nochat_then_calc_r2 | the pass of A15 on A21 | repeat of the whole recipe of A15 | 224 + 21 | 1.0e17 (3.3%) |
+| A23 | nochat_then_calc_lowlr_r2 | the pass of A16 on A21 | repeat of the whole recipe of A16 | 224 + 21 | 1.0e17 (3.3%) |
+| A24 | nochat_then_calc_r3 | the pass of A15 again on A10 | repeat of the pass alone, from the same checkpoint | 224 + 21 | 1.0e17 (3.3%) |
 
 - **Round 1 results (28 Nov):** A8 scored 16.78 against 7.52 for the baseline. See [`A_sft_sweep/`](A_sft_sweep/). A10-A12 are round 2, built on A8.
 - **Round 2 results (28 Nov):** A10 (A8 without SmolTalk) scored 21.87, the best so far. A11 matched A8 and A12 fell to 14.68. RL on A8 (A9) ended at 15.49, below A8. See [`A_sft_sweep/`](A_sft_sweep/) and [`A9_rl_test/`](A9_rl_test/).
 - **Round 3 results (28 Nov):** A13–A18 build on A10 ([`slurm/round3.sh`](../slurm/round3.sh), which also submits Phase B). A15 (A10, then the calculator pass) scored 26.26, the best so far, with arithmetic at 40.5%. A16, the same pass at a quarter of the learning rate, scored 24.45. More TinyGSM (A13, A14) and short RL runs on A10 (A17, A18) did not beat A10. See [`A_sft_sweep/`](A_sft_sweep/) and [`A17_rl_on_A10/`](A17_rl_on_A10/).
+- **Round 4 (submitted 28 Nov):** A19 and A20 run the calculator pass at learning rates between A16 and A15. A21–A24 repeat A10, A15 and A16 to measure the run-to-run noise. Submit with [`slurm/round4.sh`](../slurm/round4.sh), which also submits B5.
 - **Step counts:** SFT makes one pass over its mixture. These counts are estimated from the measured token counts:
   43.7M tokens for the baseline mixture; 164M for all of TinyGSM; 52.8M for MetaMathQA; 25.8M for Magicoder.
 - **Length confound:** because each SFT run is one pass over its own mixture, the variants also differ in length.
@@ -74,12 +81,15 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 | B2 | `configs/mixtures/web_math.json` | 70% FineWeb, 30% FineMath | math pages improve the math subsets |
 | B3 | `configs/mixtures/web_code.json` | 80% FineWeb, 20% CodeParrot | Python files improve the code subsets |
 | B4 | `configs/mixtures/web_math_code.json` | 50 / 30 / 20 | both domains together beat either alone |
+| B5 | `configs/mixtures/web_math_code.json`, at d12 | 50 / 30 / 20 | the lead of B4 holds at the size of the baseline |
 
 **How to compare at this size:** accuracy will be close to zero and noisy, so also compare the SFT validation bpb at
 the end of each SFT log. Every mixture gets the same SFT data, so that number is directly comparable. Then confirm the
 winner one size up before the final run.
 
 **Results (28 Nov):** the proxies scored far above zero: 17.61 (B1), 18.16 (B2), 14.64 (B3) and 19.37 (B4). B4 also has the lowest SFT validation bpb (0.2454 against 0.2534 for B1). B1, B2 and B4 are within the noise of single runs, so B4 still has to be confirmed one size up. See [`B_pretrain_mixtures/`](B_pretrain_mixtures/).
+
+**Confirmation (submitted 28 Nov):** B5 pretrains a d12 on the B4 mixture with the settings of the baseline (2,520 steps of 512 × 1,024 tokens), then applies the post-training of A10, A15 and A16. Script: [`runs/confirm_mixture.sh`](../runs/confirm_mixture.sh). It is compared with the same recipes on E2. A d12 run takes 2.6 times more tokens than a d8 proxy, so FineMath and CodeParrot are first rebuilt with more files (16 and 10, instead of 5 and 4) so that neither runs out.
 
 ## Phase C: the final run
 
