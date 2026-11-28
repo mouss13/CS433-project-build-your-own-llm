@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 18:37:27,627 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 18:37:27,628 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d8_baseline with step 447
+2026-11-28 18:37:27,879 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 8, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 512, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/proxy_d8/B1-baseline.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 1.0% (correct when used 50.0%) | '####' 73.5% | no answer 7.5% | copied from question 27.0% | hit 512 tokens 26.5% | looping 30.0% | mean 218 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find the value of 37.\nTo find 90 times 37, we can set up a proportion.\n37 = 90/x\nCross multiplying, we get 37x = 90 * 37\nSimplifying, we get 37x = 2250\nDividing both sides by 37, we get x = 2250/37\nSimplifying, we get x = 50\nTherefore, 90 times 37 is 90 times 37.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 126
+      Q: 'What is 126 plus 390?'
+      A: "To find the total number of plus ones, we need to add the number of plus ones to the number of plus ones.\nLet's assume the total number of plus ones is x.\nSo, the total number of plus ones is x + 390.\nWe know that the total number of plus ones is x + 390.\nSo, we can set up the equation x + 390 = 126.\nTo solve for x, we subtract 390 from both sides of the equation: x = 126 - 390.\nSimplifying, we get x = 30.\nTherefore, 30 plus 390 plus 390 is equal to 126 plus 390.\n#### 126\nThe answer is: 126"
+gsm8k_easy: n=147 | correct 20.4% | calculator 10.2% (correct when used 0.0%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 1.4% | looping 3.4% | mean 123 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 3.5199999996
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will have 12.48 - 16 = $<|python_start|>12.48-16<|python_end|><|output_start|>-3.5199999999999996<|output_end|>3.5199999996 dollars left.\n#### 3.5199999996'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 18
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she has received no other money, so her weekly wage is $300 - $420 = $120.\nIf her weekly wage is $300, then her weekly wage withheld is $120 / 7 = $20.\nSince Sally has received no other money, she must have had $20 withheld.\nTherefore, Sally has 20 - 2 = 18 dollars withheld from Sally's wage.\n#### 18\nThe answer is: 18"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 71.4% | defines the required function 97.8% | mean 229 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '', string)\n    \n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '', string)\n    \n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '', string)\n    \n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '', string)\n    \n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '', string)\n    \n    # Remove alphanumeric characters from the string\n    re.sub('[a-zA-Z0-9]', '',"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(lists1,lists2):\n    result = [s for s in lists1 if len(s) != len(s)]\n    return result'
+python_math: n=200 | correct 45.5% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 283 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_initial = 0\n    \n    raspberry_initial = raspberry_initial - 18\n    \n    result = raspberry_initial\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_taken = 34\n    Pen_taken = 41\n    Pen_taken = Pen_taken - Pen_taken\n    result = Pen_taken\n\n    return result'

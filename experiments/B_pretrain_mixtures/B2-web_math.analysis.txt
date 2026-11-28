@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 18:49:35,290 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 18:49:35,291 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d8_web_math with step 447
+2026-11-28 18:49:35,541 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 8, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 512, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/proxy_d8/B2-web_math.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 5.0% (correct when used 10.0%) | '####' 88.0% | no answer 2.0% | copied from question 37.5% | hit 512 tokens 12.0% | looping 17.5% | mean 164 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 180
+      Q: 'What is 90 times 37?'
+      A: 'The number of times 37 is 90.\nTo find the value of 90, we can set up a proportion.\nThe proportion is 90/37 = 90/x\nCross-multiplying, we get 90x = 37 * 90\nSimplifying, we get 90x = 37 * 90\nDividing both sides by 90, we get x = 37 * 90 / 90\nSimplifying, we get x = 180\nSo, 180 times 37 is 90 times 37.\n#### 180\nThe answer is: 180'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 598
+      Q: 'What is 126 plus 390?'
+      A: 'The number of 126 plus 390 is 126 + 390 = 456.\nTo find the value of 126, we divide 456 by 126: 456 / 126 = 4.\nTherefore, 126 plus 390 is 126 + 390 = 598.\n#### 598\nThe answer is: 598'
+gsm8k_easy: n=147 | correct 14.3% | calculator 10.9% (correct when used 6.2%) | '####' 98.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 1.4% | looping 2.0% | mean 117 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 45
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 * 16 = $192 on bolts.\nHe started with $12.48 and spent $192, so he has 12.48 - 192 = $<<12.48-192=45>>45 left.\n#### 45\nThe answer is: 45'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she received $200 in bank account, so her total wage is $300 + $200 = $500.\nHer bank account held $200, so the amount withheld is $500 - $200 = $300.\n#### 300\nThe answer is: 300"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 83.5% | defines the required function 96.7% | mean 221 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(text):\n    return re.sub(r\'[\\"]\', \'\', text)'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list(map(list,list1)) \n    for l in list1:\n        result.append(l)\n    return result'
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 280 chars
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    num_friends = 15\n    num_kiwi = 8\n    \n    result = num_kiwi\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberries = 14\n    \n    result = num_strawberries\n\n    return result'

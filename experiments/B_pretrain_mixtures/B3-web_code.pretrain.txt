@@ -1,0 +1,18 @@
+Data mixture (token proportions): fineweb=0.800, codeparrot=0.200
+Number of iterations: 1,920 steps of 256 sequences x 1,024 tokens
+Total number of training tokens: 503,316,480
+Tokens : Scaling params ratio: 12.00
+Total training FLOPs estimate: 1.519971e+17
+Step 00000 | Validation bpb: 3.358607
+Step 00250 | Validation bpb: 1.372361
+Step 00500 | Validation bpb: 1.268891
+Step 00750 | Validation bpb: 1.227034
+Step 01000 | Validation bpb: 1.190912
+Step 01250 | Validation bpb: 1.162319
+Step 01500 | Validation bpb: 1.138052
+Step 01750 | Validation bpb: 1.118649
+Step 01920 | Validation bpb: 1.110196
+Total training time: 7.73m
+Minimum validation bpb: 1.110196
+Last training step:
+step 01919/01920 (99.95%) | loss: 3.403083 | lrm: 0.05 | dt: 241.67ms | tok/sec: 1,084,713 | bf16_mfu: 22.62 | epoch: fineweb=1 codeparrot=1 | total time: 7.73m | eta: 0.0m

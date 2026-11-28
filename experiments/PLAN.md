@@ -53,7 +53,7 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 
 - **Round 1 results (28 Nov):** A8 scored 16.78 against 7.52 for the baseline. See [`A_sft_sweep/`](A_sft_sweep/). A10-A12 are round 2, built on A8.
 - **Round 2 results (28 Nov):** A10 (A8 without SmolTalk) scored 21.87, the best so far. A11 matched A8 and A12 fell to 14.68. RL on A8 (A9) ended at 15.49, below A8. See [`A_sft_sweep/`](A_sft_sweep/) and [`A9_rl_test/`](A9_rl_test/).
-- **Round 3 (submitted 28 Nov):** A13–A18 build on A10. Submit with [`slurm/round3.sh`](../slurm/round3.sh), which also submits Phase B.
+- **Round 3 results (28 Nov):** A13–A18 build on A10 ([`slurm/round3.sh`](../slurm/round3.sh), which also submits Phase B). A15 (A10, then the calculator pass) scored 26.26, the best so far, with arithmetic at 40.5%. A16, the same pass at a quarter of the learning rate, scored 24.45. More TinyGSM (A13, A14) and short RL runs on A10 (A17, A18) did not beat A10. See [`A_sft_sweep/`](A_sft_sweep/) and [`A17_rl_on_A10/`](A17_rl_on_A10/).
 - **Step counts:** SFT makes one pass over its mixture. These counts are estimated from the measured token counts:
   43.7M tokens for the baseline mixture; 164M for all of TinyGSM; 52.8M for MetaMathQA; 25.8M for Magicoder.
 - **Length confound:** because each SFT run is one pass over its own mixture, the variants also differ in length.
@@ -78,6 +78,8 @@ Details: [`E0_baseline_local/`](E0_baseline_local/).
 **How to compare at this size:** accuracy will be close to zero and noisy, so also compare the SFT validation bpb at
 the end of each SFT log. Every mixture gets the same SFT data, so that number is directly comparable. Then confirm the
 winner one size up before the final run.
+
+**Results (28 Nov):** the proxies scored far above zero: 17.61 (B1), 18.16 (B2), 14.64 (B3) and 19.37 (B4). B4 also has the lowest SFT validation bpb (0.2454 against 0.2534 for B1). B1, B2 and B4 are within the noise of single runs, so B4 still has to be confirmed one size up. See [`B_pretrain_mixtures/`](B_pretrain_mixtures/).
 
 ## Phase C: the final run
 

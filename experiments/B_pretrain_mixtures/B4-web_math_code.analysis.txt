@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-28 19:14:08,287 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-28 19:14:08,288 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d8_web_math_code with step 447
+2026-11-28 19:14:08,538 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 8, 'n_head': 4, 'n_kv_head': 4, 'n_embd': 512, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/proxy_d8/B4-web_math_code.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 5.0% | calculator 1.0% (correct when used 0.0%) | '####' 71.5% | no answer 9.0% | copied from question 44.0% | hit 512 tokens 28.5% | looping 29.0% | mean 233 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: "Let's assume the number of times 37 is x.\nSince the number of times 37 is x, we can set up the equation: x = 37.\nSolving for x, we find that x = 37/x.\nWe are given that the number of times 37 is 37 is x, so we can write the equation: 37 = x.\nSolving for x, we find that x = 37/37 = 1/3.\nSince we can't have a fraction of a time, we can round down to the nearest whole number.\nTherefore, 37 = 1/3.\nTo solve for x, we multiply both sides of the equation by 3: 37 * 3 = 1/3 * 3 * 37.\nThis simplifies to 117 = 3 * 37.\nThis simplifies to 117 = 117 * 3.\nThis simplifies to 117 = 333.\nTherefore, 90 times 37 is 90 times 37.\n#### 90\nThe answer is: 90"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1
+      Q: 'What is 126 plus 390?'
+      A: "Let's assume the value of the variable x is x.\nThe value of the variable is 126.\nThe value of the variable is 390.\nThe value of the variable is 390.\nTo find the value of x, we need to solve the equation: 126 + 390 = 390.\nSimplifying the equation, we get 526 = 390.\nTherefore, the value of the variable is 126.\nTo find 126, we need to solve for x: 126 = 390.\nDividing both sides of the equation by 390, we get x = 126/390 = 1/2.\nThe value of x is 1/2.\n#### 1\nThe answer is: 1"
+gsm8k_easy: n=147 | correct 20.4% | calculator 10.2% (correct when used 0.0%) | '####' 97.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 2.0% | looping 2.0% | mean 116 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at the hardware store, and each bolt costs $0.03, so he will spend 16 * $0.03 = $1.6 on bolts.\nHe started with $12.48, so he will have $12.48 - $1.6 = $11 left after paying for the bolts.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 240
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she received no other money into her bank account this week.\nHer weekly wage is $300, and she received no other money into her bank account this week.\nSo, her total weekly wage is $300 + $200 = $500.\nTo find out how much money were withheld from Sally's wage, we subtract her weekly wage from her weekly wage: $500 - $420 = $240.\nTherefore, there were $240 withheld from Sally's wage.\n#### 240\nThe answer is: 240"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 79.1% | defines the required function 97.8% | mean 210 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar():\n        return re.sub('[^\\w\\s]', '', str(''))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(lists):\n    return lists '
+python_math: n=200 | correct 52.0% | empty 0.0% | valid Python 97.0% | defines the required function 100.0% | mean 286 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_initial = 80\n    raspberry_taken = 18\n    \n    raspberry_initial = raspberry_taken - raspberry_taken\n    \n    result = raspberry_initial\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n  '
