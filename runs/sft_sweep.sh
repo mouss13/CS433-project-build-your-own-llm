@@ -35,6 +35,10 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 # Round 5 (A25-A30): three more repeats of the recipe of A15: the SFT of A10 (A25, A27, A29), each followed by
 #    the calculator pass (A26, A28, A30). Run on d12_baseline and on d12_web_math_code (BASE_TAG), to compare
 #    the two base models on several runs each.
+# Round 6 (A31-A40): two variants of the calculator pass on every first-pass checkpoint (r1 = A10, r2 = A21,
+#    r3 = A25, r4 = A27, r5 = A29). Each changes one thing in the pass of A15: A31-A35 double its length at
+#    the same proportions, A36-A40 keep its 21 steps and raise the share of GSM8K rows from 54% to 75%. Each
+#    is compared with the pass of A15 on the same checkpoint. d12_web_math_code has no r2: leave out A32, A37.
 VARIANTS=(
   "A1|base_rerun|gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1|the baseline mixture again: run-to-run noise"
   "A2|no_chat|gsm8k:4,mbpp:8,tinygsm:1|general chat does not help the math and code scores"
@@ -63,6 +67,16 @@ VARIANTS=(
   "A28|r4_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the pass of A15 on A27: one more run of the whole recipe|all_no_chat_r4"
   "A29|all_no_chat_r5|gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1|repeat of A10: one more first pass on this base model"
   "A30|r5_then_calc|gsm8k:4,mbpp:8,tinygsm:1|the pass of A15 on A29: one more run of the whole recipe|all_no_chat_r5"
+  "A31|r1_then_long|gsm8k:8,mbpp:16,tinygsm:2|the pass of A15 at twice the length: more calculator use on bare arithmetic|all_no_chat"
+  "A32|r2_then_long|gsm8k:8,mbpp:16,tinygsm:2|the pass of A15 at twice the length: more calculator use on bare arithmetic|all_no_chat_r2"
+  "A33|r3_then_long|gsm8k:8,mbpp:16,tinygsm:2|the pass of A15 at twice the length: more calculator use on bare arithmetic|all_no_chat_r3"
+  "A34|r4_then_long|gsm8k:8,mbpp:16,tinygsm:2|the pass of A15 at twice the length: more calculator use on bare arithmetic|all_no_chat_r4"
+  "A35|r5_then_long|gsm8k:8,mbpp:16,tinygsm:2|the pass of A15 at twice the length: more calculator use on bare arithmetic|all_no_chat_r5"
+  "A36|r1_then_gsm|gsm8k:6,mbpp:8,tinygsm:0.5|the pass of A15 at the same length with 75% of GSM8K rows: more calculator use on bare arithmetic|all_no_chat|--num-iterations=21"
+  "A37|r2_then_gsm|gsm8k:6,mbpp:8,tinygsm:0.5|the pass of A15 at the same length with 75% of GSM8K rows: more calculator use on bare arithmetic|all_no_chat_r2|--num-iterations=21"
+  "A38|r3_then_gsm|gsm8k:6,mbpp:8,tinygsm:0.5|the pass of A15 at the same length with 75% of GSM8K rows: more calculator use on bare arithmetic|all_no_chat_r3|--num-iterations=21"
+  "A39|r4_then_gsm|gsm8k:6,mbpp:8,tinygsm:0.5|the pass of A15 at the same length with 75% of GSM8K rows: more calculator use on bare arithmetic|all_no_chat_r4|--num-iterations=21"
+  "A40|r5_then_gsm|gsm8k:6,mbpp:8,tinygsm:0.5|the pass of A15 at the same length with 75% of GSM8K rows: more calculator use on bare arithmetic|all_no_chat_r5|--num-iterations=21"
 )
 
 for v in "${VARIANTS[@]}"; do
