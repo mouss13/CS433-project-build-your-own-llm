@@ -1,0 +1,6 @@
+{
+  "comment": "Phase C (experiments/PLAN.md): general web text only, as in the baseline, read from the 6-file build of FineWeb (fineweb6 in configs/data/team.json) so that a run longer than the baseline does not repeat data. Weights are token proportions.",
+  "sources": {
+    "fineweb6": 1.0
+  }
+}

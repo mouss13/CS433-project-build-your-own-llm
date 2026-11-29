@@ -1,7 +1,8 @@
 {
-  "comment": "Team data config: the baseline's sources with unchanged names and specs (so baseline runs stay comparable), FineMath and CodeParrot for pretraining, and the extra SFT sources. Build once on the cluster, in a CPU job: python -m scripts.prepare_data --config configs/data/team.json. Since 28 Nov, FineMath has 16 files and CodeParrot 10 (the whole export), so that neither runs out in a d12 run; the d8 proxies B1-B4 were trained on the first 5 and 4 files.",
+  "comment": "Team data config: the baseline's sources with unchanged names and specs (so baseline runs stay comparable), FineMath and CodeParrot for pretraining, and the extra SFT sources. Build once on the cluster, in a CPU job: python -m scripts.prepare_data --config configs/data/team.json. Since 28 Nov, FineMath has 16 files and CodeParrot 10 (the whole export), so that neither runs out in a d12 run; the d8 proxies B1-B4 were trained on the first 5 and 4 files. Since 29 Nov, fineweb6 holds 6 files of FineWeb for runs longer than the baseline: the d12 baseline reads 69% of the 4 files of fineweb, and a d14 at 12 tokens per parameter would need 103% of them. fineweb itself is unchanged.",
   "pretrain": {
     "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "fineweb6": {"registry": "fineweb", "num_shards": 6},
     "finemath": {"registry": "finemath", "num_shards": 16},
     "codeparrot": {"registry": "codeparrot", "num_shards": 10}
   },

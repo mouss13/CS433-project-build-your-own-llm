@@ -121,6 +121,8 @@ Leave room for SFT and RL: A8 and A9 together cost about 4% of B.
 **How we decide:** the data mixture comes from Phase B, and the post-training recipe from Phase A. If hours allow,
 a small iso-FLOP comparison (d6 against d8 at equal FLOPs) informs size versus tokens.
 
+**C1 (submitted 29 Nov):** the first candidate is a d14 at 12 tokens per parameter on FineWeb alone: 3,759 steps of 512 × 1,024 tokens, 2.246e+18 FLOPs (74.9% of B). It is followed by four runs of the best recipe of Phase A, the SFT of A10 and then the default calculator pass ([`runs/candidate.sh`](../runs/candidate.sh), [`slurm/c1.sh`](../slurm/c1.sh)). One such model costs 79.7% of B, against 37.4% for the same recipe on the d12. The run reads `fineweb6`, a 6-file build of FineWeb: the d12 baseline reads 69% of the 4 files of `fineweb`, and this run would need 103% of them. Rule set before the run: the final run uses the d14 if the mean final score of its four runs after the pass is at least 1.5 points above the mean of the five on E2 (23.93). 1.5 points is about one standard error of that difference, with the standard deviation of 2.3 measured on E2. Otherwise the final run stays at d12. The exact permutation test is reported in both cases. Cost: 2.246e+18 FLOPs for the pretraining and 1.46e+17 for each of the four post-training runs, 2.83e+18 in all. Only one d14 is pretrained, so the comparison cannot separate the model size from the noise of one pretraining run.
+
 **What gets submitted:** the final pipeline is `runs/experiment.sh`, a copy of `runs/baseline.sh`. The submitted
 model must come from running that script.
 
