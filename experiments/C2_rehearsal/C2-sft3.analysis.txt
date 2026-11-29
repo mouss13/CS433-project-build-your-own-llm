@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 18:00:12,069 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 18:00:12,072 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/rehearsal/chatsft_checkpoints/d12_rehearsal_sft3 with step 224
+2026-11-29 18:00:13,293 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/rehearsal/sft3.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 1.0% (correct when used 100.0%) | '####' 89.5% | no answer 0.5% | copied from question 18.0% | hit 512 tokens 10.5% | looping 11.5% | mean 156 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 0.225
+      Q: 'What is 90 times 37?'
+      A: 'To find the number of times 37 equals, we need to find the value of 90.\nWe know that 1 dollar is equal to 4 quarters, so 37 dollars is equal to 37/4 = 9.25 dollars.\nTo find the value of 90, we divide 9.25 by 4, which is 9.25/4 = 0.225 dollars.\nTherefore, 90 times 37 equals 0.225 dollars.\n#### 0.225\nThe answer is: 0.225'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 2
+      Q: 'What is 126 plus 390?'
+      A: "Let's assume the initial value of x is x.\nThe sum of the values of x and x is x + x = 2x.\nWe are given that the sum of the values of x and x is 2x, so we can write the equation 2x = 2x.\nTo solve for x, we divide both sides of the equation by 2: x = 2x/2.\nWe are given that the sum of the values of x and x is 2x, so we can write the equation 2x = 2x.\nTo solve for x, we divide both sides of the equation by 2: x = 2x/2.\nWe are given that the sum of the values of x and x is 2x, so we can write the equation 2x = 2x.\nTo solve for x, we divide both sides of the equation by 2: x = 2x/2.\nWe are given that the sum of the values of x and x is 2x, so we can write the equation 2x = 2x.\nTo solve for x, we "
+gsm8k_easy: n=147 | correct 28.6% | calculator 10.2% (correct when used 13.3%) | '####' 100.0% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 0.7% | looping 3.4% | mean 114 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he needs to buy 16 bolts.\nEach bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.8.\nDavid has $12.48 and he needs to pay for the bolts, so he has $12.48 - $4.8 = $11 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 100
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week.\nHer weekly wage should be $300.\nIf her weekly wage is $300, then she received $300 - $200 = $100 from her bank account.\nSince her bank account held $420, she received $420 - $100 = $400 from her bank account.\nSince her weekly wage is $300, she received $300 - $400 = $100 from her bank account.\nTherefore, Sally was withheld $100 from her wage.\n#### 100\nThe answer is: 100"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 69.2% | defines the required function 97.8% | mean 252 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar('\\n'):\n        return re.sub('[\\']+', '', '\\n')"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: "def intersection_nested_lists(list1):\n    nestedlist = [list1.count(' ') for list1 in list1]\n    return nestedlist"
+python_math: n=200 | correct 44.5% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_bethany = 41\n    pen_bethany = pen_bethany - 34\n    result = pen_bethany\n\n    return result'

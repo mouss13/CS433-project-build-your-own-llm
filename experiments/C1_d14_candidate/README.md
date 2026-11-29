@@ -168,3 +168,13 @@ the same text. The SFT losses are on the same held-out rows for the three bases.
   the validation suite for checkpoint selection.
 - **The recipe leaves 62.6% of B unused.** A larger model with as many tokens per parameter does not turn that
   compute into a higher score. A d12 pretrained on more tokens is the use of it that has not been tried.
+
+## Note after the rehearsal (29 Nov)
+
+The rehearsal of the final pipeline pretrained a second d12 on FineWeb with the recipe of E2
+([`../C2_rehearsal/`](../C2_rehearsal/)). After the pass it averages 15.15, below the d14 (17.83, p = 0.057), and the
+pass lowers its score in all four lineages, as on the d14. So findings 1, 3 and 7 compare the d14 with one
+checkpoint, E2, whose gain from the pass a second run of the same pretraining does not show. They do not show that a
+d14 is worse than a d12. With the SFT of A10 alone the d14 averages 21.35, against 19.40 and 19.76 on the two d12
+(p = 0.041 against their nine runs together, which still counts two pretraining runs against one). The rule was
+applied as it was written, and the decision it gave is open again in [`PLAN.md`](../PLAN.md).

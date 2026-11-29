@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 17:59:01,615 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 17:59:01,617 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/rehearsal/chatsft_checkpoints/d12_rehearsal_sft2 with step 224
+2026-11-29 17:59:02,842 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/rehearsal/sft2.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 5.5% | calculator 2.0% (correct when used 50.0%) | '####' 89.5% | no answer 1.0% | copied from question 22.0% | hit 512 tokens 10.5% | looping 11.5% | mean 162 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find the number of 37, we need to know the value of 90.\nWe know that the value of 90 is 37.\nTo find the value of 37, we can set up a proportion:\n37 = 90/x\nTo solve for x, we can cross multiply:\n37x = 90 * 37\n37x = 1875\nDividing both sides by 37:\nx = 1875 / 37\nx = 50\nTherefore, 90 times 37 is 90.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 6
+      Q: 'What is 126 plus 390?'
+      A: "To find the total number of people, we need to add the number of people who each person represents.\nLet's assume the number of people who each person represents is x.\nSo, the total number of people is x + 390.\nWe are given that the total number of people is 126.\nTherefore, we can set up the equation x + 390 = 126.\nTo solve for x, we subtract 390 from both sides of the equation.\nx = 126 - 390 = 6.\nSo, 6 people each represents 6 people.\n#### 6\nThe answer is: 6"
+gsm8k_easy: n=147 | correct 24.5% | calculator 8.2% (correct when used 33.3%) | '####' 98.6% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 1.4% | looping 1.4% | mean 114 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11.2
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he needs to pay for 16 bolts.\nEach bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.8.\nDavid has $12.48 and he needs to pay for the bolts, so he has $12.48 - $4.8 = $11.2 left.\n#### 11.2\nThe answer is: 11.2'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 400
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week.\nHer weekly wage should be $300.\nIf her weekly wage is $300, then her wage at the end of the week is $300 - $420 = $100.\nSince she received no other money into her bank account this week, her wage should be $300.\nTo find out how much money was withheld from her wage, we subtract her wage at the end of the week from her wage at the end of the week.\n$100 - $420 = -$400\nTherefore, $400 was withheld from Sally's wage.\n#### 400\nThe answer is: 400"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 74.7% | defines the required function 96.7% | mean 271 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar('\\n'):\n        return '\\n'.join(re.sub('[\\']+', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1, n):\n    nested_list1 = [list1[:n] for n in list1 if n != n]\n    nested_list2 = [list2[:n] for n in list2 if n != n]\n    nested_list3 = [list3[:n] for n in list3 if n != n]\n    nested_list4 = [list4[:n] for n in list4 if n != n]\n    nested_list5 = [list5[:n] for n in list5 if n != n]\n    nested_list6 = [list6[:n] for n in list6 if n != n]\n    nested_list7 = [list7[:n] for n in list7 if n != n]\n    nested_list8 = [list8[:n] for n in list8 if n != n]\n    nested_list9 = [list9[:n] for n in list9 if n != n]\n    nested_list10 = [list10[:n] for n in list10 if n !='
+python_math: n=200 | correct 46.0% | empty 0.0% | valid Python 97.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_amount = 0\n    \n    initial_amount = 0\n    \n    initial_amount = 18\n    \n    initial_amount = initial_amount + 18\n    \n    result = initial_amount\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_bethany = 41 - 34\n    result = pen_bethany\n\n    return result'
