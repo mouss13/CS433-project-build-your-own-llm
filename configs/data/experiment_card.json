@@ -1,0 +1,13 @@
+{
+  "team": "<team name>",
+  "sources": [
+    {"name": "fineweb", "how_used": "Pretraining: the whole pretraining mixture (2,520 steps of 524,288 tokens; the d12 reads about 69% of the 4 files once, in order). Also the text the fixed tokenizer is trained on."},
+    {"name": "gsm8k", "how_used": "SFT. First pass: 8 passes over the training problems. Second pass, if the submitted checkpoint comes from one: 4 more passes."},
+    {"name": "mbpp", "how_used": "SFT. First pass: 8 passes over the non-test problems. Second pass, if any: 8 more passes."},
+    {"name": "tinygsm_all", "how_used": "SFT, first pass: the first 15% of the shuffled source (101,869 problems), once."},
+    {"name": "metamathqa", "how_used": "SFT, first pass: every row once."},
+    {"name": "magicoder", "how_used": "SFT, first pass: every row once."},
+    {"name": "tinygsm", "how_used": "SFT, second pass only: its 21,000 problems once."}
+  ],
+  "notes": "Only catalog datasets, built by the standard pipeline with its deduplication and decontamination; no filter of our own and no model used to select data, so C_data is 0. The mixtures are written in runs/experiment.sh: `gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1` for the first SFT pass and `gsm8k:4,mbpp:8,tinygsm:1` for the second. `tinygsm` and `tinygsm_all` are two builds of the same catalog dataset (its first 21,000 problems, and all of them), so some problems of the second pass were already seen in the first. No general chat data (SmolTalk) is used: leaving it out raised the validation score. The script trains several SFT lineages from one pretrained model and submits the checkpoint with the best validation score; a checkpoint from a first pass has no `tinygsm` source in its lineage."
+}

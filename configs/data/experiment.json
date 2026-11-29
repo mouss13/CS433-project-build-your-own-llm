@@ -1,0 +1,14 @@
+{
+  "comment": "Data of our submission, built by runs/experiment.sh: python -m scripts.prepare_data --config configs/data/experiment.json. FineWeb for pretraining and the tokenizer, as in the baseline, and the math and code SFT sources. No general chat. The names and specs are those of configs/data/team.json, so the fingerprints are the same as in our experiments.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "tinygsm_all": {"registry": "tinygsm"},
+    "metamathqa": {"registry": "metamathqa"},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
