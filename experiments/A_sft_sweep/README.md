@@ -1,7 +1,7 @@
 # Phase A: SFT mixture sweep on the cluster baseline (28–29 Nov 2026)
 
 - **Setup:** every variant fine-tunes the same base model, E2 (`d12_baseline`, rebuilt on Kuma), so only the SFT data
-  changes. Each job used 4 L40S GPUs. Round 1 (A1–A8) took 28 minutes, round 2 (A10–A12) took 15, round 3 (A13–A16) took 19, round 4 (A19–A24) took 17 and round 5 (A25–A30) took 23.
+  changes. Each job used 4 L40S GPUs. Round 1 (A1–A8) took 28 minutes, round 2 (A10–A12) took 15, round 3 (A13–A16) took 19, round 4 (A19–A24) took 17, round 5 (A25–A30) took 23 and round 6 (A31–A40) took 22.
 - **Script:** [`runs/sft_sweep.sh`](../../runs/sft_sweep.sh).
 - **Files here:** `<id>-<name>.json` is the official evaluation, and `<id>-<name>.analysis.{json,txt}` is the error
   analysis.
@@ -39,6 +39,16 @@
 | A28 r4_then_calc | the pass of A15 on A27 | 224 + 21 | 35.5 | 12.9 | 39.0 | 1.1 | 22.13 | 37.4% |
 | A29 all_no_chat_r5 | repeat of A10 | 224 | 7.5 | 14.3 | 53.5 | 1.1 | 19.10 | 37.1% |
 | A30 r5_then_calc | the pass of A15 on A29 | 224 + 21 | 35.0 | 17.7 | 50.5 | 1.1 | 26.07 | 37.4% |
+| A31 r1_then_long | the pass at twice the length on A10 | 224 + 42 | 26.0 | 15.0 | 42.5 | 2.2 | 21.42 | 37.7% |
+| A32 r2_then_long | the pass at twice the length on A21 | 224 + 42 | 18.5 | 12.2 | 46.5 | 1.1 | 19.59 | 37.7% |
+| A33 r3_then_long | the pass at twice the length on A25 | 224 + 42 | 31.5 | 15.0 | 45.0 | 1.1 | 23.14 | 37.7% |
+| A34 r4_then_long | the pass at twice the length on A27 | 224 + 42 | 28.0 | 8.8 | 42.5 | 3.3 | 20.66 | 37.7% |
+| A35 r5_then_long | the pass at twice the length on A29 | 224 + 42 | 18.0 | 13.6 | 37.5 | 1.1 | 17.55 | 37.7% |
+| A36 r1_then_gsm | the pass with 75% of GSM8K rows on A10 | 224 + 21 | 39.0 | 14.3 | 27.5 | 2.2 | 20.75 | 37.4% |
+| A37 r2_then_gsm | the pass with 75% of GSM8K rows on A21 | 224 + 21 | 39.0 | 12.9 | 30.0 | 4.4 | 21.58 | 37.4% |
+| A38 r3_then_gsm | the pass with 75% of GSM8K rows on A25 | 224 + 21 | 45.5 | 12.9 | 30.0 | 1.1 | 22.38 | 37.4% |
+| A39 r4_then_gsm | the pass with 75% of GSM8K rows on A27 | 224 + 21 | 35.5 | 10.2 | 33.0 | 3.3 | 20.50 | 37.4% |
+| A40 r5_then_gsm | the pass with 75% of GSM8K rows on A29 | 224 + 21 | 32.0 | 16.3 | 32.5 | 1.1 | 20.48 | 37.4% |
 
 **Noise:** the baseline recipe has been run five times: 8.87 and 5.95 (README), 5.35 (E0), 7.52 (E2) and 6.44 (A1,
 the same base as E2 with a new SFT run). A8, A10, A15 and A16 are far outside that range. Round 4 repeated A10, A15 and A16
@@ -77,6 +87,16 @@ standard deviation of 1.53 points and the recipe of A15 one of 2.19 (findings 20
 | A28 r4_then_calc | 81.5% | 13.0% | 97.3% | 96.6% | 6.1% | 95.5% | 64.8% |
 | A29 all_no_chat_r5 | 6.5% | 8.0% | 11.6% | 99.3% | 2.7% | 98.5% | 76.9% |
 | A30 r5_then_calc | 85.0% | 18.5% | 98.6% | 99.3% | 2.7% | 97.0% | 67.0% |
+| A31 r1_then_long | 78.5% | 16.5% | 98.0% | 97.3% | 4.8% | 99.0% | 74.7% |
+| A32 r2_then_long | 88.0% | 8.0% | 98.6% | 98.0% | 3.4% | 98.5% | 67.0% |
+| A33 r3_then_long | 75.0% | 14.0% | 95.2% | 97.3% | 2.7% | 97.5% | 69.2% |
+| A34 r4_then_long | 85.5% | 7.5% | 97.3% | 94.6% | 6.8% | 95.5% | 65.9% |
+| A35 r5_then_long | 87.5% | 14.0% | 97.3% | 97.3% | 2.7% | 95.0% | 64.8% |
+| A36 r1_then_gsm | 89.5% | 9.5% | 97.3% | 98.0% | 2.0% | 92.5% | 62.6% |
+| A37 r2_then_gsm | 81.0% | 16.5% | 96.6% | 96.6% | 4.8% | 94.5% | 65.9% |
+| A38 r3_then_gsm | 93.0% | 8.5% | 98.6% | 97.3% | 4.8% | 95.0% | 70.3% |
+| A39 r4_then_gsm | 84.0% | 9.0% | 97.3% | 99.3% | 3.4% | 94.0% | 59.3% |
+| A40 r5_then_gsm | 94.0% | 6.0% | 97.3% | 96.6% | 7.5% | 93.5% | 63.7% |
 
 The accuracies in the analysis files differ from the official ones by one to three problems. The completions were
 regenerated on one GPU, while the official run used four, and bf16 numerics depend on the batch shape.
@@ -242,3 +262,125 @@ counts once.
 - **The comparison with the base model B5** is in [`../B_pretrain_mixtures/`](../B_pretrain_mixtures/): the mixture
   with math and code is ahead before the pass and behind after it, and neither gap is larger than the noise.
 - **Arithmetic is still the largest gap:** 28.0% to 40.5% after the pass on E2.
+
+## Findings of round 6 (A31–A40)
+
+Round 6 tries two variants of the calculator pass on the five first-pass checkpoints of E2. The same variants were run
+on the four checkpoints of B5, and those runs are in [`../B_pretrain_mixtures/`](../B_pretrain_mixtures/). Each
+variant changes one thing in the default pass (`gsm8k:4,mbpp:8,tinygsm:1`: 21 steps, 54% of the rows from GSM8K and
+40% from TinyGSM):
+
+- **`long`** (A31–A35) keeps the proportions and doubles the length: `gsm8k:8,mbpp:16,tinygsm:2`, 42 steps,
+  1.70e16 FLOPs.
+- **`gsm`** (A36–A40) keeps the 21 steps and takes 75% of its rows from GSM8K and 19% from TinyGSM:
+  `gsm8k:6,mbpp:8,tinygsm:0.5` with `--num-iterations=21`, 8.52e15 FLOPs.
+
+Each variant is compared with the default pass on the same checkpoint. On the checkpoint of A10 the default is the
+mean of A15 and A24 (26.65), as [`PLAN.md`](../PLAN.md) set before the runs, so the default pass averages
+23.93 here, against 23.85 in round 5 where A24 was left out. The rule was also set before the runs: a variant
+replaces the default pass if its mean difference in final score over the nine checkpoints of both bases is positive
+with p < 0.05 in an exact sign-flip test. [`analysis/compare_paired.py`](../../analysis/compare_paired.py) prints the
+differences and the tests:
+
+```bash
+A=experiments/A_sft_sweep; B=experiments/B_pretrain_mixtures
+# long, then gsm
+python -m analysis.compare_paired \
+    --reference $A/A15-nochat_then_calc.json,$A/A24-nochat_then_calc_r3.json $A/{A22,A26,A28,A30}-*.json $B/B5-{A15,A26,A28,A30}-*.json \
+    --variant $A/{A31,A32,A33,A34,A35}-*.json $B/B5-{A31,A33,A34,A35}-*.json
+python -m analysis.compare_paired \
+    --reference $A/A15-nochat_then_calc.json,$A/A24-nochat_then_calc_r3.json $A/{A22,A26,A28,A30}-*.json $B/B5-{A15,A26,A28,A30}-*.json \
+    --variant $A/{A36,A37,A38,A39,A40}-*.json $B/B5-{A36,A38,A39,A40}-*.json
+```
+
+Final score by checkpoint on E2 (official evaluation, %):
+
+| First pass | No pass | Default pass | `long` | `gsm` |
+|---|---|---|---|---|
+| A10 | 21.87 | 26.65 (A15, A24) | 21.42 (A31) | 20.75 (A36) |
+| A21 | 19.09 | 21.62 (A22) | 19.59 (A32) | 21.58 (A37) |
+| A25 | 19.30 | 23.18 (A26) | 23.14 (A33) | 22.38 (A38) |
+| A27 | 17.65 | 22.13 (A28) | 20.66 (A34) | 20.50 (A39) |
+| A29 | 19.10 | 26.07 (A30) | 17.55 (A35) | 20.48 (A40) |
+| Mean | 19.40 | 23.93 | 20.47 | 21.14 |
+
+Mean over the five checkpoints of E2 (accuracy in %):
+
+| Pass | Arithmetic | GSM8K easy | Python math | MBPP easy | Final |
+|---|---|---|---|---|---|
+| None | 5.70 | 17.96 | 52.40 | 1.54 | 19.40 |
+| Default | 34.55 | 16.87 | 43.20 | 1.10 | 23.93 |
+| `long` | 24.40 | 12.93 | 42.80 | 1.76 | 20.47 |
+| `gsm` | 38.20 | 13.33 | 30.60 | 2.42 | 21.14 |
+
+Difference with the default pass over the nine checkpoints, five on E2 and four on B5 (variant − default, accuracy in
+%). The last column is the p-value of the exact two-sided sign-flip test over the 512 sign patterns. Ten tests are
+shown, with no correction for multiple tests.
+
+| Variant | Measure | Default pass | Variant | Difference | Higher in | p |
+|---|---|---|---|---|---|---|
+| `long` | Final | 23.10 | 20.71 | −2.39 | 1 of 9 | 0.012 |
+| `long` | Arithmetic | 29.14 | 23.06 | −6.08 | 2 of 9 | 0.047 |
+| `long` | GSM8K easy | 16.48 | 13.38 | −3.10 | 1 of 9 | 0.023 |
+| `long` | Python math | 44.33 | 44.94 | +0.61 | 5 of 9 | 0.824 |
+| `long` | MBPP easy | 2.44 | 1.47 | −0.98 | 3 of 9 | 0.438 |
+| `gsm` | Final | 23.10 | 19.27 | −3.83 | 0 of 9 | 0.004 |
+| `gsm` | Arithmetic | 29.14 | 31.50 | +2.36 | 5 of 9 | 0.352 |
+| `gsm` | GSM8K easy | 16.48 | 13.15 | −3.33 | 1 of 9 | 0.016 |
+| `gsm` | Python math | 44.33 | 29.72 | −14.61 | 0 of 9 | 0.004 |
+| `gsm` | MBPP easy | 2.44 | 2.69 | +0.24 | 4 of 9 | 0.875 |
+
+One value per checkpoint of E2, in the order of the first table; the default pass has two values on the checkpoint of
+A10 (A15, then A24). The rates come from the error analysis, whose math completions are regenerated on one GPU. The
+held-out bpb of the default passes is in findings 19 and 23.
+
+| Measure | Default pass | `long` | `gsm` |
+|---|---|---|---|
+| Calculator on arithmetic | 93.0%, 92.5%, 81.5%, 76.5%, 81.5%, 85.0% | 78.5%, 88.0%, 75.0%, 85.5%, 87.5% | 89.5%, 81.0%, 93.0%, 84.0%, 94.0% |
+| Right answers among the calculator calls on arithmetic | 43.0%, 48.6%, 32.5%, 38.6%, 42.9%, 40.6% | 32.5%, 22.2%, 40.7%, 32.7%, 20.6% | 46.4%, 46.3%, 48.4%, 39.3%, 34.0% |
+| Valid Python on python_math | 97.5%, 98.5%, 97.5%, 96.0%, 95.5%, 97.0% | 99.0%, 98.5%, 97.5%, 95.5%, 95.0% | 92.5%, 94.5%, 95.0%, 94.0%, 93.5% |
+| Held-out bpb of the pass mixture at the end | – | 0.3005, 0.3083, 0.3001, 0.3041, 0.3098 | 0.2665, 0.2646, 0.2638, 0.2669, 0.2661 |
+
+24. **Neither variant replaces the default pass.** Over the nine checkpoints, `long` is 2.39 points below the
+    default pass (p = 0.012). It is above it on one checkpoint of nine, by 0.54 points. `gsm` is 3.83 points
+    below (p = 0.004) and is above it on none. The default pass was first chosen on the checkpoint of A10, so
+    that pair may favour it. Without it, the differences are −2.03 (p = 0.023) and −3.57 (p = 0.008) over eight
+    pairs. On E2 alone they are −3.46 and −2.79, each below the default on five checkpoints of five
+    (p = 0.062, the smallest value this test gives with five pairs). By the rule, the default pass stays.
+25. **At twice the length, the calculator is called as often and fewer calls are right.** With `long` on E2 the
+    calculator is called on 75.0% to 88.0% of arithmetic questions, against 76.5% to 93.0% with the default
+    pass. The answer is right in 20.6% to 40.7% of the calls, against 32.5% to 48.6%. Arithmetic falls from
+    34.55% to 24.40% and GSM8K from 16.87% to 12.93%. Python_math does not move (42.80% against
+    43.20%). The held-out bpb of the pass mixture rises from 0.263 or 0.264 to between 0.300 and 0.310 in
+    the nine `long` runs. The six default passes of round 5 end between 0.258 and 0.271. The `long` pass
+    shows the 7,100 GSM8K training problems eight more times, after the eight of the first pass.
+26. **With less TinyGSM in the pass, python_math falls on every checkpoint.** `gsm` takes 19% of its rows from
+    TinyGSM instead of 40%. Python_math is then 14.61 points lower than with the default pass over the nine
+    checkpoints (6.0 to 23.5 points lower, p = 0.004). On E2 it is at 30.60%, against 43.20% with the
+    default pass and 52.40% without a pass. The programs are still valid Python in 92.5% to 95.0% of cases, so
+    the loss is in what they compute and not in their syntax. With `long`, where GSM8K and TinyGSM both double,
+    python_math does not move: it follows the share of TinyGSM rows in the pass.
+27. **More GSM8K rows do not raise arithmetic beyond the noise.** With `gsm`, arithmetic on E2 is at 38.20% against
+    34.55% (+3.65): higher on two checkpoints, lower on two and equal on one (p = 0.50). Over the nine
+    checkpoints the difference is +2.36 (p = 0.35). On E2 the calculator is called on 81.0% to 94.0% of
+    arithmetic questions and the answer is right in 34.0% to 48.4% of the calls, the same ranges as with the default
+    pass.
+28. **GSM8K falls by about 3 points with both variants** (−3.10 with `long`, p = 0.023; −3.33 with `gsm`,
+    p = 0.016). Both show the GSM8K training problems more often than the default pass. More passes over
+    the GSM8K training set do not help the GSM8K problems of the validation suite.
+29. **The held-out loss flags the `long` pass and not the `gsm` pass.** On E2 the `gsm` passes end at a held-out bpb
+    of 0.2638 to 0.2669, inside the range of the default passes, and score 2.79 points lower. As in finding
+    19, this loss does not rank the passes.
+
+## What round 6 changes
+
+- **The default pass stays:** 21 steps of `gsm8k:4,mbpp:8,tinygsm:1` at the default learning rate. A lower learning
+  rate (round 4), twice the length and more GSM8K rows (round 6) are not better.
+- **The pass trades python_math for arithmetic, and its TinyGSM share sets the price** (finding 26). A pass with
+  more than 40% of TinyGSM rows has not been tried.
+- **Arithmetic is still the largest gap, and the number of calculator calls is not what limits it.** With the three
+  passes the calculator is called on 75% to 94% of arithmetic questions on E2, and the answer is right in at most
+  48.6% of the calls. More steps and more GSM8K rows do not change that.
+- **The recipe is still expected to score about 24:** 23.93 on average over the five checkpoints.
+- **The comparison with the base model B5** is in [`../B_pretrain_mixtures/`](../B_pretrain_mixtures/): no pass
+  brings B5 above E2, and FineWeb alone is the working choice for the final run.

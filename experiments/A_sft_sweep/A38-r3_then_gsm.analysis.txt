@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 12:07:28,526 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 12:07:28,528 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_r3_then_gsm with step 21
+2026-11-29 12:07:28,899 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_baseline/A38-r3_then_gsm.raw_math.jsonl; same verdict as the official run on 340/347) ===
+arithmetic: n=200 | correct 45.0% | calculator 93.0% (correct when used 48.4%) | '####' 96.5% | no answer 0.0% | copied from question 16.5% | hit 512 tokens 8.0% | looping 8.5% | mean 83 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'To find the number of times 90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330, we need to divide 3330 by 90.\n3330 / 90 = <|python_start|>3330/90<|python_end|><|output_start|>37.0<|output_end|>37.0\n#### 37'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1574
+      Q: 'What is 298 minus 787?'
+      A: ' - 787 is the - 787-787=<|python_start|>-787-787<|python_end|><|output_start|>-1574<|output_end|>-1574.\n#### 1574'
+gsm8k_easy: n=147 | correct 14.3% | calculator 98.6% (correct when used 14.5%) | '####' 97.3% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 2.7% | looping 4.8% | mean 118 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 245
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "The total wage Sally received this week is $420, and she has received no other money, so she only paid $300 wage, or $420 wage, withheld from her wage.\nHer total wage is $300 wage, or 0 wage, withheld, so her wage is 0 wage - 0 wage = 0 wage, or 0 wage, withheld.\nSince Sally has only received a full wage, her wage is 420 wage - 0 wage = 35 wage, or 35 wage, withheld, so her wage is 35 wage x 0 wage = $7 wage, withheld, or 0 wage, withheld, or 0 wage, withheld by Sally's wage.\n#### 7 Wage withheld\nThe answer is: 7, and since Sally has only received a full wage, her wage is 35 wage - 7 wage x 35 wage = $<|python_start|>35*7<|python_end|><|output_start|>245<|output_end|>245 wage withheld by Sal"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 8
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'If he had 3 orange fish in his pond, he added 3 to the pond, making the total number of orange and white fish 3+3 = <|python_start|>3+3<|python_end|><|output_start|>6<|output_end|>6\nHe then had 2 white fish in his pond, adding 2 to the pond, making the total number of white fish 6+2 = <|python_start|>6+2<|python_end|><|output_start|>8<|output_end|>8\n#### 8'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 70.3% | defines the required function 90.1% | mean 226 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = re.sub('[\\w]+', '', string)\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for item in list1:\n        if item not in list1:\n            result.append(item)\n    return result'
+python_math: n=200 | correct 30.0% | empty 0.0% | valid Python 95.0% | defines the required function 100.0% | mean 334 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_initial = 211\n    cherry_capacity = 65\n    \n    total_capacity = cherry_initial + cherry_capacity\n    \n    result = total_capacity\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 0\n    \n    initial_raspberry = initial_raspberry - 18\n    \n    initial_raspberry = initial_raspberry + 80\n    \n    result = initial_raspberry\n\n    return result'

@@ -244,3 +244,96 @@ math completions are regenerated on one GPU.
   for B5 has been tried: the learning rate and the length of the pass were chosen on E2.
 - **Until then**, the recipe with the highest mean is FineWeb alone, the SFT of A10 and the pass at the default
   learning rate: 23.85 over five lineages.
+
+## Two variants of the calculator pass on both bases: round 6 (29 Nov 2026)
+
+- **Setup:** two variants of the calculator pass were run on the nine first-pass checkpoints, five on E2 and four on
+  B5 (variants A31–A40 of `runs/sft_sweep.sh`; B5 has no second first pass, so A32 and A37 exist on E2 only). `long`
+  is the default pass at twice the length (`gsm8k:8,mbpp:16,tinygsm:2`, 42 steps). `gsm` keeps the 21 steps and takes
+  75% of its rows from GSM8K instead of 54% (`gsm8k:6,mbpp:8,tinygsm:0.5`). The definitions, the rule set before the
+  runs and the test over the nine checkpoints are in [`../A_sft_sweep/`](../A_sft_sweep/) (findings 24 to 29).
+- **Cost:** 1.70e16 FLOPs per `long` pass and 8.52e15 per `gsm` pass: 1.02e17 for the eight runs on B5 and
+  2.30e17 for the 18.
+- **Jobs:** one per base, 22 minutes on E2 and 18 on B5, on 4 L40S GPUs.
+- **Script:** [`slurm/round6.sh`](../../slurm/round6.sh).
+- **Files here:** `B5-A31-…` to `B5-A40-…`, with the same four files per variant as for B5 above.
+
+Final score by checkpoint on B5 (official evaluation, %):
+
+| First pass | No pass | Default pass | `long` | `gsm` |
+|---|---|---|---|---|
+| B5-A10 | 21.51 | 22.20 (B5-A15) | 20.72 (B5-A31) | 13.31 (B5-A36) |
+| B5-A25 | 21.14 | 23.64 (B5-A26) | 22.38 (B5-A33) | 19.60 (B5-A38) |
+| B5-A27 | 20.79 | 22.66 (B5-A28) | 23.20 (B5-A34) | 19.90 (B5-A39) |
+| B5-A29 | 20.76 | 19.74 (B5-A30) | 17.75 (B5-A35) | 14.90 (B5-A40) |
+| Mean | 21.05 | 22.06 | 21.01 | 16.92 |
+
+Mean by base and pass (accuracy in %). On E2 the default pass on the checkpoint of A10 is the mean of A15 and A24, so
+its mean is 23.93 here against 23.85 in the section above, where A24 is left out.
+
+| Base | Pass | Arithmetic | GSM8K easy | Python math | MBPP easy | Final |
+|---|---|---|---|---|---|---|
+| E2 | None | 5.70 | 17.96 | 52.40 | 1.54 | 19.40 |
+| E2 | Default | 34.55 | 16.87 | 43.20 | 1.10 | 23.93 |
+| E2 | `long` | 24.40 | 12.93 | 42.80 | 1.76 | 20.47 |
+| E2 | `gsm` | 38.20 | 13.33 | 30.60 | 2.42 | 21.14 |
+| B5 | None | 5.12 | 26.53 | 49.25 | 3.30 | 21.05 |
+| B5 | Default | 22.38 | 15.99 | 45.75 | 4.12 | 22.06 |
+| B5 | `long` | 21.38 | 13.95 | 47.62 | 1.10 | 21.01 |
+| B5 | `gsm` | 23.12 | 12.93 | 28.62 | 3.02 | 16.92 |
+
+The two bases under each pass. The last column is the p-value of the exact two-sided permutation test over the 126
+splits, as in the section above.
+
+| Pass | Measure | E2 (5 checkpoints) | B5 (4 checkpoints) | B5 − E2 | p |
+|---|---|---|---|---|---|
+| Default | Final | 23.93 | 22.06 | −1.87 | 0.238 |
+| Default | Arithmetic | 34.55 | 22.38 | −12.17 | 0.016 |
+| `long` | Final | 20.47 | 21.01 | +0.54 | 0.714 |
+| `long` | Arithmetic | 24.40 | 21.38 | −3.03 | 0.429 |
+| `gsm` | Final | 21.14 | 16.92 | −4.21 | 0.008 |
+| `gsm` | Arithmetic | 38.20 | 23.12 | −15.08 | 0.008 |
+
+One value per checkpoint of B5, in the order of the first table. The rates come from the error analysis, whose math
+completions are regenerated on one GPU.
+
+| Measure | Default pass | `long` | `gsm` |
+|---|---|---|---|
+| Calculator on arithmetic | 70.5%, 71.5%, 63.0%, 66.5% | 47.5%, 77.0%, 62.0%, 69.0% | 87.5%, 81.5%, 87.0%, 79.5% |
+| Right answers among the calculator calls on arithmetic | 34.0%, 30.8%, 33.3%, 28.6% | 33.7%, 30.5%, 40.3%, 21.7% | 25.1%, 30.1%, 31.0%, 27.7% |
+| Arithmetic problems solved (of 200) | 48, 47, 48, 36 | 36, 49, 53, 33 | 40, 51, 54, 40 |
+| Valid Python on python_math | 98.0%, 98.0%, 98.0%, 98.0% | 100.0%, 97.5%, 100.0%, 97.5% | 86.0%, 93.5%, 98.0%, 90.5% |
+| Held-out bpb of the pass mixture at the end | 0.2598, 0.2610, 0.2589, 0.2663 | 0.3035, 0.3055, 0.3025, 0.3077 | 0.2814, 0.2759, 0.2716, 0.2843 |
+
+20. **On B5 too, neither variant is better than the default pass.** `long` is 1.05 points below it on average. It
+    is above it on one checkpoint of four, by 0.54 points. `gsm` is 5.13 points below and is above it on none.
+    With four pairs the sign-flip test cannot give less than p = 0.125, so the test is made over the nine checkpoints
+    of both bases (finding 24 of [`../A_sft_sweep/`](../A_sft_sweep/)).
+21. **No pass raises arithmetic on B5.** It is at 22.38% with the default pass, 21.38% with `long` and 23.12% with
+    `gsm`, against 34.55%, 24.40% and 38.20% on E2. With `gsm` the calculator is called on 79.5% to 87.5% of
+    arithmetic questions on B5, as often as on E2 with the default pass (76.5% to 93.0%). The answer is then right
+    in 25.1% to 31.0% of the calls, against 32.5% to 48.6% on E2. The gap of B5 on arithmetic is in what the model
+    computes once it calls the calculator, and more calls do not close it.
+22. **The `gsm` pass costs B5 more than E2:** 16.92 against 21.14 (p = 0.008). Python_math loses 17.12 points
+    on B5 and 12.60 on E2. The held-out bpb of the pass mixture ends at 0.2716 to 0.2843 on B5 and at 0.2638
+    to 0.2669 on E2, for the same 21 steps on the same rows.
+23. **With `long` the two bases are level** (21.01 and 20.47, p = 0.71). E2 loses most of the lead on arithmetic
+    that it has with the default pass (24.40% against 21.38%, p = 0.43).
+
+## Decision after round 6
+
+- **The default pass stays on both bases** (the rule of [`PLAN.md`](../PLAN.md), applied in finding 24 of
+  [`../A_sft_sweep/`](../A_sft_sweep/)).
+- **No pass was found that brings B5 above E2.** The decision after the repeats left one question open: whether a
+  pass tuned for B5 would bring its arithmetic to the level of E2. Three passes at the default learning rate have now
+  been run on B5 (the default, `long` and `gsm`), and arithmetic stays between 21% and 23%. At a lower learning rate
+  it was at 13.0% (B5-A16). The best mean on B5 is still the default pass (22.06), against 23.93 on E2
+  (p = 0.24).
+- **B5 without the pass is not an alternative.** Every checkpoint of E2 with the default pass (21.62 to 26.65)
+  scores above every first pass on B5 (20.76 to 21.51, p = 0.040).
+- **Working choice for the final run: FineWeb alone.** With the whole recipe it has the higher mean, nothing tried
+  brings the mixture with math and code above it, and it is the pretraining data of the baseline, so the final
+  pipeline changes one stage less. The difference between the two bases is still inside the noise: this is the
+  choice of the simpler option, not a measured loss for the mixture.
+- **What the mixture with math and code does better stays true:** before the pass it solves more GSM8K problems
+  (26.5% against 18.0%, p = 0.016) and more MBPP problems (finding 13).

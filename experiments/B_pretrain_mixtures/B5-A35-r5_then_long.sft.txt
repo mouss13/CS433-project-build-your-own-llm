@@ -1,0 +1,7 @@
+Training mixture: 105,936 rows: gsm8k x8 (7,100 rows), mbpp x16 (446 rows), tinygsm x2 (21,000 rows)
+Held-out val mixture (for val bpb): 896 rows
+Step 00000 | Validation bpb: 0.2633
+Step 00042 | Validation bpb: 0.3077
+Total training time: 0.50m
+Minimum validation bpb: 0.2633
+Training FLOPs of this run: 1.704e+16 | cumulative incl. parents: 1.130e+18
