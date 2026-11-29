@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 02:04:45,655 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 02:04:45,656 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_all_no_chat_r3 with step 224
+2026-11-29 02:04:46,059 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_baseline/A25-all_no_chat_r3.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 2.5% | calculator 8.5% (correct when used 5.9%) | '####' 89.0% | no answer 0.0% | copied from question 32.5% | hit 512 tokens 11.0% | looping 12.0% | mean 152 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find the value of 90 times 37, we need to divide 37 by 90.\n37 divided by 90 is 1/4.\nSo, 37 divided by 90 is 1/4.\nTo find 90 times 37, we multiply 37 by 4.\n37 * 4 = 90.\nTherefore, 90 times 37 is 90.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1548
+      Q: 'What is 126 plus 390?'
+      A: 'The total number of people is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516 people.\nThe amount is 516 x 3 = <|python_start|>516*3<|python_end|><|output_start|>1548<|output_end|>1548.\n#### 1548'
+gsm8k_easy: n=147 | correct 21.8% | calculator 10.2% (correct when used 6.7%) | '####' 97.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 2.7% | looping 3.4% | mean 121 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 per bolt, so the total cost of the bolts is 16 * $0.03 = $4.48.\nHe started with $12.48 and wants to spend $4.48, so he has $12.48 - $4.48 = $7.77 left.\nEach bolt costs $0.03, so David has $7.77 / $0.03 = 11 bolts left.\nHe paid $0.03 for each bolt, so he has $11 - $0.03 = $8.00 left.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 20
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 at the start of the week, and she received no other money into her bank account this week.\nHer weekly wage should be $300, and she has received no other money into her bank account this week.\nSo, her weekly wage is $300.\nTo find out how much money was withheld, we need to subtract her weekly wage from her bank account balance.\n$200 - $300 = $100\nSince Sally received no other money into her bank account this week, we need to subtract $100 from her bank account balance.\n$100 - $100 = $20\nTherefore, there were $20 withheld from Sally's wage.\n#### 20\nThe answer is: 20"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 72.5% | defines the required function 96.7% | mean 266 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(grammarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmar'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = []\n    for i in list1:\n        if i != list1 and not all(isinstance(i, list1, list2)) and not all(isinstance(i, list2, list3)) and not all(isinstance(i, list1, list2, list3, list1) and not all(isinstance(i, list1, list2, list3, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1, list1,'
+python_math: n=200 | correct 50.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 302 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    kiwi_per_friend = 8\n    total_kiwi = 15\n    \n    kiwi_john = total_kiwi / kiwi_per_friend\n    \n    result = kiwi_john\n\n    return result'

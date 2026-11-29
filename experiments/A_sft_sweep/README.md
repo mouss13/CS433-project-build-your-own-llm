@@ -1,7 +1,7 @@
-# Phase A: SFT mixture sweep on the cluster baseline (28 Nov 2026)
+# Phase A: SFT mixture sweep on the cluster baseline (28–29 Nov 2026)
 
 - **Setup:** every variant fine-tunes the same base model, E2 (`d12_baseline`, rebuilt on Kuma), so only the SFT data
-  changes. Each job used 4 L40S GPUs. Round 1 (A1–A8) took 28 minutes, round 2 (A10–A12) took 15, round 3 (A13–A16) took 19 and round 4 (A19–A24) took 17.
+  changes. Each job used 4 L40S GPUs. Round 1 (A1–A8) took 28 minutes, round 2 (A10–A12) took 15, round 3 (A13–A16) took 19, round 4 (A19–A24) took 17 and round 5 (A25–A30) took 23.
 - **Script:** [`runs/sft_sweep.sh`](../../runs/sft_sweep.sh).
 - **Files here:** `<id>-<name>.json` is the official evaluation, and `<id>-<name>.analysis.{json,txt}` is the error
   analysis.
@@ -33,11 +33,18 @@
 | A22 nochat_then_calc_r2 | the pass of A15 on A21 | 224 + 21 | 28.0 | 18.4 | 39.0 | 1.1 | 21.62 | 37.4% |
 | A23 nochat_then_calc_lowlr_r2 | the pass of A16 on A21 | 224 + 21 | 18.0 | 17.7 | 53.0 | 2.2 | 22.72 | 37.4% |
 | A24 nochat_then_calc_r3 | the pass of A15 again on A10 | 224 + 21 | **45.0** | 15.0 | 46.0 | 2.2 | **27.04** | 37.4% |
+| A25 all_no_chat_r3 | repeat of A10 | 224 | 4.5 | 21.1 | 50.5 | 1.1 | 19.30 | 37.1% |
+| A26 r3_then_calc | the pass of A15 on A25 | 224 + 21 | 31.5 | 19.7 | 41.5 | 0.0 | 23.18 | 37.4% |
+| A27 all_no_chat_r4 | repeat of A10 | 224 | 4.0 | 17.0 | 48.5 | 1.1 | 17.65 | 37.1% |
+| A28 r4_then_calc | the pass of A15 on A27 | 224 + 21 | 35.5 | 12.9 | 39.0 | 1.1 | 22.13 | 37.4% |
+| A29 all_no_chat_r5 | repeat of A10 | 224 | 7.5 | 14.3 | 53.5 | 1.1 | 19.10 | 37.1% |
+| A30 r5_then_calc | the pass of A15 on A29 | 224 + 21 | 35.0 | 17.7 | 50.5 | 1.1 | 26.07 | 37.4% |
 
 **Noise:** the baseline recipe has been run five times: 8.87 and 5.95 (README), 5.35 (E0), 7.52 (E2) and 6.44 (A1,
 the same base as E2 with a new SFT run). A8, A10, A15 and A16 are far outside that range. Round 4 repeated A10, A15 and A16
 (A21–A24): two runs of the same recipe differ by up to 5.4 points, so a gap of a few points between two single runs is
-not a result (findings 15 and 16).
+not a result (findings 15 and 16). Round 5 added three lineages (A25–A30): over five runs, the recipe of A10 has a
+standard deviation of 1.53 points and the recipe of A15 one of 2.19 (findings 20 and 21).
 
 ## Error analysis (math completions regenerated on one GPU)
 
@@ -64,6 +71,12 @@ not a result (findings 15 and 16).
 | A22 nochat_then_calc_r2 | 81.5% | 19.5% | 96.6% | 98.0% | 3.4% | 97.5% | 64.8% |
 | A23 nochat_then_calc_lowlr_r2 | 31.0% | 12.5% | 62.6% | 95.9% | 2.7% | 100.0% | 71.4% |
 | A24 nochat_then_calc_r3 | 92.5% | 9.0% | 95.2% | 97.3% | 3.4% | 98.5% | 63.7% |
+| A25 all_no_chat_r3 | 8.5% | 12.0% | 10.2% | 97.3% | 3.4% | 99.0% | 72.5% |
+| A26 r3_then_calc | 76.5% | 18.0% | 96.6% | 99.3% | 4.1% | 96.0% | 61.5% |
+| A27 all_no_chat_r4 | 4.0% | 20.0% | 10.9% | 98.0% | 2.0% | 99.0% | 76.9% |
+| A28 r4_then_calc | 81.5% | 13.0% | 97.3% | 96.6% | 6.1% | 95.5% | 64.8% |
+| A29 all_no_chat_r5 | 6.5% | 8.0% | 11.6% | 99.3% | 2.7% | 98.5% | 76.9% |
+| A30 r5_then_calc | 85.0% | 18.5% | 98.6% | 99.3% | 2.7% | 97.0% | 67.0% |
 
 The accuracies in the analysis files differ from the official ones by one to three problems. The completions were
 regenerated on one GPU, while the official run used four, and bf16 numerics depend on the batch shape.
@@ -183,3 +196,49 @@ Final score by first-pass checkpoint and by learning rate of the pass:
 - **Arithmetic remains the largest gap.** With the calculator called on 93% of questions, 40.5% and 45.0% are solved
   (A15, A24). Among the calculator calls on arithmetic, 32.5% to 51.6% give the right answer in the five passes of
   round 4 (finding 13).
+
+## Findings of round 5 (A25–A30)
+
+Round 5 runs the recipe of A15 three more times: A25, A27 and A29 are the SFT of A10 again, and A26, A28 and A30
+apply the calculator pass at the default learning rate to each of them. The same six runs were made on the base model
+B5, and the comparison of the two bases is in [`../B_pretrain_mixtures/`](../B_pretrain_mixtures/). E2 now has five
+lineages, where a lineage is one first pass and the pass that follows it:
+
+| First pass | Final | Validation bpb | Calculator pass | Final | Gain |
+|---|---|---|---|---|---|
+| A10 | 21.87 | 0.2339 | A15 | 26.26 | +4.39 |
+| A21 | 19.09 | 0.2341 | A22 | 21.62 | +2.53 |
+| A25 | 19.30 | 0.2339 | A26 | 23.18 | +3.88 |
+| A27 | 17.65 | 0.2342 | A28 | 22.13 | +4.48 |
+| A29 | 19.10 | 0.2343 | A30 | 26.07 | +6.97 |
+| Mean (standard deviation) | 19.40 (1.53) | | | 23.85 (2.19) | +4.45 (1.61) |
+
+A24, the second run of the pass on the checkpoint of A10 (27.04), is left out of the means so that each first pass
+counts once.
+
+20. **The SFT of A10 scores 19.40 on average over five runs, and A10 itself was the highest of the five.** The runs
+    span 17.65 to 21.87, with a standard deviation of 1.53. Rounds 2 and 3 compared single runs of other mixtures
+    with the 21.87 of A10. A13 and A14 (more TinyGSM, 20.06 and 20.60) are inside the range of the five runs, so they
+    do not show that more TinyGSM helps or hurts. A8 (the same mixture with SmolTalk, 16.78) is below all five, by
+    0.9 to 5.1 points, and was run once.
+21. **The calculator pass adds 4.45 points on average.** It raised the score in all five lineages, by 2.53 to 6.97
+    points. On average arithmetic goes from 5.7% to 34.1%, python_math from 52.4% to 43.2% and GSM8K from 18.0% to
+    17.0%. The recipe of A15 scores 23.85 on average, with a standard deviation of 2.19. Its first two scores (26.26,
+    and 27.04 for A24) came from the best of the five first passes.
+22. **The validation loss is the same in the five first passes and the score is not.** The validation bpb is between
+    0.2339 and 0.2343, and the scores span 4.2 points. Of the 638 problems, 398 are solved by none of the five first
+    passes, 64 by all five, and 176 by one to four of them.
+23. **Correction to finding 19: the held-out bpb of the pass mixture does not rise in every pass.** In round 5 it
+    rises in A26 (0.2632 to 0.2655) and in A30 (0.2640 to 0.2711), and it falls in A28 (0.2634 to 0.2576). A30 has
+    the highest value at the end and the highest score of the three (26.07), and A28 has the lowest value and the
+    lowest score (22.13). The conclusion of finding 19 holds: this loss does not show what the pass does.
+
+## What round 5 changes
+
+- **Expect about 24 from this recipe on E2, not 26 or 27.** The two highest scores so far (26.26 and 27.04) both
+  started from the best of the five first passes.
+- **The pass is confirmed on E2:** it gains 2.5 to 7.0 points in five lineages out of five. Its learning rate is
+  still open: the two lineages at 0.2 (A16 and A23) score 24.45 and 22.72, inside the range at the default.
+- **The comparison with the base model B5** is in [`../B_pretrain_mixtures/`](../B_pretrain_mixtures/): the mixture
+  with math and code is ahead before the pass and behind after it, and neither gap is larger than the noise.
+- **Arithmetic is still the largest gap:** 28.0% to 40.5% after the pass on E2.

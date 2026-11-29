@@ -10,6 +10,7 @@ Access was opened to the course on 27 Nov 2026. Everything below was checked on 
   `mig12gb` and `mig24gb` are small slices of an H100, good for debugging.
 - **Per-student limits:** 4 GPUs at once, 8 CPU cores per L40S, 5.9 GB of RAM per core, 1 day per job. The default
   time limit is 5 minutes, so always set `--time`.
+  The QOS lists 4 GPUs per student, but on 29 Nov two 4-GPU jobs of one student ran at the same time (round 5).
 - **Cost:** `sbatch` reports CHF 0.00 for jobs on the course account.
 - **Internet:** the compute nodes can reach Hugging Face, PyPI and GitHub, so data builds run inside jobs.
 

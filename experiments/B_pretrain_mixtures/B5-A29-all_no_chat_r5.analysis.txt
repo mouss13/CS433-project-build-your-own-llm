@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 02:19:47,817 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 02:19:47,818 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_web_math_code_all_no_chat_r5 with step 224
+2026-11-29 02:19:48,217 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_web_math_code/A29-all_no_chat_r5.raw_math.jsonl; same verdict as the official run on 340/347) ===
+arithmetic: n=200 | correct 4.5% | calculator 2.5% (correct when used 20.0%) | '####' 90.5% | no answer 0.0% | copied from question 22.5% | hit 512 tokens 8.5% | looping 8.5% | mean 152 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 30
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find the number of times 37 is multiplied by 37.\nWe can do this by multiplying 37 by 1/9.\n37 * 1/9 = 1/3\nSo, 90 times 37 is equal to 1/3 * 90 = 30.\n#### 30\nThe answer is: 30'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 294
+      Q: 'What is 126 plus 390?'
+      A: 'To add the numbers, we need to find the sum of the numbers.\nThe sum of the numbers is 126 + 390 = 456.\nTo find the number of terms, we divide the sum by the number of terms.\n456 / 3 = 192.\nSo, 126 + 390 = 192.\nTherefore, 126 + 390 = 294.\n#### 294\nThe answer is: 294'
+gsm8k_easy: n=147 | correct 26.5% | calculator 6.1% (correct when used 11.1%) | '####' 98.6% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 0.7% | looping 1.4% | mean 112 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 112
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 * 16 = $288. \nHe started with $12.48 and spent $288, so he has 12.48 - 288 = -$112 left.\n#### 112\nThe answer is: 112'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 62
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 and she has received no other money into her bank account this week, so she has $200 - $420 = $8 left in her bank account.\nHer weekly wage should be $300, so she received $300 / $30 = $10 per week.\nSince she received $10 per week, she must have received $10 * 7 = $70 in total.\nTherefore, Sally received $70 - $8 = $62 withheld from her wage.\n#### 62\nThe answer is: 62"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 85.7% | defines the required function 96.7% | mean 185 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in list1:\n        for w in list2:\n            if l[0] < l[1]:\n                result.append(list1[l])\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n): \n    if (n == 0): \n        return 0\n    elif (n == 1): \n        return 1\n    else: \n        return n[:(n+1)]; '
+python_math: n=200 | correct 49.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 292 chars
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_Bethany = 41\n    Pen_Bethany -= 34\n    result = Pen_Bethany\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower = 292\n    Flower_Clasped = 40\n    \n    Flower_Clasped_by_Richard = Flower_Clasped - Flower_Clasped\n    \n    result = Flower_Clasped_by_Richard\n\n    return result'

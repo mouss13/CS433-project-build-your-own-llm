@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 02:14:39,727 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 02:14:39,728 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_web_math_code_r4_then_calc with step 21
+2026-11-29 02:14:40,117 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_web_math_code/A28-r4_then_calc.raw_math.jsonl; same verdict as the official run on 333/347) ===
+arithmetic: n=200 | correct 21.0% | calculator 63.0% (correct when used 33.3%) | '####' 83.0% | no answer 0.0% | copied from question 26.5% | hit 512 tokens 18.0% | looping 21.0% | mean 168 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 99
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 37 is multiplied by 90.\n90 * x = 990\nx = 990 / 90 = <|python_start|>990/90<|python_end|><|output_start|>11.0<|output_end|>11.0\nThe number of times 37 is multiplied by 11 equals 99 times 37.\n#### 99'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: "To solve this problem, we need to determine the value of 298, which represents the number of years from now.\nLet's break down the information given:\nNumber of years from now: 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\nWe know that this represents the number of years from now that we need to add 787 to the current number.\nLet's set up the equation:\n298 + 787 = 298 + 787\nLet's simplify and solve for x:\n298 + 787 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 231 + 787\n231 = 787\nTherefore, the value of 298 minus 787 is 29"
+gsm8k_easy: n=147 | correct 19.7% | calculator 98.0% (correct when used 20.1%) | '####' 97.3% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 2.7% | looping 3.4% | mean 118 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The hardware store has 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nThe software that David has left after buying the bolts is $12 - $0.48 = $<|python_start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received no other money into her bank account this week.\nHer bank account holds $200 this week, so after receiving $300 from her wage, she has $200-$300 = $<|python_start|>200-300<|python_end|><|output_start|>-100<|output_end|>-100 left.\nIf her wage after receiving $300 is $420, she has $420-$100 = $<|python_start|>420-100<|python_end|><|output_start|>320<|output_end|>320 withheld.\n#### 320'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 80.2% | defines the required function 97.8% | mean 177 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    return(' '.join(re.sub('[a-z0-9]', '', string))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in list1:\n        result.append(l)\n    return result'
+python_math: n=200 | correct 42.5% | empty 0.0% | valid Python 98.0% | defines the required function 100.0% | mean 307 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtains had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    george_cherry = 65\n    \n    george_capacity = george_cherry - cherry_cherry\n    \n    result = george_capacity\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elin wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwis would have?\n    """\n    kiwis = 0\n    friends = 15\n    kiwis = kiwis + 8\n    result = kiwis\n\n    return result'

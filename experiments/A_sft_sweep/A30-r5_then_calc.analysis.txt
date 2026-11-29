@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 02:20:28,465 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 02:20:28,466 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_baseline_r5_then_calc with step 21
+2026-11-29 02:20:28,861 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_baseline/A30-r5_then_calc.raw_math.jsonl; same verdict as the official run on 330/347) ===
+arithmetic: n=200 | correct 34.5% | calculator 85.0% (correct when used 40.6%) | '####' 89.0% | no answer 2.0% | copied from question 13.5% | hit 512 tokens 14.0% | looping 18.5% | mean 140 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 13
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 37 is multiplied by 0. We get 37 * 0.5 = <|python_start|>37*0.5<|python_end|><|output_start|>18.5<|output_end|>18.5.\nSo, 18.5 * 0.5 = <|python_start|>18.5*0.5<|python_end|><|output_start|>9.25<|output_end|>9.25.\nThat means 9.25 * x = 18.5.\nSo x = 18.5 * 0.75 = <|python_start|>18.5*0.75<|python_end|><|output_start|>13.875<|output_end|>13.875 times 37.\n#### 13'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'The number of additional 126 is 390 - 126 = <|python_start|>390-126<|python_end|><|output_start|>264<|output_end|>264.\nThe total number of 126 and 264 is 126 + 264 = <|python_start|>126+264<|python_end|><|output_start|>390<|output_end|>390.\n#### 390'
+gsm8k_easy: n=147 | correct 17.7% | calculator 98.6% (correct when used 17.9%) | '####' 99.3% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 1.4% | looping 2.7% | mean 111 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's wage should be $300 this week, and her bank account held $200 at the start of the week, then she was earning $300+$420=<|python_start|>300+420<|python_end|><|output_start|>720<|output_end|>720 this week.\nSince her bank account held $200 at the start of the week, therefore, she was withheld by $720-420=<|python_start|>720-420<|python_end|><|output_start|>300<|output_end|>300\n#### 300"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 14
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'If Bob had 3 orange fish in his ornamental fish pond, he bought 2*3=<|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 white fish.\nIf he had 4 white fish in his ornamental fish pond, he bought 4*2=<|python_start|>4*2<|python_end|><|output_start|>8<|output_end|>8 white fish.\nIn total, Bob bought 6+8=<|python_start|>6+8<|python_end|><|output_start|>14<|output_end|>14 white fish.\n#### 14'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 67.0% | defines the required function 94.5% | mean 207 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n flag = re.compile(r".*[\\w_]$")\n for each, in_ch = re.search(flag, string)\n if not, the flag is set to set to set and return None\n for every other, the flag is set to set to set and return None'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = 0\n    for lists in list1:\n        if intersection_nested_lists(list1) == list1:\n            result += intersection_nested_lists(list1)\n    return result'
+python_math: n=200 | correct 50.5% | empty 0.0% | valid Python 97.0% | defines the required function 100.0% | mean 322 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    total_cherry = 211\n    total_george = 65\n    \n    result = total_george\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonus raspberry Bonnie had initially?\n    """\n    raspberry_amount = 0\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    '

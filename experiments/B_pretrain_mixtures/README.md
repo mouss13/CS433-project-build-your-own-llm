@@ -130,3 +130,117 @@ Scores (official evaluation, accuracy in %). The runs on E2 are in [`../A_sft_sw
 The score does not choose between the two mixtures. The SFT validation loss and the form of the code answers favour
 the mixture with math and code, and the calculator pass may work less well on it. The choice for the final run stays
 open until the recipes are repeated on B5, as they were on E2.
+
+## Repeats on both bases: round 5 (29 Nov 2026)
+
+- **Setup:** the recipe of A15 was run three more times on each d12 base (variants A25–A30 of
+  `runs/sft_sweep.sh`): the SFT of A10 (A25, A27, A29), each followed by the calculator pass at the default learning
+  rate (A26, A28, A30). With the earlier runs, E2 has five lineages and B5 has four, where a lineage is one first
+  pass and the pass that follows it. A24, a second run of the pass on the checkpoint of A10, is left out so that
+  each first pass counts once.
+- **Cost:** 9.94e16 FLOPs per lineage, 5.96e17 for the six.
+- **Jobs:** one per base, 23 and 22 minutes on 4 L40S GPUs.
+- **Script:** [`slurm/round5.sh`](../../slurm/round5.sh).
+- **Files here:** `B5-A25-…` to `B5-A30-…`, with the same four files per variant as for B5 above. The runs on E2 are
+  in [`../A_sft_sweep/`](../A_sft_sweep/).
+- **Statistics:** [`analysis/compare_groups.py`](../../analysis/compare_groups.py) prints the means, the standard
+  deviations and the tests of the second table below:
+
+  ```bash
+  # the first passes, then the lineages after the calculator pass
+  python -m analysis.compare_groups --a E2 experiments/A_sft_sweep/{A10,A21,A25,A27,A29}-*.json \
+                                    --b B5 experiments/B_pretrain_mixtures/B5-{A10,A25,A27,A29}-*.json
+  python -m analysis.compare_groups --a E2 experiments/A_sft_sweep/{A15,A22,A26,A28,A30}-*.json \
+                                    --b B5 experiments/B_pretrain_mixtures/B5-{A15,A26,A28,A30}-*.json
+  ```
+
+Final score of every lineage (official evaluation, %):
+
+| Base | First pass | SFT of A10 | Calculator pass | After the pass | Gain |
+|---|---|---|---|---|---|
+| E2 | A10 | 21.87 | A15 | 26.26 | +4.39 |
+| E2 | A21 | 19.09 | A22 | 21.62 | +2.53 |
+| E2 | A25 | 19.30 | A26 | 23.18 | +3.88 |
+| E2 | A27 | 17.65 | A28 | 22.13 | +4.48 |
+| E2 | A29 | 19.10 | A30 | 26.07 | +6.97 |
+| B5 | B5-A10 | 21.51 | B5-A15 | 22.20 | +0.69 |
+| B5 | B5-A25 | 21.14 | B5-A26 | 23.64 | +2.50 |
+| B5 | B5-A27 | 20.79 | B5-A28 | 22.66 | +1.87 |
+| B5 | B5-A29 | 20.76 | B5-A30 | 19.74 | −1.02 |
+
+Mean ± standard deviation over the lineages (accuracy in %). The last column is the p-value of an exact two-sided
+permutation test on the difference of the means, over the 126 ways to split the nine runs into five and four. Ten
+tests are shown, with no correction for multiple tests.
+
+| Stage | Measure | E2 (5 runs) | B5 (4 runs) | B5 − E2 | p |
+|---|---|---|---|---|---|
+| SFT of A10 | Final | 19.40 ± 1.53 | 21.05 ± 0.35 | +1.65 | 0.095 |
+| SFT of A10 | Arithmetic | 5.70 ± 1.52 | 5.12 ± 0.85 | −0.58 | 0.508 |
+| SFT of A10 | GSM8K easy | 17.96 ± 3.32 | 26.53 ± 1.84 | +8.57 | 0.016 |
+| SFT of A10 | Python math | 52.40 ± 3.61 | 49.25 ± 0.87 | −3.15 | 0.143 |
+| SFT of A10 | MBPP easy | 1.54 ± 0.60 | 3.30 ± 0.90 | +1.76 | 0.024 |
+| After the pass | Final | 23.85 ± 2.19 | 22.06 ± 1.66 | −1.79 | 0.238 |
+| After the pass | Arithmetic | 34.10 ± 4.68 | 22.38 ± 2.93 | −11.73 | 0.016 |
+| After the pass | GSM8K easy | 17.01 ± 2.59 | 15.99 ± 2.51 | −1.02 | 0.627 |
+| After the pass | Python math | 43.20 ± 4.98 | 45.75 ± 2.90 | +2.55 | 0.413 |
+| After the pass | MBPP easy | 1.10 ± 0.78 | 4.12 ± 2.89 | +3.02 | 0.071 |
+
+One value per lineage, in the order of the first table. The calculator rates come from the error analysis, whose
+math completions are regenerated on one GPU.
+
+| Measure | E2 (five lineages) | B5 (four lineages) |
+|---|---|---|
+| SFT validation bpb after the SFT of A10 | 0.2339, 0.2341, 0.2339, 0.2342, 0.2343 | 0.2185, 0.2187, 0.2186, 0.2184 |
+| GSM8K problems solved before the pass (of 147) | 32, 23, 31, 25, 21 | 43, 37, 38, 38 |
+| GSM8K problems solved after the pass | 24, 27, 29, 19, 26 | 21, 22, 29, 22 |
+| Calculator on GSM8K before the pass | 7.5%, 9.5%, 10.2%, 10.9%, 11.6% | 6.1%, 6.8%, 8.8%, 6.1% |
+| Calculator on GSM8K after the pass | 96.6%, 96.6%, 96.6%, 97.3%, 98.6% | 95.2%, 96.6%, 98.0%, 97.3% |
+| Calculator on arithmetic after the pass | 93.0%, 81.5%, 76.5%, 81.5%, 85.0% | 70.5%, 71.5%, 63.0%, 66.5% |
+| Right answers among the calculator calls on arithmetic, after the pass | 43.0%, 32.5%, 38.6%, 42.9%, 40.6% | 34.0%, 30.8%, 33.3%, 28.6% |
+| MBPP problems solved before the pass (of 91) | 2, 2, 1, 1, 1 | 3, 4, 3, 2 |
+| MBPP problems solved after the pass | 2, 1, 0, 1, 1 | 5, 6, 4, 0 |
+| Valid Python on mbpp before the pass | 78.0%, 72.5%, 72.5%, 76.9%, 76.9% | 83.5%, 86.8%, 82.4%, 85.7% |
+| Valid Python on mbpp after the pass | 69.2%, 64.8%, 61.5%, 64.8%, 67.0% | 84.6%, 85.7%, 80.2%, 74.7% |
+
+13. **Before the pass, the mixture with math and code is 1.65 points ahead (21.05 against 19.40, p = 0.095).** The
+    lead is in GSM8K and MBPP. Every first pass on B5 solves more GSM8K problems than every first pass on E2: 37 to
+    43 of 147 against 21 to 32 (26.5% against 18.0% on average, p = 0.016). MBPP is at 2 to 4 problems of 91 against
+    1 or 2 (p = 0.024). Python_math is 3.15 points lower on B5 (p = 0.14) and arithmetic is the same. This confirms
+    finding 11, which rested on one run, and it is the reverse of the d8 proxies (finding 5).
+14. **The calculator pass adds 4.45 points on E2 and 1.01 on B5, so after the pass E2 is 1.79 points ahead (23.85
+    against 22.06, p = 0.24).** The pass raises the score in all five lineages on E2, by 2.53 to 6.97 points. On B5
+    it raises it in three lineages of four, by 0.69 to 2.50, and lowers it by 1.02 in the fourth. The same test on
+    the gains of the two bases gives p = 0.016.
+15. **Arithmetic after the pass is lower on B5 in every run: 18.0% to 24.0%, against 28.0% to 40.5% on E2
+    (p = 0.016).** Both parts of the mechanism are weaker. The calculator is called on 63.0% to 71.5% of arithmetic
+    questions, against 76.5% to 93.0%. When it is called, the answer is right in 28.6% to 34.0% of cases, against
+    32.5% to 43.0%.
+16. **The pass removes the GSM8K lead of B5.** GSM8K falls from 26.5% to 16.0% on B5, and from 18.0% to 17.0% on E2.
+    Before the pass, both bases call the calculator on 6% to 12% of GSM8K problems, and after it on 95% to 99%. The
+    lead of B5 was in answers written without the calculator, and the pass replaces that way of answering on both
+    bases.
+17. **The SFT validation loss is lower on B5 in every run, and it does not predict the score after the pass.** After
+    the SFT of A10 it is 0.2184 to 0.2187 on B5 and 0.2339 to 0.2343 on E2. The base with the lower loss scores
+    higher before the pass and lower after it.
+18. **Before the pass, scores vary less between runs on B5.** The standard deviation of the final score is 0.35 over
+    four runs, against 1.53 over five on E2. After the pass the two are close (1.66 and 2.19). These are estimates
+    from few runs.
+19. **MBPP stays higher on B5**, before the pass (3.3% against 1.5%) and after it (4.1% against 1.1%, p = 0.071).
+    Its first-pass answers are valid Python in 82.4% to 86.8% of cases, against 72.5% to 78.0%. One problem is 1.1%
+    of this subset, so these are differences of two or three problems.
+
+## Decision after the repeats
+
+- **The score still does not choose a mixture.** With the whole recipe, FineWeb alone is 1.79 points ahead
+  (p = 0.24). Without the pass, the mixture with math and code is 1.65 points ahead (p = 0.095). Both gaps are
+  smaller than the range of one recipe on one base (17.65 to 21.87 for the first passes on E2).
+- **The mixture changes where the points come from.** Math and code in pretraining add GSM8K and MBPP problems
+  before the pass. The pass then gains less arithmetic on that base and removes its GSM8K lead.
+- **The rule of [`PLAN.md`](../PLAN.md) is not applied.** It was written before these runs: without a difference of
+  several points, choose the mixture on the SFT validation loss. That loss is lower on B5 in every run, and the
+  score after the pass is not higher there (finding 17), so it is not a sound basis for the choice.
+- **What would settle it** is the calculator pass on B5. If B5 reached the arithmetic of E2 after the pass (34.1%
+  instead of 22.4%) with its other subsets unchanged, its mean would be 25.0, above the 23.85 of E2. No pass tuned
+  for B5 has been tried: the learning rate and the length of the pass were chosen on E2.
+- **Until then**, the recipe with the highest mean is FineWeb alone, the SFT of A10 and the pass at the default
+  learning rate: 23.85 over five lineages.

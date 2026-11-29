@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 02:12:51,289 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 02:12:51,290 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d12_web_math_code_all_no_chat_r4 with step 224
+2026-11-29 02:12:51,684 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_web_math_code/A27-all_no_chat_r4.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 5.5% | calculator 0.0% (correct when used -) | '####' 86.0% | no answer 1.0% | copied from question 24.5% | hit 512 tokens 13.5% | looping 14.0% | mean 186 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 110
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find 90 * 37.\n90 * 37 = 9900\nTo find 9900, we divide 9900 by 90.\n9900 / 90 = 110\nSo, 90 times 37 is 110.\n#### 110\nThe answer is: 110'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 200
+      Q: 'What is 126 plus 390?'
+      A: "To solve this problem, we need to add the numbers together and then add the numbers together.\nLet's break down the information given:\nNumber of numbers: 126 + 390 = 456\nAdding the numbers together: 456 + 126 = 576\nWe can set up the equation as follows:\nNumber of numbers + 126 + 390 = 576\nLet's simplify and solve for x:\nx + 126 + 390 = 576\nx + 516 = 576\nTo isolate x, we subtract 516 from both sides of the equation:\nx + 516 - 516 = 576 - 516\nx = 200\nTherefore, 126 + 390 = 200\n#### 200\nThe answer is: 200"
+gsm8k_easy: n=147 | correct 25.2% | calculator 8.8% (correct when used 7.7%) | '####' 95.9% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 3.4% | looping 2.7% | mean 120 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 29
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 * 16 = $288.98\nAfter paying for the bolts, David will have 12.48 - 288.98 = $.29 left\n#### 29\nThe answer is: 29'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 10
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 and she has received no other money into her bank account this week, so she has $200 - $420 = $8 left in her bank account.\nHer weekly wage should be $300, so she received $300 / $7 = 10 dollars withheld from her wage.\n#### 10\nThe answer is: 10"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 194 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    result = re.sub('[\\W\\]', '', string)  \n    return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in list1: \n        result.append(list1[0])\n    for l in list2: \n        result.append(list2[0])\n    return result'
+python_math: n=200 | correct 48.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_Bonnie = 80\n    raspberry_Bonnie_taken = 18\n    raspberry_Bonnie_initial = raspberry_Bonnie_taken + raspberry_Bonnie_taken\n    result = raspberry_Bonnie_initial\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberries = 14\n    \n    result = num_strawberries / num_friends\n\n    return result'
