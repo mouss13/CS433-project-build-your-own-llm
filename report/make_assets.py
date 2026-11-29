@@ -25,12 +25,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GEN, FIG = os.path.join(HERE, "generated"), os.path.join(HERE, "figures")
 SUB = ["math/arithmetic", "math/gsm8k_easy", "code/python_math", "code/mbpp_easy"]
 M = ["final", "arith", "gsm8k", "pymath", "mbpp"]
-AD, BD, CD = "experiments/A_sft_sweep", "experiments/B_pretrain_mixtures", "experiments/C1_d14_candidate"
-PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}"}
+AD, BD, CD, RD = "experiments/A_sft_sweep", "experiments/B_pretrain_mixtures", "experiments/C1_d14_candidate", "experiments/C2_rehearsal"
+PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}"}
 FOUR = [("A10", ["A15"]), ("A25", ["A26"]), ("A27", ["A28"]), ("A29", ["A30"])]
 # One lineage = one first SFT pass and the calculator pass(es) run from it. On E2 the checkpoint of A10 has two.
-LIN = {"E2": [("A10", ["A15", "A24"]), ("A21", ["A22"])] + FOUR[1:], "B5": FOUR, "C1": FOUR}
-BASES = ["E2", "B5", "C1"]
+# C2 is the rehearsal of the final pipeline: a second pretraining run of the recipe of E2.
+LIN = {"E2": [("A10", ["A15", "A24"]), ("A21", ["A22"])] + FOUR[1:], "B5": FOUR, "C1": FOUR,
+       "C2": [(f"sft{i}", [f"sft{i}_calc"]) for i in range(1, 5)]}
+BASES = ["E2", "C2", "B5", "C1"]
 B = 3e18
 
 
@@ -77,7 +79,7 @@ S = {(b, s, m): [st.mean(run(b, k)[m] for k in group) for group in ids(b, s)] fo
 mean = lambda b, s, m: st.mean(S[(b, s, m)])
 sd = lambda b, s, m: st.stdev(S[(b, s, m)])
 GAIN = {(b, m): [y - x for x, y in zip(S[(b, 0, m)], S[(b, 1, m)])] for b in BASES for m in M}
-TEST = {(b, s, m): permutation_p(S[(b, s, m)], S[("E2", s, m)])[0] for b in ("B5", "C1") for s in (0, 1) for m in M}
+TEST = {(b, s, m): permutation_p(S[(b, s, m)], S[("E2", s, m)])[0] for b in ("C2", "B5", "C1") for s in (0, 1) for m in M}
 
 
 def rates(base, stage, fam, sub, key):
@@ -119,7 +121,7 @@ def sci(x, d=2):
     return f"\\ensuremath{{{mant}\\times10^{{{int(exp)}}}}}"
 
 
-TAG = {"E2": "Etwo", "B5": "Bfive", "C1": "Cone"}
+TAG = {"E2": "Etwo", "C2": "Ctwo", "B5": "Bfive", "C1": "Cone"}
 for b in BASES:
     t = TAG[b]
     num(t + "FirstMean", f2(mean(b, 0, "final")))
@@ -137,7 +139,11 @@ for b in BASES:
     num(t + "CalcPass", rng(rates(b, 1, "math", "arithmetic", "calculator_rate")))
     num(t + "RightPass", rng(rates(b, 1, "math", "arithmetic", "accuracy_when_calculator")))
     num(t + "RightPassMean", f"{st.mean(rates(b, 1, 'math', 'arithmetic', 'accuracy_when_calculator')):.0f}\\%")
-for b in ("B5", "C1"):
+    num(t + "LoopPass", rng(rates(b, 1, "math", "arithmetic", "looping_rate")))
+    num(t + "GsmCalcFirst", rng(rates(b, 0, "math", "gsm8k_easy", "calculator_rate")))
+    num(t + "GsmCalcPass", rng(rates(b, 1, "math", "gsm8k_easy", "calculator_rate")))
+    num(t + "GsmRightPass", rng(rates(b, 1, "math", "gsm8k_easy", "accuracy_when_calculator")))
+for b in ("C2", "B5", "C1"):
     t = TAG[b]
     for s, stage in ((0, "First"), (1, "Pass")):
         num(t + stage + "Diff", signed(mean(b, s, "final") - mean("E2", s, "final")))
@@ -151,7 +157,34 @@ num("EtwoFirstMax", f2(max(S[("E2", 0, "final")])))
 num("EtwoGainMin", signed(min(GAIN[("E2", "final")])))
 num("EtwoGainMax", signed(max(GAIN[("E2", "final")])))
 num("ConeRule", f2(mean("E2", 1, "final") + 1.5))
-num("EtwoGsmCalcPass", rng(rates("E2", 1, "math", "gsm8k_easy", "calculator_rate")))
+
+# The second pretraining run of the recipe of E2 (the rehearsal C2), and the four base models together.
+gain_p, _ = permutation_p(GAIN[("C2", "final")], GAIN[("E2", "final")])
+num("CtwoGainP", pval(gain_p))
+num("CtwoGainMin", signed(min(GAIN[("C2", "final")])))
+num("CtwoGainMax", signed(max(GAIN[("C2", "final")])))
+num("CtwoPassMin", f2(min(S[("C2", 1, "final")])))
+num("CtwoPassMax", f2(max(S[("C2", 1, "final")])))
+num("CtwoGsmDrop", f1(mean("C2", 0, "gsm8k") - mean("C2", 1, "gsm8k")))
+num("PassSpread", f2(mean("E2", 1, "final") - mean("C2", 1, "final")))
+# The text says that no two of the four base models are further apart after the pass than the two runs of one recipe.
+assert mean("E2", 1, "final") - mean("C2", 1, "final") == max(mean(x, 1, "final") - mean(y, 1, "final") for x in BASES for y in BASES)
+num("CtwoVsConePassP", pval(permutation_p(S[("C2", 1, "final")], S[("C1", 1, "final")])[0]))
+num("CtwoVsBfiveFirstGsmP", f"{permutation_p(S[('C2', 0, 'gsm8k')], S[('B5', 0, 'gsm8k')])[0]:.2f}")
+all_first = [x for b in BASES for x in S[(b, 0, "final")]]
+num("FirstAllRuns", str(len(all_first)))
+num("FirstAllMin", f2(min(all_first)))
+num("FirstAllMax", f2(max(all_first)))
+num("FirstBaseMin", f2(min(mean(b, 0, "final") for b in BASES)))
+num("FirstBaseMax", f2(max(mean(b, 0, "final") for b in BASES)))
+num("GsmFirstOthers", f"{min(mean(b, 0, 'gsm8k') for b in BASES[1:]):.1f}--{max(mean(b, 0, 'gsm8k') for b in BASES[1:]):.1f}\\%")
+assert mean("E2", 0, "gsm8k") < min(mean(b, 0, "gsm8k") for b in BASES[1:])
+selection = load_json(RD + "/selection.json")
+chosen = [c for c in selection["candidates"] if c["model"] == selection["chosen"]]
+assert len(chosen) == 1 and chosen[0]["final_score"] == max(c["final_score"] for c in selection["candidates"])
+assert chosen[0]["model"].endswith("sft1"), chosen[0]["model"]            # a checkpoint from before the second pass
+num("CtwoSelected", f2(chosen[0]["final_score"]))
+num("CtwoSubmission", f2(scores(load_json(RD + "/package_eval.json"))["final"]))
 for name, variant in (("Long", LONG), ("Gsm", GSM)):
     d, p, up, n = paired(variant, "final")
     num("Pass" + name + "Diff", signed(d))
@@ -222,6 +255,8 @@ def exploration():
         + sum(b5[k]["sft_flops"] for k in ("A26", "A28", "A30"))
         + sum(b5[k]["sft_flops"] - b5["A10"]["sft_flops"] for k in ("A31", "A33", "A34", "A35", "A36", "A38", "A39", "A40")),
         "d14 on FineWeb (C1)": c1["A10"]["pretrain_flops"] + sum(c1[k]["sft_flops"] for k in ("A15", "A26", "A28", "A30")),
+        "rehearsal of the runner: second d12 on FineWeb (C2)": run("C2", "sft1")["budget"]["pretrain_flops"]
+        + sum(run("C2", f"sft{i}_calc")["budget"]["sft_flops"] for i in range(1, 5)),
     }
     return parts
 
@@ -278,8 +313,8 @@ def tab_sft():
 
 
 def tab_bases():
-    """Table 2: the same post-training on three base models."""
-    name = {"E2": "d12, FineWeb", "B5": "d12, FineWeb + math + code", "C1": "d14, FineWeb"}
+    """Table 2: the same post-training on four base models. The first two are two runs of one pretraining recipe."""
+    name = {"E2": "d12, FineWeb, run 1", "C2": "d12, FineWeb, run 2", "B5": "d12, FineWeb + math + code", "C1": "d14, FineWeb"}
     out = ""
     for b in BASES:
         share_b = 100 * run(b, LIN[b][0][1][0])["budget"]["fraction_of_budget"]
@@ -294,7 +329,8 @@ def tab_bases():
 
 
 def tab_compute():
-    """Table 3: the compute table of the submission (a checkpoint from a second pass) and of the whole pipeline."""
+    """Table 3: the compute table of the submission (a checkpoint from before or after the second pass) and of the
+    whole pipeline."""
     pc = lambda x: f"{100 * x / B:.2f}"
     e = lambda x: f"${x / 1e18:.3f}$"
     out = row(["$C_\\text{pretrain}$ (d12, 1.32B tokens)", e(pre), pc(pre)])
@@ -302,7 +338,8 @@ def tab_compute():
     out += row(["$C_\\text{SFT}$, second pass (21 steps)", e(sft_full - sft_first), pc(sft_full - sft_first)])
     out += row(["$C_\\text{RL}$ (no RL tokens)", "$0$", "0.00"])
     out += "\\midrule\n"
-    out += row(["$C_\\text{total}$ of the submitted checkpoint", e(pre + sft_full), pc(pre + sft_full)])
+    out += row(["$C_\\text{total}$, checkpoint before the second pass", e(pre + sft_first), pc(pre + sft_first)])
+    out += row(["$C_\\text{total}$, checkpoint after the second pass", e(pre + sft_full), pc(pre + sft_full)])
     out += row(["$C_\\text{data}$ (no model-based selection)", "$0$", "--"])
     out += "\\midrule\n"
     out += row([f"Whole pipeline ({LINEAGES} lineages)", e(pipeline), pc(pipeline)])
@@ -366,6 +403,11 @@ def tab_log():
         r = load_json(p)
         out += line("C1-" + kid, "d14 on FineWeb; " + LABEL[kid].replace("A10 again", "SFT of A10").replace("A8 without chat", "SFT of A10"),
                     scores(r), r["budget"])
+    out += "\\midrule\n"
+    for i in range(1, 5):
+        for kid, label in ((f"sft{i}", "SFT of A10"), (f"sft{i}_calc", f"pass on C2-sft{i}")):
+            r = load_json(path("C2", kid, "json"))
+            out += line("C2-" + kid.replace("_", "\\_"), "d12 on FineWeb, second run; " + label, scores(r), r["budget"])
     return out
 
 
@@ -421,8 +463,8 @@ def fig_recipe(plt):
 
 
 def fig_pass(plt):
-    """Final score of every lineage before and after the calculator pass, on the three base models."""
-    titles = {"E2": "d12, FineWeb", "B5": "d12, FineWeb\n+ math + code", "C1": "d14, FineWeb"}
+    """Final score of every lineage before and after the calculator pass, on the four base models."""
+    titles = {"E2": "d12, FineWeb\nrun 1", "C2": "d12, FineWeb\nrun 2", "B5": "d12, + math\n+ code", "C1": "d14, FineWeb\n"}
     fig, axes = plt.subplots(1, len(BASES), figsize=(3.45, 2.0), sharey=True)
     for ax, b in zip(axes, BASES):
         style(ax)
@@ -435,11 +477,11 @@ def fig_pass(plt):
         ax.text(0.5, 0.04, f"mean {m1 - m0:+.1f}".replace("-", "\u2212"), transform=ax.transAxes, ha="center", va="bottom", fontsize=7, color=INK)
         ax.set_xticks([0, 1])
         ax.set_xticklabels(["SFT", "+ pass"], fontsize=7)
-        ax.set_xlim(-0.35, 1.35)
-        ax.set_ylim(14, 28)
+        ax.set_xlim(-0.4, 1.4)
+        ax.set_ylim(11.5, 28)
         ax.set_yticks([15, 20, 25])
     axes[0].set_ylabel("Final score (validation)", fontsize=7, color="#52514e")
-    fig.tight_layout(pad=0.3, w_pad=0.6)
+    fig.tight_layout(pad=0.3, w_pad=0.4)
     return fig
 
 
@@ -472,7 +514,8 @@ def main():
                 fig.savefig(os.path.join(args.png, name + ".png"), dpi=300)
             plt.close(fig)
         print(f"2 figures written to {FIG}")
-    for name in ("EtwoFirstMean", "EtwoPassMean", "BfivePassMean", "ConePassMean", "ConePassP", "PassLongDiff", "PassGsmDiff",
+    for name in ("EtwoFirstMean", "EtwoPassMean", "CtwoFirstMean", "CtwoPassMean", "CtwoGain", "CtwoGainP", "CtwoPassP",
+                 "BfivePassMean", "ConePassMean", "ConePassP", "PassLongDiff", "PassGsmDiff", "CtwoSelected", "CtwoSubmission",
                  "CPipelineShare", "CExploration", "CExplorationTimes", "NumRuns"):
         print(f"  {name} = {NUM[name]}")
     print("exploration:", {k: f"{v:.3e}" for k, v in EXPL.items()}, f"total {expl_total:.4e}")
