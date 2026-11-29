@@ -1,0 +1,20 @@
+% Written by report/make_assets.py from the result files. Do not edit.
+\begin{tabular}{lrrrrrrr}
+\toprule
+SFT data & Steps & Arithmetic & GSM8K easy & Python math & MBPP easy & Final & Calc. \\
+\midrule
+Baseline SFT: GSM8K, MBPP, 21K TinyGSM, chat & 84 & 3.5 & 4.1 & 22.5 & 0.0 & 7.52 & 2.5$^\dagger$ \\
+Baseline without chat & 21 & 19.5 & 1.4 & 2.5 & 0.0 & 5.84 & 65.0 \\
+Baseline with a quarter of the chat (ref.) & 37 & 6.5 & 2.7 & 8.0 & 0.0 & 4.31 & 34.5 \\
+\quad ref. + MetaMathQA & 141 & 2.5 & 14.3 & 29.0 & 1.1 & 11.72 & 4.5 \\
+\quad ref. + 5$\times$ TinyGSM & 75 & 4.0 & 4.8 & 31.5 & 0.0 & 10.07 & 11.5 \\
+\quad ref. + Magicoder & 87 & 3.0 & 6.8 & 23.0 & 1.1 & 8.48 & 6.0 \\
+\quad ref. + all three, GSM8K $\times2$ & 239 & 3.0 & 16.3 & 44.5 & 3.3 & 16.78 & 0.5 \\
+\midrule
+The same without chat ($n{=}5$) & 224 & 5.7 & 18.0 & 52.4 & 1.5 & 19.40 & 4--10 \\
+\quad + second SFT pass ($n{=}5$) & +21 & 34.5 & 16.9 & 43.2 & 1.1 & 23.93 & 76--93 \\
+\quad + pass at a quarter of the learning rate ($n{=}2$) & +21 & 16.0 & 20.7 & 53.8 & 3.8 & 23.59 & 24--31 \\
+\quad + pass twice as long ($n{=}5$) & +42 & 24.4 & 12.9 & 42.8 & 1.8 & 20.47 & 75--88 \\
+\quad + pass with 75\% of GSM8K rows ($n{=}5$) & +21 & 38.2 & 13.3 & 30.6 & 2.4 & 21.14 & 81--94 \\
+\bottomrule
+\end{tabular}
