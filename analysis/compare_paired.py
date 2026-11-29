@@ -18,17 +18,7 @@ import argparse
 import itertools
 import statistics
 
-from analysis.compare_groups import MEASURES, load_group
-
-
-def load_entries(entries):
-    """[(name, {measure: value in %})] for the entries that hold at least one evaluation result."""
-    out = []
-    for entry in entries:
-        runs = load_group(entry.split(","))
-        if runs:
-            out.append(("+".join(runs), {m: statistics.mean(r[m] for r in runs.values()) for m in MEASURES}))
-    return out
+from analysis.compare_groups import MEASURES, load_entries
 
 
 def sign_flip_p(diffs):

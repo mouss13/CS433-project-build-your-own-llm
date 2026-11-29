@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 15:06:42,203 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 15:06:42,205 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /work/cs-433/team_oghali/nanochat/chatsft_checkpoints/d14_web_all_no_chat_r4 with step 224
+2026-11-29 15:06:42,698 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d14_web/A27-all_no_chat_r4.raw_math.jsonl; same verdict as the official run on 344/347) ===
+arithmetic: n=200 | correct 6.5% | calculator 11.0% (correct when used 31.8%) | '####' 83.5% | no answer 4.0% | copied from question 19.5% | hit 512 tokens 16.0% | looping 16.5% | mean 174 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 30
+      Q: 'What is 90 times 37?'
+      A: 'To find the value of 90 times 37, we need to find the value of 37 that makes 90 times 37 equal to 37.\nLet\'s call the value of 37 "x".\nSo, 90 times 37 is equal to 90 * x.\nWe can set up the equation 90x = 37.\nTo solve for x, we divide both sides of the equation by 90: x = 37/90.\nThis simplifies to x = 1/3.\nTherefore, 90 times 37 is equal to 90 * 1/3 = 30.\n#### 30\nThe answer is: 30'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 508
+      Q: 'What is 126 plus 390?'
+      A: 'The total sum of the numbers is 126 + 390 = 504.\nThe sum of the numbers is 504 - 504 = 26.\nTherefore, 126 + 390 = 508 is equal to 508.\n#### 508\nThe answer is: 508'
+gsm8k_easy: n=147 | correct 25.2% | calculator 5.4% (correct when used 0.0%) | '####' 98.0% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 2.0% | looping 2.7% | mean 117 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 3
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $4.48.\nDavid started with $12.48 and paid $4.48, so he has $12.48 - $4.48 = $3.36 left.\n#### 3\nThe answer is: 3'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week.\nShe received no other money into her bank account this week.\nHer weekly wage should be $300.\nTo find out how much was withheld, we need to subtract her weekly wage from her current wage.\n$300 - $200 = $100\n$100 - $420 = $60\nTherefore, there were $60 withheld from Sally's wage.\n#### 60\nThe answer is: 60"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 76.9% | defines the required function 96.7% | mean 193 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n for m in re.finditer('\\w+', text):\n    return m.start()"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = list1[0]\n    return result'
+python_math: n=200 | correct 57.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 285 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_curtis = 65\n    \n    result = cherry_curtis - cherry_curtis\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_Bonnie = 80\n    raspberry_Bonnie = raspberry_Bonnie - 18\n    result = raspberry_Bonnie\n\n    return result'

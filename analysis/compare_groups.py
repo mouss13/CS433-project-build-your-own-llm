@@ -7,8 +7,10 @@ ways to split the runs into two groups of these sizes whose difference is at lea
     python -m analysis.compare_groups --a E2 experiments/A_sft_sweep/{A10,A21,A25,A27,A29}-*.json \
                                       --b B5 experiments/B_pretrain_mixtures/B5-{A10,A25,A27,A29}-*.json
 
-The first word after --a and after --b names the group. Files that are not evaluation results (error-analysis
-summaries) are skipped. Accuracies are in %. The test enumerates every split, so it is meant for small groups.
+The first word after --a and after --b names the group. Several files joined by commas count as one run, the mean
+of their results (two runs of one recipe on the same checkpoint). Files that are not evaluation results
+(error-analysis summaries) are skipped. Accuracies are in %. The test enumerates every split, so it is meant for
+small groups.
 """
 import argparse
 import itertools
@@ -37,6 +39,17 @@ def load_group(paths):
     return runs
 
 
+def load_entries(entries):
+    """[(name, {measure: value in %})] for the entries that hold at least one evaluation result. An entry is one
+    result file, or several joined by commas: the mean of their results."""
+    out = []
+    for entry in entries:
+        runs = load_group(entry.split(","))
+        if runs:
+            out.append(("+".join(runs), {m: statistics.mean(r[m] for r in runs.values()) for m in MEASURES}))
+    return out
+
+
 def permutation_p(x, y):
     """Exact two-sided permutation test on the difference of the means. Returns (p-value, number of splits)."""
     observed = abs(statistics.mean(x) - statistics.mean(y))
@@ -60,7 +73,7 @@ def main():
     parser.add_argument("--a", nargs="+", required=True, metavar=("NAME", "FILE"), help="name of group A, then its result files")
     parser.add_argument("--b", nargs="+", required=True, metavar=("NAME", "FILE"), help="name of group B, then its result files")
     args = parser.parse_args()
-    (name_a, runs_a), (name_b, runs_b) = [(g[0], load_group(g[1:])) for g in (args.a, args.b)]
+    (name_a, runs_a), (name_b, runs_b) = [(g[0], dict(load_entries(g[1:]))) for g in (args.a, args.b)]
     for name, runs in ((name_a, runs_a), (name_b, runs_b)):
         print(f"{name}: {len(runs)} runs: {' '.join(runs)}")
     if not runs_a or not runs_b:
