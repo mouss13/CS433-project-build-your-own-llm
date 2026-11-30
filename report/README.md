@@ -11,19 +11,22 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
 | `generated/tab_*.tex` | The tables. |
 | `figures/*.pdf` | The figures. |
 
-## Status: second draft (29 Nov 2026)
+## Status: third draft (30 Nov 2026)
 
 - **Not compiled yet.** No LaTeX engine was available where the draft was written. `check.py` verifies what can be
   verified without one: every command, citation, label and file used by `report.tex` exists, and braces and
   environments are balanced. The page count is not known: the main text has about 2,250 words, two wide tables, one
   narrow table and two figures, which should come close to four pages with the references. Check the length at the
   first compilation.
-- **Revised after the rehearsal (C2).** The first draft concluded that the second SFT pass is part of the recipe
-  and that the d14 is worse than the d12. The rehearsal pretrained the d12 a second time and the pass lowers its
-  score, so the draft now reports four pretrained models, says what holds on all of them (the first SFT pass) and
-  what does not (the second pass), and no longer ranks the pretraining mixtures or the model sizes.
-- **Not decided yet:** what the final run pretrains (`experiments/PLAN.md`, "Open after the rehearsal"). Sections 5
-  and 6 follow the runner as it is now and may change with that decision.
+- **Revised after the two rehearsals (C2, then C3 and C4).** The first draft concluded that the second SFT pass is
+  part of the recipe and that the d14 is worse than the d12. The rehearsals pretrained the d12 three more times and
+  the pass lowers the score on all three, so the draft now reports six pretrained models, says what holds on all of
+  them (the first SFT pass) and what does not (the second pass), and does not rank the pretraining mixtures or the
+  model sizes.
+- **Section 5 describes the runner as it is now:** two pretraining runs, sixteen checkpoints, the best one
+  packaged.
+- **Not decided yet:** whether the final run uses this runner as it is (`experiments/PLAN.md`, "Open after the
+  second rehearsal"). Sections 4 to 6 may change with that decision.
 - **Waiting for results:** the place marked `\pending{...}` in Section 5 (the final run). Appendix B does not count
   the final run yet.
 - **To fill in:** the names of the two other team members (`\author`), and the team name in
