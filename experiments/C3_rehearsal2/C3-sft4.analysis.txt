@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 22:52:51,962 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 22:52:51,964 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/rehearsal2/chatsft_checkpoints/d12_reh2_b1_sft4 with step 224
+2026-11-29 22:52:52,367 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/rehearsal2/b1_sft4.raw_math.jsonl; same verdict as the official run on 344/347) ===
+arithmetic: n=200 | correct 4.0% | calculator 1.0% (correct when used 0.0%) | '####' 83.0% | no answer 0.5% | copied from question 30.0% | hit 512 tokens 17.0% | looping 19.0% | mean 191 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find the value of 90 times 37, we need to divide the total number of times 37 is equal to the number of times 90 times 37 is equal to 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 times 37/1 = 90 '
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 4
+      Q: 'What is 126 plus 390?'
+      A: "Let's assume the number of terms in the first equation is x.\nThe second equation is also x.\nThe third equation is also x.\nTo find the value of x, we can solve the equation: x + 390 = 126.\nSubtracting 390 from both sides, we get: x = 126 - 390 = 4.\nTherefore, the value of 126 is 4.\n#### 4\nThe answer is: 4"
+gsm8k_easy: n=147 | correct 22.4% | calculator 7.5% (correct when used 0.0%) | '####' 98.0% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 2.0% | looping 2.0% | mean 115 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so he spends 16 * $0.03 = $4.48 on bolts.\nHe started with $12.48 and spent $4.48, so he has $12.48 - $4.48 = $11 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 6
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week, so she earned $200 - $420 = $40 from her bank account.\nIf her weekly wage should be $300, then she should have received $300 - $40 = $260 from her bank account.\nHowever, she has received no other money into her bank account this week, so she should have received $260 - $200 = $60 from her bank account.\nSince her weekly wage should be $300, then she should have received $60 / $300 = 1/5 of her weekly wage.\nTherefore, Sally should have received 1/5 * $300 = $120 from her bank account.\nSince she should have received $60 from her bank account, she should have received $60 - $120 = $6 from her bank account.\n#### 6\nThe answer is: 6"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 71.4% | defines the required function 96.7% | mean 222 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  if re.search(re.escape('python  @#&^%$*program123')):\n    return re.sub(r'[\\s\\]', '', text)\n else:\n    return re.sub('', '', '', text)"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(test_list1, test_list2):\n  res = intersection_nested_lists(test_list1)\n  return (res) '
+python_math: n=200 | correct 49.0% | empty 0.0% | valid Python 97.0% | defines the required function 100.0% | mean 295 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_Curtis = 211\n    cherry_George = 65\n    result = cherry_George\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_bethany = 0\n    pen_bethany = 0\n    \n    pen_bethany = 41\n    \n    pen_bethany = pen_bethany - 34\n    \n    pen_bethany = pen_bethany + 34\n    \n    result = pen_bethany\n\n    return result'

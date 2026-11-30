@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-29 22:50:25,370 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-29 22:50:25,372 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/rehearsal2/chatsft_checkpoints/d12_reh2_b1_sft2 with step 224
+2026-11-29 22:50:25,778 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/rehearsal2/b1_sft2.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 2.5% | calculator 0.0% (correct when used -) | '####' 72.5% | no answer 0.0% | copied from question 29.0% | hit 512 tokens 27.5% | looping 29.0% | mean 233 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find the value of 90, we need to divide the total number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number of times the number '
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 126
+      Q: 'What is 126 plus 390?'
+      A: "Let's assume the number of additional units is x.\nAccording to the given information, 126 + 390 = 126.\nSo, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 + 390 = 126.\nTherefore, 126 +"
+gsm8k_easy: n=147 | correct 21.8% | calculator 4.1% (correct when used 33.3%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 1.4% | looping 1.4% | mean 114 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so he spends 16 * $0.03 = $1.20 on bolts.\nHe has $12.48 and he spends $1.20 on bolts, so he has $12.48 - $1.20 = $11 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 100
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account originally held $200, and she received no other money into her bank account this week. So, she received $200 + $420 = $600 in total.\nHer weekly wage should be $300, so she should have received $600 - $200 = $400 in total.\nSince her weekly wage should be $300, she should have received $400 - $300 = $100 inheld from her wage.\nTherefore, Sally should have received $100 inheld from her wage.\n#### 100\nThe answer is: 100"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 72.5% | defines the required function 96.7% | mean 237 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(text):\n  if re.search(re.escape(char) if re.search(re.escape(char)), re.escape(char)):\n    return re.search(re.escape(char))\n  if re.search(re.escape(char)), return re.search(re.escape(char))\n  else:\n    return re.search(re.escape(char))'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(test_list):\n  res =  for key, value in test_list:\n    if isinstance(value, list):\n      res.append(list(res))\n  return (res) '
+python_math: n=200 | correct 49.0% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 307 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_total = 80\n    raspberry_total = raspberry_total - 18\n    result = raspberry_total\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: "def solution() -> int:\n    '''\n    Grace wants to share some strawberry among 21 friends.\n    each friend get 14 strawberry, then how many strawberry john would have?\n    '''\n    num_friends = 21\n    num_strawberries_per_friend = 14\n    total_strawberries = num_friends * num_strawberries_per_friend\n    john_strawberries = total_strawberries - num_strawberries_per_friend\n    result = john_strawberries\n    return result"
