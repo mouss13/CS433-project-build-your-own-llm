@@ -1,7 +1,9 @@
 {
-  "comment": "Data of our submission, built by runs/experiment.sh: python -m scripts.prepare_data --config configs/data/experiment.json. FineWeb for pretraining and the tokenizer, as in the baseline, and the math and code SFT sources. No general chat. The names and specs are those of configs/data/team.json, so the fingerprints are the same as in our experiments.",
+  "comment": "Data of our submission, built by runs/experiment.sh: python -m scripts.prepare_data --config configs/data/experiment.json. Pretraining: FineWeb (also the text of the tokenizer, as in the baseline), FineMath and CodeParrot, mixed by configs/mixtures/web_math_code.json. SFT: the math and code sources. No general chat. The names and specs are those of configs/data/team.json, so the fingerprints are the same as in our experiments.",
   "pretrain": {
-    "fineweb": {"registry": "fineweb", "num_shards": 4}
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 16},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
   },
   "sft": {
     "gsm8k": {"registry": "gsm8k"},
