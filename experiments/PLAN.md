@@ -149,6 +149,8 @@ a small iso-FLOP comparison (d6 against d8 at equal FLOPs) informs size versus t
 
 Cost: 1.420e+18 FLOPs for B6, 2.831e+18 for C5 and about 1.1e+18 for the pass variants (3.4e+16 per d12 checkpoint). About 7 hours on 4 L40S, in three jobs ([`slurm/round7.sh`](../slurm/round7.sh)). After the round, the final script is changed as the two rules say and run once from scratch on an empty folder. If that run ends as the second rehearsal did (its point (1)), its package is the submission.
 
+**First submission of round 7 (30 Nov, jobs 5153067 to 5153069) and rerun (1 Dec).** The three jobs stopped on the disk quota of the team folder (`Disk quota exceeded`), not on the code. What finished: the two pretraining runs (B6: validation bpb 0.9805 on its mixture, 40.5 minutes; C5: 0.9684, 88.9 minutes; both logs are complete and both checkpoints load) and the three variants on the eight first passes of C3 and C4 (24 runs). What did not: the variants on C2, E2 and B5, where the first checkpoint could not be saved in the team folder, and the lineages of B6 and C5, whose scripts stopped after the pretraining because the job log could not be written. The rerun does the missing parts with the same commands: `SKIP_PRETRAIN=1 PASS_GROUPS="C2 E2 B5" bash slurm/round7.sh`. It reuses the two pretrained models, and its jobs write their logs and the variant checkpoints on the scratch disk. We saw the results of C3 and C4 before the rerun. The runs, the measures and the rules above are unchanged.
+
 **What gets submitted:** the final pipeline is `runs/experiment.sh`, a copy of `runs/baseline.sh`. The submitted
 model must come from running that script.
 
