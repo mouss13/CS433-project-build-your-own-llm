@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-30 23:40:53,842 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 23:40:53,843 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/rehearsal2/chatsft_checkpoints/d12_reh2_b2_sft3_lr02 with step 21
+2026-11-30 23:40:54,214 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C4/d12_reh2_b2_sft3_lr02.raw_math.jsonl; same verdict as the official run on 332/347) ===
+arithmetic: n=200 | correct 12.0% | calculator 41.0% (correct when used 28.0%) | '####' 89.5% | no answer 0.0% | copied from question 25.5% | hit 512 tokens 10.5% | looping 14.5% | mean 142 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: '\n\nTo find the number of times 37 is equal to 90, we need to find the equation 37 = 90.\n\nSolving for x, we find that x = 1.\n\nTherefore, 90 times 1 is equal to 90.\n\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 336
+      Q: 'What is 126 plus 390?'
+      A: 'Let\'s call the number of people who live in the house "x"\nWe know that the number of people who live in the house is 126.\nWe also know that the number of people who live in the house is 390.\nSo, we can write the equation: x + 126 = 390.\nSubtracting 126 from both sides of the equation, we get: x = 336.\nTherefore, 126 plus 390 equals 336.\n#### 336\nThe answer is: 336'
+gsm8k_easy: n=147 | correct 23.1% | calculator 68.0% (correct when used 21.0%) | '####' 98.6% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 1.4% | looping 1.4% | mean 111 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'The amount of money that Sally currently has in her bank account is $420 + $200 = $<|python_start|>420+200<|python_end|><|output_start|>620<|output_end|>620.\nThe amount of money that Sally has toheld from her wage is $620 - $420 = $<|python_start|>620-420<|python_end|><|output_start|>200<|output_end|>200.\n#### 200'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 8
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Let of the number of white fish Bob bought at the store.\nThe number of orange fish Bob bought at the store is 3 less than the number of white fish, so 7 - 3 = 4 orange fish.\nThe number of white fish Bob bought at the store is twice the number of white fish, so 4 * 2 = 8 white fish.\nTherefore, Bob bought 8 white fish at the store.\n#### 8\nThe answer is: 8'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 74.7% | defines the required function 96.7% | mean 194 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  for char in re.finditer('\\d+', text):\n    if char.isalnum() or char.isspace() or char.isspace() or char.isalnum() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace() or char.isspace("
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    nested_lists = []\n    for n in list1:\n        nested_lists.append(nested_lists)\n    return nested_lists'
+python_math: n=200 | correct 45.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 295 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 0\n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n '
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n    Grace wants to share some strawberry among 21 friends.\n    """\n    num_friends = 21\n    num_strawberries = 14\n    \n    result = num_strawberries // num_friends\n\n    return result'

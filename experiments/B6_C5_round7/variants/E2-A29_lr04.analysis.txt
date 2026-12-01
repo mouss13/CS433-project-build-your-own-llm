@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:31:52,789 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:31:52,790 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_E2/chatsft_checkpoints/d12_baseline_all_no_chat_r5_lr04 with step 21
+2026-12-01 19:31:53,160 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/E2/d12_baseline_all_no_chat_r5_lr04.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 17.0% | calculator 35.5% (correct when used 40.8%) | '####' 83.5% | no answer 0.5% | copied from question 34.0% | hit 512 tokens 6.0% | looping 6.5% | mean 107 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number of additional items purchased is 390.\nSo the total number of items purchased is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nAdding the items purchased, we get 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642\n#### 642'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 200
+      Q: 'What is 298 minus 787?'
+      A: 'To find 298, we subtract 787 from both sides of the equation.\nThen we divide both sides by 787, which equals 0.29.\nSo, 298 is -787.\nTo find 298, we subtract 787 from both sides of the equation.\nThen we divide both sides by -787, which equals -1.92.\nSo, 298 is  -1.92 or 200.\nTherefore, 298 is 200.\n#### 200\nThe answer is: 200'
+gsm8k_easy: n=147 | correct 15.0% | calculator 78.9% (correct when used 14.7%) | '####' 98.6% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 2.0% | looping 2.7% | mean 114 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "This week, Sally's bank account holds $200 and she has received no other money into it, so she only has $200 - $420 = $40 withheld.\nHer weekly wage should be $300, so she should have $40 or $200 withheld per week.\nIf her bank account holds $420 and she has $40 or $200 withheld per week, then her weekly wage is $420 - $40 = $400.\nTo find out how much money withheld Sally should have, we subtract her weekly wage from her weekly wage: $400 - $200 = $300.\nTherefore, Sally should have $300 withheld from her bank account this week.\n#### 300\nThe answer is: 300"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 14
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: "The number of orange fish in the pond is 3, and if it's 2 times white, it means it's 2 * 3 = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6 fish.\nThe number of white fish in the pond is 4, and if it's 2 times white, it means it's 4 * 2 = <|python_start|>4*2<|python_end|><|output_start|>8<|output_end|>8 white fish.\nIn total, Bob bought 6 + 8 = <|python_start|>6+8<|python_end|><|output_start|>14<|output_end|>14 white fish.\n#### 14"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 63.7% | defines the required function 96.7% | mean 212 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n for char in string:\n    if char.isupper() and char.islower() or char.islower() and re.search(individual(string, string), string):\n        return", \'.join([a-zA-z0-9] for i in range(len(string)])\n    else:\n        return(individual(string, string), string)'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result ={}\n    for lists in {}:\n        result[list1][list1] = True\n    return result'
+python_math: n=200 | correct 48.5% | empty 0.0% | valid Python 98.0% | defines the required function 100.0% | mean 298 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    kiwis = 0\n    kiwis = kiwis + 8\n    kiwis = kiwis + 8\n    result = kiwis\n\n    return result'

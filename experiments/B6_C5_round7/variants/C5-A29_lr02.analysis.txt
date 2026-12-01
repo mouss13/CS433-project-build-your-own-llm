@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:57:06,975 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:57:06,976 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_r5_lr02 with step 21
+2026-12-01 21:57:07,460 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C5/d14_web_r2_all_no_chat_r5_lr02.raw_math.jsonl; same verdict as the official run on 340/347) ===
+arithmetic: n=200 | correct 4.0% | calculator 36.5% (correct when used 8.2%) | '####' 97.0% | no answer 1.5% | copied from question 18.5% | hit 512 tokens 3.5% | looping 5.0% | mean 122 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 12
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to solve the equation 37x = 90.\nDividing both sides of the equation by 37, we get x = 90/37.\nSimplifying the equation, we get x = 3/4.\nTo find x, we multiply both sides of the equation by 4/3.\nThis gives x = (4/3) * 3/4 = 4/12.\nTherefore, 90 times 37 is 12.\n#### 12\nThe answer is: 12'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted None
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total cost of the house: $#### #################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################'
+gsm8k_easy: n=147 | correct 19.7% | calculator 62.6% (correct when used 19.6%) | '####' 98.0% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 1.4% | looping 2.0% | mean 114 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 2.32
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'He pays 16*$0.03=$<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48 more than he pays at the hardware store.\nSo he pays $0.48+$0.1248=$<|python_start|>0.48+0.1248<|python_end|><|output_start|>0.6048<|output_end|>0.6048 more than he pays at the hardware store.\nSo he spends $0.6048*16=$<|python_start|>0.6048*16<|python_end|><|output_start|>9.6768<|output_end|>9.6768.\nThat means he has $12-$9.6768=$<|python_start|>12-9.6768<|python_end|><|output_start|>2.3232<|output_end|>2.32 more left after paying for the bolts.\n#### 2.32'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 480
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 at the start of the week, and she has received no other money into it this week.\nThis means that her bank account is now $200 + $420 = $630.\nIf her weekly wage should be $300, then the amount withheld from her wage is $630 - $300 = $480.\n#### 480\nThe answer is: 480'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 76.9% | defines the required function 96.7% | mean 193 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n   char_m = re.search(r'\\b\\w+\\b', string)\n    if char_m:\n        return('\\b', '\\b', string)\n    else:\n        return('\\b', '\\b', string)\n\ndefault = ['A', 'B', 'C', 'D']"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = list(map(list1.intersection(list1)))\n    return result'
+python_math: n=200 | correct 58.0% | empty 0.0% | valid Python 97.5% | defines the required function 100.0% | mean 300 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    Curtis_cherry = 211\n    George_cherry = 65\n    \n    result = George_cherry\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n'

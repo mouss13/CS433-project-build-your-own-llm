@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:14:04,704 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:14:04,705 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_E2/chatsft_checkpoints/d12_baseline_all_no_chat_r2_lr04 with step 21
+2026-12-01 19:14:05,080 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/E2/d12_baseline_all_no_chat_r2_lr04.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 23.5% | calculator 47.5% (correct when used 46.3%) | '####' 95.0% | no answer 0.0% | copied from question 25.0% | hit 512 tokens 3.5% | looping 5.5% | mean 103 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find the value of 90 times 37, we need to divide 90 by 37.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 78
+      Q: 'What is 298 minus 787?'
+      A: 'To find the -787, we subtract 787 from both sides of the equation: -787 - 787 = -787 - 787.\n -787 = -787.\n -787 is -787 = -787 - 787.\n -787 is -787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 is - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 787.\n - 787 =  - 787 =  - 7'
+gsm8k_easy: n=147 | correct 18.4% | calculator 87.1% (correct when used 18.8%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 2.0% | looping 2.0% | mean 115 tokens
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 21.5
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: ' white fish = 17 / 2 = <|python_start|>17/2<|python_end|><|output_start|>8.5<|output_end|>8.5\nOrange fish = 3 * 2 = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6\nWhite fish = 8.5 + 6 = <|python_start|>8.5+6<|python_end|><|output_start|>14.5<|output_end|>14.5\nIn total, Bob bought 7 + 14.5 = <|python_start|>7+14.5<|python_end|><|output_start|>21.5<|output_end|>21.5 white fish\n#### 21.5'
+  --- wrong [gsm8k_easy/963] expected 147 | extracted 44
+      Q: 'Alex, Stan, and Adelwolfe are trying to catch them all, Pokemon that is.  Together they have caught 339 Pokemon.  Alex has caught 5 more than Stan, and Stan has caught 13 less than 4 times as many as Adelwolfe has caught. How many Pokemon h'
+      A: 'Stan has caught 13 less than 4 times the number of Pokemon that Adelwolfe has caught, so Adelwolfe has caught 4 * 13 - 13 = <|python_start|>4*13-13<|python_end|><|output_start|>39<|output_end|>39 Pokemon.\nSo, Stan has caught 5 more than 39 Pokemon, so Stan has 39 + 5 = <|python_start|>5+39<|python_end|><|output_start|>44<|output_end|>44 Pokemon.\n#### 44'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 73.6% | defines the required function 93.4% | mean 156 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result ={}\n    for merge in  list1:\n        if merge and not isinstance(result, list1):\n            result.append(mer)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 1\n    first_Digit = 0\n    for i in range(2,n + 1) : \n        if (first_Digit % i == 0) : \n            first_Digit = first_Digit(n) \n    return first_Digit'
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 297 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    george_capacity = 65\n    \n    result = george_capacity\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_already_had = 80\n    raspberry_taken = 18\n    raspberry_remaining = 80 - raspberry_taken\n    result = raspberry_remaining\n\n    return result'

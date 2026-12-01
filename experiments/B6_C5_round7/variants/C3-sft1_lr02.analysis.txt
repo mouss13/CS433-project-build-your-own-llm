@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-30 23:04:11,738 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 23:04:11,740 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/rehearsal2/chatsft_checkpoints/d12_reh2_b1_sft1_lr02 with step 21
+2026-11-30 23:04:12,116 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C3/d12_reh2_b1_sft1_lr02.raw_math.jsonl; same verdict as the official run on 332/347) ===
+arithmetic: n=200 | correct 13.5% | calculator 36.5% (correct when used 32.9%) | '####' 88.5% | no answer 1.0% | copied from question 26.5% | hit 512 tokens 10.5% | looping 12.5% | mean 134 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To solve this problem, we need to determine the value of 37, which represents the number of times 90 times 37 equals 90 times 37.\nWe know that 1 time is equal to 10 times, so 90 times 37 equals 90 times 10.\nTo find the value of 90, we divide 90 by 1, which equals 90.\nTherefore, 90 times 37 equals 90 times 37.\nTo solve for 90, we divide 90 by 1, which equals 90.\nTherefore, 90 times 37 equals 90 times 37.\nDividing 90 by 1, we get 90 times 37 equals 90 times 37.\nTherefore, 90 times 37 equals 90 times 37.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 3
+      Q: 'What is 126 plus 390?'
+      A: 'Let x be the number of additional minutes the number of times the number is called.\nWe have 390 - x = 390 * 126\nSo 126 + 390 - x = 780\n126 + 390 - x = 780\nSo 126 = 780/126\nTherefore, the number of additional minutes is 390/126 = 3\n#### 3'
+gsm8k_easy: n=147 | correct 17.7% | calculator 63.3% (correct when used 17.2%) | '####' 97.3% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 2.0% | looping 3.4% | mean 115 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bolts cost 16*0.03=$<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nSo he gets 12.48-0.48=$<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0 off the hardware store\nThat means he pays 12.0*0.03=$<|python_start|>12.0*0.03<|python_end|><|output_start|>0.36<|output_end|>0.36\nSo he has 12.0-0.36=$<|python_start|>12.0-0.36<|python_end|><|output_start|>11.64<|output_end|>11.64 left\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 2520
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "This week, Sally's wage is $300 x 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nHer bank account balance is therefore $2100 + $420 = $<|python_start|>2100+420<|python_end|><|output_start|>2520<|output_end|>2520.\n#### 2520"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 76.9% | defines the required function 95.6% | mean 213 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(test_list):\n  res = []\n  for count in res:\n    if not res:\n      res.append(0)\n    return (res) '
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 0\n    elif (n <= 2) : \n        return n \n    else : \n        return ((n + 2) / 4) '
+python_math: n=200 | correct 47.0% | empty 0.0% | valid Python 96.0% | defines the required function 100.0% | mean 292 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_count = 211\n    cherry_count = 65\n    \n    result = cherry_count - cherry_count\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n    each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberry_john = 14\n    result = num_strawberry_john\n\n    return result'

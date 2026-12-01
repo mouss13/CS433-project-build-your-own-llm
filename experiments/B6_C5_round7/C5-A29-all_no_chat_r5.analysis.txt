@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:30:46,657 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:30:46,658 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_r5 with step 224
+2026-12-01 21:30:47,142 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d14_web_r2/A29-all_no_chat_r5.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 2.5% | calculator 1.0% (correct when used 0.0%) | '####' 93.5% | no answer 0.0% | copied from question 30.5% | hit 512 tokens 6.5% | looping 8.5% | mean 149 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 3
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to solve the equation 37x = 90.\nTo solve for x, we divide both sides of the equation by 37: x = 90/37.\nx = 3/4.\nThe value of x is 3/4.\n#### 3\nThe answer is: 3'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 276
+      Q: 'What is 126 plus 390?'
+      A: 'To find the value of 126, we need to add 126 to 390.\n390 is equal to 390/126 = 4.5.\nSo, 126 + 4.5 = 152.\nTherefore, 126 + 152 = 276.\n#### 276\nThe answer is: 276'
+gsm8k_easy: n=147 | correct 21.8% | calculator 6.8% (correct when used 10.0%) | '####' 100.0% | no answer 0.0% | copied from question 4.8% | hit 512 tokens 0.0% | looping 0.7% | mean 107 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $4.8\nHe already has $12.48, so he needs to subtract that from the total amount he needs to pay.\n$12.48 - $4.8 = $8.4\nDavid has $8.4 left after paying for the bolts.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week.\nShe received no other money into her bank account this week.\nSo, her weekly wage is $200 + $300 = $500.\nIf her weekly wage is $300, then she has $500 - $300 = $200 withheld from her wage.\n#### 200\nThe answer is: 200"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 79.1% | defines the required function 97.8% | mean 186 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n    return (re.split('\\n')[1].strip())"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3,list4,list5,list6,list7,list8,list9,list10,list11,list12,list13,list14],np=[0])\n intersection_nested_lists = list(set(list1[0]) for list1 in list2)  # Find the intersection of the first set of lists\n union = list(intersection(list2, list3, list4, list5, list6, list7, list8, list9, list10, list11, list12, list13, list14))  # Find the union of the first set of lists\n union = intersection_nested_lists[union]  # Find the intersection of the first set of lists\n intersection = union + list(intersection(list2, list3, list4, list5, list6, list7, list8, l'
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_curtis = 65\n    \n    result = cherry_curtis - cherry_curtis\n    \n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 18:58:19,828 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 18:58:19,829 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_C2/chatsft_checkpoints/d12_rehearsal_sft3_long_lr02 with step 42
+2026-12-01 18:58:20,221 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C2/d12_rehearsal_sft3_long_lr02.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 11.5% | calculator 31.0% (correct when used 27.4%) | '####' 94.0% | no answer 0.0% | copied from question 21.5% | hit 512 tokens 5.0% | looping 6.0% | mean 126 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 121
+      Q: 'What is 90 times 37?'
+      A: 'To find the number of times 37 equals, we need to add 90 to 37.\n.\nAdding 90 to 37 gives us 121.\nTherefore, 121 is 90 times 37 equals.\n#### 121\nThe answer is: 121'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 477
+      Q: 'What is 126 plus 390?'
+      A: "Let's assume the initial number of people is x.\nThe number of people with x is 126.\nThe number of people with 390 is 390.\nThe total number of people is x + 126 + 390 = 156.\nCombining like terms, we get 2x + 126 = 156.\nSubtracting 126 from both sides, we get 2x = 46.\nDividing both sides by 2, we get x = 23.\nTherefore, the initial number of people is 23.\nAdding 390 to both sides, we get 23 + 390 = 477.\n#### 477\nThe answer is: 477"
+gsm8k_easy: n=147 | correct 24.5% | calculator 72.1% (correct when used 24.5%) | '####' 98.0% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 0.7% | looping 0.7% | mean 105 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 10
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's weekly wage is $300 and she has received no other money into her bank account this week, then the bank account held $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 on her start of the week.\nIf she had received $620 into her bank account this week, therefore withheld she received 620 - 630 = $<|python_start|>620-630<|python_end|><|output_start|>-10<|output_end|>-10 dollars.\n#### 10"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 11
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'When Bob got home, he had 4 white fish in his ornamental fish pond.\nHe had 3 orange fish in his ornamental fish pond.\nHe added 17 fish to the mixed tank of both white and orange fish.\nSo, he had a total of 3 + 17 = 22 fish in the pond.\nHe wanted to get more fish, so he bought 22 fish / 2 = 11 white fish.\nTherefore, Bob bought 11 white fish at the store.\n#### 11\nThe answer is: 11'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 73.6% | defines the required function 96.7% | mean 217 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    text = re.sub('[\\W_]+', '', string)\n    if text.split():\n        return '\\\\{[\\W_]+\\]{4}\\\\{[\\W_]+\\]{1}\\\\{[\\W_]+\\]{2}\\\\{[\\W_]+\\]{1}' if text else ''.join([re.sub('[\\W_]+\\]', '', text))\n    else:\n        return('\\\\{[\\W_]+\\]{4}\\\\{[\\W_]+\\]{1}\\\\{[\\W_]+\\]{2}\\\\{[\\W_]+\\]{1}' if text else ''.join([re.sub('[\\W_]+\\]', '', text)))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: "def intersection_nested_lists(list1):\n    nestedlist = [list1.count(' ')) \n    for i in list1: \n        if i >= 0 and (list1[i] != list1[i - 1]):\n            nestedlist.append(i) \n    return nestedlist"
+python_math: n=200 | correct 46.5% | empty 0.0% | valid Python 91.5% | defines the required function 100.0% | mean 308 chars
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n    Each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    total_strawberry = 14\n    num_friends = 21\n    \n    result = total_strawberry/num_friends\n    \n\n    return result'
+  --- wrong [python_math/7DBB6CaUT2CENdPk] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nFrancis had 195 papaya. Sherry took 28 from him. Now How many papaya Francis have decreased by?'
+      program: 'def solution() -> int:\n    """\n    Francis had 195 papaya.\n    Sherry took 28 from him.\n    Now How many papaya Francis have decreased by?\n    """\n    papaya_francis = 195\n    Sherry_took = 28\n    \n    papaya_decreased = 0\n    \n    papaya_francis = papaya_francis + (2 * Sherry_took)\n    \n    result = papaya_francis\n\n    return result'

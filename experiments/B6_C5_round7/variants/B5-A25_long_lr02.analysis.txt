@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:46:34,938 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:46:34,939 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_B5/chatsft_checkpoints/d12_web_math_code_all_no_chat_r3_long_lr02 with step 42
+2026-12-01 19:46:35,341 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/B5/d12_web_math_code_all_no_chat_r3_long_lr02.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 15.0% | calculator 31.0% (correct when used 45.2%) | '####' 87.5% | no answer 0.0% | copied from question 24.0% | hit 512 tokens 4.5% | looping 5.0% | mean 150 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 115
+      Q: 'What is 90 times 37?'
+      A: "To solve this problem, we need to determine 90 times 37, which represents the number of 37's in 90 times 37.\nLet's break down the information given:\nNumber of 37's: 90\nNumber of 37's: 90 * 37\nWe can set up the equation as follows:\nNumber of 37's * 90 = 90 * 37\nLet's simplify and solve for x:\n90 * 37 = 9975\nTo isolate x, we divide both sides of the equation by 90 and 37:\n90 * 37 / 90 = 9975 / 90\n37 = 115\nSince 37's are already in the equation, we can conclude that 90 times 37 is equal to 115.\n#### 115\nThe answer is: 115"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: 'First find the number of days in 787 minutes: 787 minutes * 2 = <|python_start|>787*2<|python_end|><|output_start|>1574<|output_end|>1574 minutes\nThen subtract the smaller number from the larger one to find the difference: 298 minutes - 787 minutes = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489 minutes\n#### 489'
+gsm8k_easy: n=147 | correct 20.4% | calculator 68.7% (correct when used 17.8%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 0.7% | looping 0.7% | mean 103 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account holds $200 and she has received no other money into it this week, so it is now $200 + $420 = $620.\nHer weekly wage should be $300, so if she received a full wage of $300, her wage withheld would be $300 - $620 = $60.\n#### 60\nThe answer is: 60'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 37
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe went to the pet store and added 3 orange fish, 4 white fish, and twice as many orange fish. So he added 3 x 2 = 6 orange fish.\nNow he has a total of 7 + 3 + 6 = 20 fish in his pond.\nHe went to the pet store and added 17 fish, so he now has 20 + 17 = <|python_start|>20+17<|python_end|><|output_start|>37<|output_end|>37 fish.\n#### 37'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 195 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,nested_list):\n    result = []\n    for a, b in zip(list1, list2, nested_list):\n        result.append(a)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    last = 0\n    for i in range(n :  \n        last += 1 if (i % 10 == 0) else i \n    return last  '
+python_math: n=200 | correct 53.0% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 292 chars
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n   .If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberry = 14\n    \n    result = num_strawberry / num_friends\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower_Richard = 292\n    Flower_Richard = 40\n    \n    result = Flower_Richard - Flower_Richard\n    \n\n    return result'

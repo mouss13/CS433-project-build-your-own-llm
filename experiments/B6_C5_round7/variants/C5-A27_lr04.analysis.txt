@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:52:10,243 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:52:10,244 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_r4_lr04 with step 21
+2026-12-01 21:52:10,728 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C5/d14_web_r2_all_no_chat_r4_lr04.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 7.0% | calculator 17.0% (correct when used 32.4%) | '####' 91.0% | no answer 0.0% | copied from question 26.0% | hit 512 tokens 9.5% | looping 11.0% | mean 144 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1
+      Q: 'What is 126 plus 390?'
+      A: "To solve this problem, we need to determine the value of 126, which represents the initial value of the 126-dollar bills that were given to the owner.\nLet's break down the information given:\nInitial value of the 126-dollar bills: $50\nFinal value of the 126-dollar bills: $67\nFinal value of the 126-dollar bills: $67 + $390 = $500\nWe can set up the equation as follows:\nFinal value of the 126-dollar bills = Final value of the 126-dollar bills\n$67 + $390 = $500\nLet's simplify and solve for x:\n$500 = $500\nTo isolate x, we divide both sides of the equation by $500:\n$500 / $500 = $500 / $500\n1 = 1\nSince 1 does not equal 1, there is no value of x that satisfies the given condition.\nTherefore, there i"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 40
+      Q: 'What is 298 minus 787?'
+      A: 'To find the value of 298, we subtract 787 from 298: 298 - 787 =  -83\nThen we divide 83 by -1 to find the value of 83: 83 / -1 = 40\n#### 40'
+gsm8k_easy: n=147 | correct 21.1% | calculator 75.5% (correct when used 20.7%) | '####' 99.3% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 0.0% | looping 0.0% | mean 101 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the bolts is 16 x $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe total cost of the items David wants to buy is $0.48 + $0.125 = $<|python_start|>0.48+0.125<|python_end|><|output_start|>0.605<|output_end|>0.605.\nSo, David has $12.48 - $0.605 = $<|python_start|>12.48-0.605<|python_end|><|output_start|>11.875<|output_end|>11.875 left.\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 at the start of the week, and she has received no other money into it this week.\nThis means that her bank account balance is now $200 - $420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220.\nLet x be the amount withheld from Sally’s wage.\nWe know that x+x = $420\nTherefore, 2x = $420\nDividing both sides by 2, we find that x = $60\n#### 60'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 79.1% | defines the required function 96.7% | mean 185 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    intersection = [list1[0] for list1 in list1] \n    union = list1[0] + intersection\n    return intersection'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) :  \n        return 1\n        return 0'
+python_math: n=200 | correct 55.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_initial = 0\n    pen_taken = 34\n    pen_taken = pen_initial + pen_taken\n    pen_taken = pen_taken + 34\n    pen_taken = pen_taken + 34\n    result = pen_taken\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower_Richard = 292\n    Flower_Richard = 40\n    \n    result = Flower_Richard - Flower_Richard\n\n    return result'

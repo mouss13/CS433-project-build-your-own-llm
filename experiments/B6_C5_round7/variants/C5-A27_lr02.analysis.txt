@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:50:03,825 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:50:03,826 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_r4_lr02 with step 21
+2026-12-01 21:50:04,321 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C5/d14_web_r2_all_no_chat_r4_lr02.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 5.5% | calculator 9.0% (correct when used 27.8%) | '####' 92.5% | no answer 0.5% | copied from question 27.0% | hit 512 tokens 8.0% | looping 18.5% | mean 158 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find the value of x.\nWe know that 1 time is equal to 37, so we can set up the equation 90x = 37.\nTo solve for x, we divide both sides of the equation by 90: x = 37/90 = 1/6.\nNow we can substitute the value of x into the equation 1 time is equal to 37.\n1 time is equal to 37/1 = 37.\nTherefore, 90 times 37 is equal to 90.\n#### 90\nThe answer is: 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1
+      Q: 'What is 126 plus 390?'
+      A: "To solve this problem, we need to determine the value of 126, which represents the initial value of the 126-dollar bills.\nLet's break down the information given:\nInitial value of the 126-dollar bills: $126\nInitial value of the 126-dollar bills: $50\nFinal value of the 126-dollar bills: $67\nWe can set up the equation as follows:\nInitial value of the 126-dollar bills + Initial value of the 126-dollar bills = Final value of the 126-dollar bills\n$50 + $126 = $67\nLet's simplify and solve for x:\n$171 = $67\nTo isolate x, we divide both sides of the equation by $67:\n$171 / $67 = $67 / $67\n1 = 1.5\nSince 1 does not equal 1.5, there is no solution for x in this case.\nTherefore, there is no value of x th"
+gsm8k_easy: n=147 | correct 23.1% | calculator 64.6% (correct when used 23.2%) | '####' 99.3% | no answer 0.0% | copied from question 12.2% | hit 512 tokens 0.0% | looping 0.7% | mean 104 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 7
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the bolts is 16 x $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nAnd the total amount that David has to pay for the bolts is $0.48 x 16 = $<|python_start|>0.48*16<|python_end|><|output_start|>7.68<|output_end|>7.68.\nSo, David has $7.68 - $0.48 = $<|python_start|>7.68-0.48<|python_end|><|output_start|>7.199999999999999<|output_end|>7.199999999999999.\n#### 7'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 90
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 at the start of the week, and she has received no other money into it this week.\nThis means that her bank account is now $200 + $420 = $630.\nSince her weekly wage should be $300, we can set up the equation: $630 = $300 * (1 - x/100).\nSimplifying the equation, we get: $630 = $300 * x/100.\nDividing both sides by $300, we get: x/100 = 0.9.\nMultiplying both sides by 100, we get: x = 90.\nThe value of x is 90.\n#### 90\nThe answer is: 90'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 82.4% | defines the required function 96.7% | mean 155 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('[\\W_]+',' ',text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    intersection = [list1[0] for list1 in list1]\n    union = list1[0]\n    union.extend([union[0] for union in intersection])\n    intersection.append(union)\n    union.extend([union[1] for union in union])\n    union.extend([union[2] for union in union])\n    intersection.append(union)\n    union.extend([union[3] for union in union])\n    union.extend([union[4] for union in union])\n    union.extend([union[5] for union in union])\n    union.extend([union[6] for union in union])\n    union.extend([union[7] for union in union])\n    intersection.append(union)\n    unio'
+python_math: n=200 | correct 56.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_initial = 0\n    pen_taken = 34\n    pen_taken = pen_taken + 34\n    pen_taken = pen_taken + 34\n    pen_taken = pen_taken + 34\n    result = pen_taken\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower_Richard = 292\n    Flower_Richard = 40\n    \n    result = Flower_Richard - Flower_Richard\n\n    return result'

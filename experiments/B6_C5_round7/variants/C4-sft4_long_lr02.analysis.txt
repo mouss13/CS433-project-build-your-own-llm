@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-11-30 23:50:40,218 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-11-30 23:50:40,219 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/rehearsal2/chatsft_checkpoints/d12_reh2_b2_sft4_long_lr02 with step 42
+2026-11-30 23:50:40,591 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C4/d12_reh2_b2_sft4_long_lr02.raw_math.jsonl; same verdict as the official run on 333/347) ===
+arithmetic: n=200 | correct 19.0% | calculator 54.0% (correct when used 33.3%) | '####' 88.0% | no answer 0.0% | copied from question 23.5% | hit 512 tokens 12.5% | looping 14.0% | mean 135 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1
+      Q: 'What is 90 times 37?'
+      A: "\n\nLet's say the number of times 37 is x. \n\nThe value of x is 37. \n\nAccording to the given information, 37 = x. \n\nTherefore, 90 times 37 is 90. \n\nThis can be written as 90. \n\nSo, 1. \n#### 1. The answer is: 1. \n\n#### 1"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted -152
+      Q: 'What is 298 minus 787?'
+      A: '-787=-787\n-221=-221\n-221=-152\n-152=-152\n-152=-168\n-152=-137\n-152=-152\n-152=-168\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n-152=-152\n'
+gsm8k_easy: n=147 | correct 17.7% | calculator 71.4% (correct when used 18.1%) | '####' 95.9% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 3.4% | looping 3.4% | mean 115 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of each bolt is $0.03, so the total cost of the bolts is $0.03 x 16 = $1.12.\nDavid has $12.48 and wants to buy 16 bolts, so he will spend $12.48 and $1.12 x 16 = $1.12 + $1.12 x 16 = $1.12 + $2.24 = $3.78.\nDavid has $12.48 and $3.78 spent on the bolts, so he will have $12.48 - $3.78 = $11.22 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 280
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received a total of 420 - 200 = <|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220 dollars from her bank account this week.\nThis means that she has 300 - 220 = <|python_start|>300-220<|python_end|><|output_start|>80<|output_end|>80 dollars left in her bank account.\nIf she had $200 at the start of the week, with $80 she was left with 200 + 80 = <|python_start|>200+80<|python_end|><|output_start|>280<|output_end|>280 dollars.\n#### 280'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 71.4% | defines the required function 96.7% | mean 168 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string, vow): \n    pattern = '[a-zA-z0-9]+[aei]+(' ', string) \n    return re.sub(pattern, string) "
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n   nestedlists = []\n  for n in list1:\n    if n != list2:\n        nestedlists.append(n)\n    return nestedlists'
+python_math: n=200 | correct 47.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 286 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    total_cheris = 65\n    total_cheris_initial = 211\n    total_cheris_final = total_cheris_initial - total_cheris_initial + 1\n    result = total_cheris_final\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    result = initial_raspberry - 18\n\n    return result'

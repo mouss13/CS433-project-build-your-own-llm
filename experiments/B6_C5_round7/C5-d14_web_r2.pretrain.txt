@@ -1,0 +1,43 @@
+Parameter counts:
+wte                     : 29,360,128
+value_embeds            : 205,520,896
+lm_head                 : 29,360,128
+transformer_matrices    : 134,873,676
+scalars                 : 54
+total                   : 399,114,882
+Estimated FLOPs per token: 1.139544e+09
+Data mixture (token proportions): fineweb6=1.000
+Number of iterations: 3,759 steps of 512 sequences x 1,024 tokens
+Total number of training tokens: 1,970,798,592
+Tokens : Scaling params ratio: 12.00
+Total training FLOPs estimate: 2.245811e+18
+Compute budget: this run 74.9% of B=3.0e+18, parent checkpoint(s) 0.0%
+Step 00000 | Validation bpb: 3.315931
+Step 00250 | Validation bpb: 1.254919
+Step 00500 | Validation bpb: 1.154391
+Step 00750 | Validation bpb: 1.117769
+Step 01000 | Validation bpb: 1.096593
+Step 01250 | Validation bpb: 1.084936
+Step 01500 | Validation bpb: 1.069143
+Step 01750 | Validation bpb: 1.051858
+Step 02000 | Validation bpb: 1.037597
+Step 02250 | Validation bpb: 1.024989
+Step 02500 | Validation bpb: 1.011919
+Step 02750 | Validation bpb: 1.001817
+Step 03000 | Validation bpb: 0.991246
+Step 03250 | Validation bpb: 0.982003
+Step 03500 | Validation bpb: 0.974316
+Step 03750 | Validation bpb: 0.968506
+Step 03759 | Validation bpb: 0.968422
+Peak memory usage: 21295.48MiB
+Total training time: 88.85m
+Training FLOPs of this run: 2.246e+18 | cumulative incl. parents: 2.246e+18 (74.9% of budget)
+Minimum validation bpb: 0.968422
+Training steps (one in 500, then the last):
+step 01000/03759 (26.60%) | loss: 3.491150 | lrm: 1.00 | dt: 1417.03ms | tok/sec: 369,992 | bf16_mfu: 29.12 | epoch: fineweb6=1 | total time: 23.56m | eta: 65.7m
+step 01500/03759 (39.90%) | loss: 3.351844 | lrm: 0.93 | dt: 1417.42ms | tok/sec: 369,889 | bf16_mfu: 29.11 | epoch: fineweb6=1 | total time: 35.40m | eta: 53.7m
+step 02000/03759 (53.21%) | loss: 3.264248 | lrm: 0.73 | dt: 1399.74ms | tok/sec: 374,560 | bf16_mfu: 29.48 | epoch: fineweb6=1 | total time: 47.23m | eta: 41.7m
+step 02500/03759 (66.51%) | loss: 3.182344 | lrm: 0.54 | dt: 1422.55ms | tok/sec: 368,554 | bf16_mfu: 29.00 | epoch: fineweb6=1 | total time: 59.07m | eta: 29.9m
+step 03000/03759 (79.81%) | loss: 3.145032 | lrm: 0.35 | dt: 1420.67ms | tok/sec: 369,041 | bf16_mfu: 29.04 | epoch: fineweb6=1 | total time: 70.90m | eta: 18.0m
+step 03500/03759 (93.11%) | loss: 3.092149 | lrm: 0.15 | dt: 1431.80ms | tok/sec: 366,174 | bf16_mfu: 28.82 | epoch: fineweb6=1 | total time: 82.73m | eta: 6.1m
+step 03758/03759 (99.97%) | loss: 3.036868 | lrm: 0.05 | dt: 1423.34ms | tok/sec: 368,351 | bf16_mfu: 28.99 | epoch: fineweb6=1 | total time: 88.85m | eta: 0.0m

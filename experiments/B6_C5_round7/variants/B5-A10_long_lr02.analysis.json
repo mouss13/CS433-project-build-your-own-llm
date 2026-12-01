@@ -1,0 +1,49 @@
+{
+  "model": "sft:d12_web_math_code_all_no_chat_long_lr02",
+  "outputs": "results/pass_variants/B5/d12_web_math_code_all_no_chat_long_lr02.outputs.jsonl",
+  "math": {
+    "arithmetic": {
+      "n": 200,
+      "accuracy": 0.165,
+      "calculator_rate": 0.36,
+      "accuracy_when_calculator": 0.4305555555555556,
+      "answer_line_rate": 0.8,
+      "no_answer_rate": 0.005,
+      "copied_from_question_rate": 0.275,
+      "truncated_rate": 0.06,
+      "looping_rate": 0.065,
+      "mean_tokens": 129.415
+    },
+    "gsm8k_easy": {
+      "n": 147,
+      "accuracy": 0.22448979591836735,
+      "calculator_rate": 0.7414965986394558,
+      "accuracy_when_calculator": 0.22935779816513763,
+      "answer_line_rate": 0.9931972789115646,
+      "no_answer_rate": 0.0,
+      "copied_from_question_rate": 0.08843537414965986,
+      "truncated_rate": 0.006802721088435374,
+      "looping_rate": 0.006802721088435374,
+      "mean_tokens": 107.20408163265306
+    }
+  },
+  "math_agreement_with_official": 0.9567723342939481,
+  "code": {
+    "mbpp_easy": {
+      "n": 91,
+      "accuracy": 0.03296703296703297,
+      "empty_rate": 0.0,
+      "valid_python_rate": 0.7802197802197802,
+      "defines_entry_point_rate": 0.978021978021978,
+      "mean_chars": 185.86813186813185
+    },
+    "python_math": {
+      "n": 200,
+      "accuracy": 0.52,
+      "empty_rate": 0.0,
+      "valid_python_rate": 0.99,
+      "defines_entry_point_rate": 1.0,
+      "mean_chars": 290.885
+    }
+  }
+}

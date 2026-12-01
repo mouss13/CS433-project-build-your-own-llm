@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:37:26,570 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:37:26,571 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_lr04 with step 21
+2026-12-01 21:37:27,339 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C5/d14_web_r2_all_no_chat_lr04.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 9.0% | calculator 27.5% (correct when used 23.6%) | '####' 84.5% | no answer 2.5% | copied from question 30.5% | hit 512 tokens 15.0% | looping 16.5% | mean 161 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 262
+      Q: 'What is 126 plus 390?'
+      A: 'First we need to find the value of 390, which is 10+126=<|python_start|>10+126<|python_end|><|output_start|>136<|output_end|>136.\nThen we add the value of 136 to the cost of 126 to find the total cost of 126+136=<|python_start|>126+136<|python_end|><|output_start|>262<|output_end|>262.\n#### 262'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: 'To solve this problem, we need to determine the value of 298, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of the unknown variable, which represents the initial value of '
+gsm8k_easy: n=147 | correct 21.1% | calculator 79.6% (correct when used 21.4%) | '####' 98.6% | no answer 0.0% | copied from question 12.2% | hit 512 tokens 1.4% | looping 2.0% | mean 113 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 4.8000000000001
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the bolts is 16 x $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe total amount that David has to pay for the bolts is $0.48 x 16 = $<|python_start|>0.48*16<|python_end|><|output_start|>7.68<|output_end|>7.68.\nSo, David has $12.48 - $7.68 = $<|python_start|>12.48-7.68<|python_end|><|output_start|>4.800000000000001<|output_end|>4.80000000001 left.\n#### 4.8000000000001'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 at the start of the week, and she has received no other money into it this week. This means that her bank account balance is $200 + $300 = $<|python_start|>200+300<|python_end|><|output_start|>500<|output_end|>500.\nSince her weekly wage is $300, that means she has $500 - $300 = $<|python_start|>500-300<|python_end|><|output_start|>200<|output_end|>200 left in her bank account.\nIf Sally had received no other money into her bank account this week, her balance would have been $200 + $200 = $<|python_start|>200+200<|python_end|><|output_start|>400<|output_end|>400.\nSince $400 is less than $500, that means Sally received $200 - $500 = $<|python_start|>200-500<|pytho'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 72.5% | defines the required function 96.7% | mean 217 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    intersection = list(map(list1.intersection(list2)))\n    union = list(map(list2.union(list1)))\n    intersection = intersection + union\n    return intersection'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'import math\ndef first_Digit(n) :  \n    c = 0\n    while (n*= 0) : \n        n = n*10; remainder = n % 100 \n        if (n % 100 == 0) : \n            return 1; remainder = n % 100 \n        if ((n*100) == 0) : \n            return n; remainder = n % 100 \n        if ((n % 100) == 1) : \n            return n; remainder = n % 100 \n        if ((n % 100) == 2) : \n            return n; remainder = n % 100 \n        if ((n % 100) == 3) : \n            return n; remainder = n % 100 \n        if ((n % 100) == 4) : \n            return n; remainder = n % 100 \n        if ((n % 100) == 5) : \n            return n; re'
+python_math: n=200 | correct 55.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 300 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: "def solution() -> int:\n    '''\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    '''\n    raspberry_initial = 80\n    \n    raspberry_taken = 18\n    \n    raspberry_final = raspberry_initial - raspberry_taken\n    \n    result = raspberry_final\n    \n    return result"

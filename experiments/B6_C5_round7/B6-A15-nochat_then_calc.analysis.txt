@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 20:05:34,895 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 20:05:34,897 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d12_web_math_code_r2_nochat_then_calc with step 21
+2026-12-01 20:05:35,293 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/sft_sweep_d12_web_math_code_r2/A15-nochat_then_calc.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 25.5% | calculator 77.5% (correct when used 32.9%) | '####' 79.5% | no answer 1.0% | copied from question 23.5% | hit 512 tokens 10.0% | looping 13.0% | mean 136 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1369
+      Q: 'What is 90 times 37?'
+      A: 'The answer is: 37 * 37 = <|python_start|>37*37<|python_end|><|output_start|>1369<|output_end|>1369\n#### 1369'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 656
+      Q: 'What is 126 plus 390?'
+      A: 'First add the number of 126 units to the number of 390 units: 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nThen multiply that number by 126 to find the total number of 126 units: 516 * 126 = <|python_start|>516*126<|python_end|><|output_start|>65016<|output_end|>656\n#### 656'
+gsm8k_easy: n=147 | correct 17.0% | calculator 95.2% (correct when used 17.1%) | '####' 98.6% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 0.7% | looping 0.7% | mean 103 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11.52
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost for the bolts is 16 x $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nThe total left after buying the bolts is $12 - $0.48 = $<|python_start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52\n#### 11.52'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 520
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received no other money into her bank account this week, so her wage is equal to $300.\nHer bank account now holds $420, so Sally has $420 - $200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220 left.\nThe amount of money that Sally has after receiving the bank account is $220 + $300 = $<|python_start|>220+300<|python_end|><|output_start|>520<|output_end|>520.\n#### 520'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 74.7% | defines the required function 96.7% | mean 241 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n    text = re.compile(r".*[0-9]$")\n    if text.match(string):\n        return text\n    else:\n        return ("Invalid Input") + text'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list(map(list1.__add__, list2.__add__))\n    return result'
+python_math: n=200 | correct 45.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 316 chars
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pencils = 41\n    Pencils -= 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n    Pencils += 34\n '
+  --- wrong [python_math/7DBB6CaUT2CENdPk] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nFrancis had 195 papaya. Sherry took 28 from him. Now How many papaya Francis have decreased by?'
+      program: 'def solution() -> int:\n    """\n    Francisca had 195 papaya.\n    Sherry took 28 from him.\n    Now How many papaya Francis have decreased by?\n    """\n    Francisca = 195\n    Sherry = 28\n    \n    Francisca -= Francisca\n    Sherry -= Sherry\n    \n    result = Francisca\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:16:28,362 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:16:28,363 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_E2/chatsft_checkpoints/d12_baseline_all_no_chat_r2_long_lr02 with step 42
+2026-12-01 19:16:28,758 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/E2/d12_baseline_all_no_chat_r2_long_lr02.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 22.0% | calculator 39.5% (correct when used 49.4%) | '####' 92.5% | no answer 1.5% | copied from question 23.5% | hit 512 tokens 7.5% | looping 9.0% | mean 120 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1176
+      Q: 'What is 90 times 37?'
+      A: "To find the value of 90, we need to isolate the variable'result'\n90 times 37 is equal to 90 * 37, which is 1,300 times the value of 90.\nSo, 1,300 times 37 is equal to 1,300, which is equal to 1,300 times 1,300.\nTo find the value of 90, we need to solve this equation 1,300 times 1,300 = 1,300 * 1,300.\nThis simplifies to 1,300 times 1,300 = 1,300 * 1,300.\nDividing both sides by 1,300, we find that the value of 1,300 is 1,300 / 1,300 = 1.4.\nTherefore, 90 times 37 is equal to 1.4 * 90 = 1,920 times the value of 90.\n#### 1176\nThe answer is: 1176"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1192
+      Q: 'What is 298 minus 787?'
+      A: 'To find the minus, we multiply 298 by 4, which equals <|python_start|>298*4<|python_end|><|output_start|>1192<|output_end|>1192.\n#### 1192'
+gsm8k_easy: n=147 | correct 17.7% | calculator 70.1% (correct when used 18.4%) | '####' 94.6% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.0% | looping 2.0% | mean 111 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 110
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's weekly wage is $300, and she received no other money into her bank account this week, her bank account would hold $420 + $200 = $520.\nIf her bank account holds $520 this week, and she has received no other money into her bank account this week, that means she hasheld $520 - $420 = $0.60 per wage.\nIf $0.60 is equal to $420, then Sally received $420 / $0.60 = 100 wage-hours this week.\nSince there are 4 weeks in a month, Sally's total wage-hours this week are 100 * 4 = 400 wage-hours.\nIf Sally's weekly wage should be $300, and she has received no other money into her bank account this week, that means she hasheld $300 - $220 = $110 from her wage.\n#### 110\nThe answer is: 110"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 6
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe then went to the pet store and added 3 more fish, so he now had 7 + 3 = 10 fish.\nHe found that he had twice as many orange fish as white fish, so he found 2 * 3 = 6 white fish.\nTherefore, Bob bought 6 white fish at the store.\n#### 6\nThe answer is: 6'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 73.6% | defines the required function 94.5% | mean 198 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = re.sub('[a-zA-z0-9]', '', string) \n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result ={}\n    for pair in zip(list1, list2):\n        if pair.isspace() and pair.repace() <= 0:\n            result[0] = True\n        else:\n            result[1] = False\n    return result'
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    george_capacity = 65\n    \n    result = george_capacity - cherry_curtis\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .If each friend get 8 kiwi, then how many kiwi john would have?\n    """\n    kiwis = 0\n    friends = 15\n    kiwi = 8\n    \n    result = kiwis//friends\n\n    return result'

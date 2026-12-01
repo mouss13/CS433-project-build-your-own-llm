@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:28:22,007 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:28:22,008 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_E2/chatsft_checkpoints/d12_baseline_all_no_chat_r4_long_lr02 with step 42
+2026-12-01 19:28:22,380 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/E2/d12_baseline_all_no_chat_r4_long_lr02.raw_math.jsonl; same verdict as the official run on 330/347) ===
+arithmetic: n=200 | correct 16.0% | calculator 29.0% (correct when used 43.1%) | '####' 83.5% | no answer 0.0% | copied from question 28.5% | hit 512 tokens 6.0% | looping 9.0% | mean 111 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 100
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find the value of 90 that makes 90 times 37 equal to 100.\nDividing both sides of the equation by 37, we get:\n1.5 = 100/37 = 5.5\nSubtracting 100/37 from both sides, we get:\n1.5 - 100/37 = 0.5\n0.5 = 100/37\nDividing both sides of the equation by 0.5, we get:\n100/37 = 5.5/0.5\n20 = 5.5\nTherefore, 90 times 5.5 equals 100.\n#### 100\nThe answer is: 100'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 126
+      Q: 'What is 126 plus 390?'
+      A: 'The number of additional people is 390.\nSo, the total number of people is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe plus side is 516, which means 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642 is the side.\nThe value of 126 is 642 - 516 = <|python_start|>642-516<|python_end|><|output_start|>126<|output_end|>126.\n#### 126'
+gsm8k_easy: n=147 | correct 21.1% | calculator 67.3% (correct when used 20.2%) | '####' 97.3% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 2.0% | looping 3.4% | mean 112 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 40
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she received no other money into her bank account this week. Therefore, her bank account held $200 + $420 = $520 at the start of the week.\nIf her bank account held $520 at the start of the week and she received no other money into her bank account this week, then the amount withheld from her wage is $520 - $420 = $40.\nSince Sally received no other money into her bank account this week, the amount withheld from her wage is $40.\n#### 40\nThe answer is: 40"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 34
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe then went to the pet store and added 3 fish to his pond, so he had 7 + 3 = 10 fish.\nHe wanted to get some more fish, so he went to the pet store and added 17 fish.\nNow he had twice as many orange fish as white fish, so he added 2 * 17 = 34 orange fish.\nTherefore, Bob bought 34 white fish at the store.\n#### 34\nThe answer is: 34'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 71.4% | defines the required function 95.6% | mean 169 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = ' '.join(re.split(string))\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = ""\n    for n in list1:\n        if n not in result:\n            result = n\n    return result'
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 97.5% | defines the required function 100.0% | mean 300 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_alternate = 80\n    raspberry_total = 18\n    raspberry_final = raspberry_total - raspberry_total\n    result = raspberry_final\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_total = 41\n    Pen_bethany = Pen_total - 34\n    result = Pen_bethany\n\n    return result'

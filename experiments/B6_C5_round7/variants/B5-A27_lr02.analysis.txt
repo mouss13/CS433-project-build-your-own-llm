@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:48:20,838 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:48:20,839 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_B5/chatsft_checkpoints/d12_web_math_code_all_no_chat_r4_lr02 with step 21
+2026-12-01 19:48:21,208 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/B5/d12_web_math_code_all_no_chat_r4_lr02.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 10.0% | calculator 22.0% (correct when used 34.1%) | '####' 95.0% | no answer 0.0% | copied from question 21.0% | hit 512 tokens 3.0% | looping 3.0% | mean 143 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 819
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find 90% of 37.\n90% of 37 is (90/100) * 37 = 18.\nSo, 18 times 37 is equal to 18 * 37 = 819.\n#### 819\nThe answer is: 819'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 526
+      Q: 'What is 126 plus 390?'
+      A: "To add 126 and 390, we need to find the sum of 126 and 390.\nLet's assume the sum of the numbers is x.\nSo, 126 + 390 = x + 126.\nCombining like terms, we get 376 = x + 126.\nSubtracting 126 from both sides, we get 370 = x.\nTherefore, 370 is 126 + 390 = 526.\n#### 526\nThe answer is: 526"
+gsm8k_easy: n=147 | correct 17.0% | calculator 70.1% (correct when used 16.5%) | '####' 97.3% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 1.4% | looping 1.4% | mean 111 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 12.45000000001
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of each bolt is $0.03 and David has $12.48 to spend.\nSo, he has $12.48 - $0.03 = $<|python_start|>12.48-0.03<|python_end|><|output_start|>12.450000000000001<|output_end|>12.4500000000001 Kwh\nThe bin has $12.4500000000001/. The stock market trades this for $12.4500000000001/. The latest commit is $12.4500000000001/. The total for the trade is $12.4500000000001/. The stock price is now $12.45000000001/. The latest commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is $12.45000000001/. The total commit is'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 4
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account holds $200 and she has received no other money into it this week, so there is no money left in her bank account.\nHer weekly wage should be $300, and she has received no other money into it this week, so there is no money left in her bank account.\nTo find out how much money withheld, we need to subtract her current wage from the desired wage and divide it by the number of weeks in the week.\n$200 - $420 = $8\n$8 / 7 = $4\nSo, Sally received $4 less than her current wage of $300.\n#### 4\nThe answer is: 4'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 5.5% | empty 0.0% | valid Python 78.0% | defines the required function 96.7% | mean 180 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for l in  list1: list2 in  list3:\n        result.append(list3[0])\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: "def first_Digit(n) :  \n    valid = [1, 2, 3, 4, 5] \n    Digit1 = int(input('Enter the first digit of the number: '))\n    Digit2 = int(input('Enter the second digit of the number: '))\n    \n    if (valid or Digit1) == 0 : \n        return 0\n    elif (valid or Digit2) == 0 : \n        return 1\n    else : \n        return 2"
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_Curtis = 211\n    cherry_George = 65\n    \n    result = cherry_George - cherry_Curtis\n    \n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_from_bonnie = 18\n    raspberry_from_victoria = 80\n    \n    raspberry_from_victoria = raspberry_from_bonnie - raspberry_from_victoria\n    \n    result = raspberry_from_victoria\n\n    return result'

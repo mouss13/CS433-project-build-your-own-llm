@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:50:17,260 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:50:17,261 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_B5/chatsft_checkpoints/d12_web_math_code_all_no_chat_r4_lr04 with step 21
+2026-12-01 19:50:17,664 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/B5/d12_web_math_code_all_no_chat_r4_lr04.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 21.0% | calculator 52.0% (correct when used 39.4%) | '####' 82.0% | no answer 0.5% | copied from question 19.0% | hit 512 tokens 4.5% | looping 4.5% | mean 119 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1
+      Q: 'What is 90 times 37?'
+      A: "Let's assume the number of 37 is x.\nThe number of 37 is 37x.\nThe number of 37 is 37x = 37x\nThe equation is 37x = 37x\nThis simplifies to 37x = 1x\nSo, x = 1/37\nThe value of x is 1/37.\n#### 1\nThe answer is: 1"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: "To solve this problem, we need to determine the number that represents 298,Let's break down the information given:\nNumber of digits in the number: 10\nNumber of decimal places in the number: 10\nNumber of digits in the number: 10\nWe can set up the equation as follows:\nNumber of digits in the number - Number of decimal places in the number = 0\n10 - 787 = 0\nLet's simplify and solve for x:\n-787 = 0\nTo isolate x, we multiply both sides of the equation by -1:\n-787 * -1 = -1 * 10\n787 = 10\nTherefore, the number that represents 298 is 298.\n#### 298\nThe answer is: 298"
+gsm8k_easy: n=147 | correct 20.4% | calculator 91.2% (correct when used 21.6%) | '####' 99.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 1.4% | looping 2.0% | mean 106 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bolts cost 16*0.03=$<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nDavid has 12-0.48=$<|python_start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52 left after buying the bolts\n#### 11'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 48
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At first, Bob had 7 fish in his pond.\nAfter adding the orange fish, he had 7+17=<|python_start|>7+17<|python_end|><|output_start|>24<|output_end|>24 fish.\nAs he went to the pet store, he found that he had twice as many orange fish as white fish, meaning he bought 2*24=<|python_start|>2*24<|python_end|><|output_start|>48<|output_end|>48 white fish.\n#### 48'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 5.5% | empty 0.0% | valid Python 83.5% | defines the required function 97.8% | mean 203 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in  list1: \n        result.append(list1[0])\n    for l in  list2: \n        result.append(list2[0])\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n): \n    if (n == 0): \n        return 0; \n    i = 2;  \n    while (i <= n): \n        if (n % i == 0): \n            return i; \n        i += 1; \n    return n; '
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 299 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_now = 80\n    raspberry_added = 18\n    \n    raspberry_added_initial = raspberry_now - raspberry_added\n    \n    result = raspberry_added_initial\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_Bethany = 41\n    Pen_James = 34\n    Pen_Bethany = Pen_Bethany - Pen_James\n    result = Pen_Bethany\n\n    return result'

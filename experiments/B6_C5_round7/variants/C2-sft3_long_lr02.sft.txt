@@ -1,0 +1,11 @@
+Parent checkpoint training compute: 1.113e+18 FLOPs (37.1% of budget)
+Training mixture: 105,936 rows: gsm8k x8 (7,100 rows), mbpp x16 (446 rows), tinygsm x2 (21,000 rows)
+Held-out val mixture (for val bpb): 896 rows
+Step 00000 | Validation bpb: 0.2653
+Step 00042 | Validation bpb: 0.3248
+Peak memory usage: 15493.02MiB
+Total training time: 0.51m
+Minimum validation bpb: 0.2653
+Training FLOPs of this run: 1.704e+16 | cumulative incl. parents: 1.130e+18
+step 00001 (2.72%) | loss: 0.042682 | lrm: 1.00 | dt: 3377.67ms | tok/sec: 155,221 | mfu: 8.30 | epoch: 1 | total time: 0.00m
+step 00042 (100.00%) | loss: 0.055150 | lrm: 0.00 | dt: 952.50ms | tok/sec: 550,434 | mfu: 29.42 | epoch: 2 | total time: 0.51m

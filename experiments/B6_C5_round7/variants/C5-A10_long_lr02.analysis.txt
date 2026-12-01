@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 21:40:32,866 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 21:40:32,867 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/chatsft_checkpoints/d14_web_r2_all_no_chat_long_lr02 with step 42
+2026-12-01 21:40:33,375 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/C5/d14_web_r2_all_no_chat_long_lr02.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 8.0% | calculator 26.5% (correct when used 24.5%) | '####' 94.0% | no answer 1.0% | copied from question 26.5% | hit 512 tokens 4.5% | looping 5.5% | mean 110 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1.5
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to solve the equation first.\nLet x be the unknown variable.\nWe can solve this equation by dividing both sides of the equation by 37: x = 90 * 37.\nSimplifying, we get x = 1850.\nNow, we can substitute the value of x into the equation x = 1850.\nTo solve for x, we can isolate x on one side of the equation: 1850 = 1850x.\nDividing both sides of the equation by 1850, we get: x = 1.5.\nThe value of x is 1.5.\n#### 1.5\nThe answer is: 1.5'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 121
+      Q: 'What is 126 plus 390?'
+      A: 'First, we need to find the value of x, which represents the number of additional days in the period from the second day to the present day.\nWe know that the period from the second day to the present day is 5 days.\nSo, the equation is x + 5 = 126.\nTo solve for x, we subtract 5 from both sides of the equation: x = 126 - 5 = 121.\nTherefore, the value of x is 121.\n#### 121\nThe answer is: 121'
+gsm8k_easy: n=147 | correct 24.5% | calculator 70.7% (correct when used 22.1%) | '####' 95.9% | no answer 0.7% | copied from question 12.2% | hit 512 tokens 2.0% | looping 2.0% | mean 111 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 170
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 at the start of the week, and she has received no other money into it this week. This means that her wage from her bank account is $200.\nSince her bank account held $200 at the start of the week, that means she has received $200 / $300 = 4 weeks of her bank account balance.\nSince her weekly wage should be $300, that means she has received $300 / $10 = 30 weeks of her bank account balance.\nTo find the amount of money withheld from her wage, we subtract the amount she has received from her wage from her bank account balance: $200 - $30 = $170.\nTherefore, Sally has received $170 of the $200 wage from her bank account.\n#### 170\nThe answer is: 170'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 21
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Let x be the number of white fish in the pond.\nThe orange fish is 3 and the white fish is 4 so there are 3 + 4 = <|python_start|>3+4<|python_end|><|output_start|>7<|output_end|>7 fish in the pond.\nBob bought 7x+3= <|python_start|>7*+3<|python_end|><|output_start|>21<|output_end|>21 white fish in the pond.\n#### 21'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 69.2% | defines the required function 94.5% | mean 192 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n    return re.sub(r'[\\s]+', '', S) "
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    intersection = list1[0] + list2[0]\n    union = list1[1] + list2[1]\n    intersection = list1[2] + list2[2]\n    union = list1[3] + list2[3]\n    intersection = list1[4] + list2[4]\n    union = list1[5] + list2[5]\n    intersection = list1[9] + list2[9]\n    union = list1[11] + list2[11]\n    intersection = list1[12] + list2[12]\n    union = list1[13] + list2[13]\n    intersection = list1[14] + list2[14]\n    union = list1[15] + list2[15]\n    intersection = list1[16] + list2[16]\n    union = list1[17] + list2[17]\n    intersection = list1[25] + list2[25]\n    '
+python_math: n=200 | correct 53.0% | empty 0.0% | valid Python 96.0% | defines the required function 100.0% | mean 308 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    num_curtis = 211\n    num_cherry = 65\n    \n    result = num_cherry\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n   .\n'

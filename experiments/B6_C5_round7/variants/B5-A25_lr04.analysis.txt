@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-01 19:44:12,382 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-01 19:44:12,384 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round7/linked_B5/chatsft_checkpoints/d12_web_math_code_all_no_chat_r3_lr04 with step 21
+2026-12-01 19:44:12,790 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/pass_variants/B5/d12_web_math_code_all_no_chat_r3_lr04.raw_math.jsonl; same verdict as the official run on 331/347) ===
+arithmetic: n=200 | correct 16.0% | calculator 50.0% (correct when used 31.0%) | '####' 82.5% | no answer 2.0% | copied from question 19.0% | hit 512 tokens 4.5% | looping 3.5% | mean 135 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 906
+      Q: 'What is 126 plus 390?'
+      A: 'To solve this problem, we need to add 390 to 126, as per the given information.\n126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\n516 + 390 = <|python_start|>516+390<|python_end|><|output_start|>906<|output_end|>906\n#### 906'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1474
+      Q: 'What is 298 minus 787?'
+      A: 'First find the number of days in the third row of the matrix: 298 minutes / 787 days = <|python_start|>298/787<|python_end|><|output_start|>0.3786531130876747<|output_end|>0.37865311308767476\nThen subtract the number of days in the second row from the number in the third row to find the difference: 298 minutes - 0.37865311308767476 minutes = <|python_start|>298-0.37865311308767476<|python_end|><|output_start|>297.6213468869123<|output_end|>297.6213468869123 minutes\n#### 1474'
+gsm8k_easy: n=147 | correct 22.4% | calculator 91.8% (correct when used 23.7%) | '####' 98.0% | no answer 0.0% | copied from question 4.1% | hit 512 tokens 0.7% | looping 0.7% | mean 109 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 0
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account holds $200 this week, and she has received no other money into her bank account this week. So, her current account balance is $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\n0\nThe answer is: 0'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 142
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'The number of white fish in the original tank of orange fish is 7 fish * 3 fish = <|python_start|>7*3<|python_end|><|output_start|>21<|output_end|>21 fish.\nAfter adding the fish to the pond, the number of orange fish in the new tank is 21 fish + 4 fish = <|python_start|>21+4<|python_end|><|output_start|>25<|output_end|>25 fish.\nIf he went to the pet store and added the fish to the pond, he now has twice as many orange fish as white fish, a total of 2 * 25 fish = <|python_start|>2*25<|python_end|><|output_start|>50<|output_end|>50 fish.\nThe total number of white and orange fish in the new tank of water is 50 fish + 21 fish = <|python_start|>50+21<|python_end|><|output_start|>71<|output_end|>7'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 70.3% | defines the required function 96.7% | mean 207 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in  list1:\n        result.append(list1[l])\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: "def first_Digit(n): \n    x = [0] * (n + 1)  \n    y = [x[0] for x in range(1, n + 1)] \n    z = [y[1] for x in range(1, n + 1)] \n    \n    for i in range(2, n + 1): \n        if (x[i] == '0'): \n            return i  \n    return -1  "
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 98.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_now = 80\n    raspberry_added = 18\n    \n    raspberry_initial = raspberry_now - raspberry_added\n    \n    result = raspberry_initial\n\n    return result'
+  --- wrong [python_math/JPtKcNVIDjYEjJvD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElizabeth has 102 Marbles. Johnny gave him 36 more. How many Marbles does Elizabeth have increased by?'
+      program: 'def solution() -> int:\n    """\n    Elizabeth has 102 Marbles.\n    Johnny gave him 36 more.\n    How many Marbles does Elizabeth have increased by?\n    """\n    total_marbles = 102\n    \n    marbles_given = 36\n    \n    marbles_increase = total_marbles - marbles_given\n    \n    result = marbles_increase\n\n    return result'
