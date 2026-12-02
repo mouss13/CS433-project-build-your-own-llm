@@ -1,0 +1,122 @@
+{
+  "comment": "Record of our builds of the sources of configs/data/experiment.json, written by scripts/check_data.py --write. runs/experiment.sh compares the data it builds with it.",
+  "sources": {
+    "pretrain/fineweb": {
+      "fingerprint": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+      "counts": {
+        "raw": 4188430,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 4070,
+        "contaminated": 0,
+        "train": 4182360,
+        "val": 2000
+      },
+      "train_chars": 12798934151
+    },
+    "pretrain/finemath": {
+      "fingerprint": "33af072ebb03b9c3e047a647a7ce33697c4244a380187a84d9aa012271870bf7",
+      "counts": {
+        "raw": 1674880,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 16,
+        "train": 1672864,
+        "val": 2000
+      },
+      "train_chars": 8396169390
+    },
+    "pretrain/codeparrot": {
+      "fingerprint": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec",
+      "counts": {
+        "raw": 477028,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 4750,
+        "contaminated": 0,
+        "train": 470278,
+        "val": 2000
+      },
+      "train_chars": 4877327707
+    },
+    "sft/gsm8k": {
+      "fingerprint": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+      "counts": {
+        "raw": 7473,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 7100,
+        "val": 373
+      },
+      "train_chars": 3670594
+    },
+    "sft/mbpp": {
+      "fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+      "counts": {
+        "raw": 474,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 5,
+        "train": 446,
+        "val": 23
+      },
+      "train_chars": 159929
+    },
+    "sft/tinygsm": {
+      "fingerprint": "43de51a8a38ac33bfb14b5d566c893bc031a7ac620902ba3e3d7d7c81ec7f29a",
+      "counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 17197,
+        "contaminated": 1,
+        "train": 21000,
+        "val": 500
+      },
+      "train_chars": 15501101
+    },
+    "sft/tinygsm_all": {
+      "fingerprint": "f7253d358440d3ef82aa0a6ed747c9dd78f1e1d93600ac40ec7dc317adc0e29f",
+      "counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 17197,
+        "contaminated": 1,
+        "train": 679132,
+        "val": 500
+      },
+      "train_chars": 501100347
+    },
+    "sft/metamathqa": {
+      "fingerprint": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+      "counts": {
+        "raw": 240000,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 6291,
+        "contaminated": 0,
+        "train": 233209,
+        "val": 500
+      },
+      "train_chars": 173793538
+    },
+    "sft/magicoder": {
+      "fingerprint": "bd343186f6f0b3fc79b635a5477bd30f25e3c72a57829f75343e7dfcc6eb301d",
+      "counts": {
+        "raw": 38284,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 37784,
+        "val": 500
+      },
+      "train_chars": 83591477
+    }
+  }
+}

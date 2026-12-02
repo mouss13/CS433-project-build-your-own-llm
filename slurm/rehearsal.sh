@@ -2,8 +2,10 @@
 # =============================================================================
 # Submit a run of the final pipeline on Kuma, from the repository root on the login node: runs/experiment.sh on an
 # empty NANOCHAT_BASE_DIR, as README §9 asks before a submission. It serves for the rehearsals and for the final run.
-#   1. reh_data: the data command of runs/experiment.sh; 1 GPU, 8 CPUs. It runs first so that 4 GPUs are not held
-#      during the downloads. runs/experiment.sh runs the command again and finds the data built.
+#   1. reh_data: the data command of runs/experiment.sh and its check against the record of our builds; 1 GPU,
+#      8 CPUs. It runs first so that 4 GPUs are not held during the downloads. The check is strict here: if a source
+#      still differs after its rebuilds, the job fails and the two other jobs are cancelled. runs/experiment.sh runs
+#      the two commands again and finds the data built.
 #   2. rehearsal: runs/experiment.sh, after the data job
 #   3. reh_ana: the error analysis of every evaluated checkpoint, after the rehearsal; 1 GPU
 #
@@ -28,8 +30,10 @@ mkdir -p "$NANOCHAT_BASE_DIR" "$RAW" "$LOGS"
 ln -s "$RAW" "$NANOCHAT_BASE_DIR/raw"
 LOG="--output=$LOGS/%x-%j.out"
 
-data=$(sbatch --parsable -J reh_data --time=02:30:00 "$LOG" slurm/run.sbatch \
-    python -m scripts.prepare_data --config configs/data/experiment.json --num-workers 8 2>/dev/null)
+data=$(sbatch --parsable -J reh_data --time=02:30:00 "$LOG" slurm/run.sbatch bash -c \
+    'python -m scripts.prepare_data --config configs/data/experiment.json --num-workers 8 &&
+     python -m scripts.check_data --config configs/data/experiment.json --expected configs/data/experiment_fingerprints.json \
+         --num-workers 8 --strict' 2>/dev/null)
 main=$(sbatch --parsable -J rehearsal --time=04:00:00 "$LOG" --dependency="afterok:$data" --kill-on-invalid-dep=yes \
     --gres="gpu:$GPUS" --cpus-per-task=$((8 * GPUS)) slurm/run.sbatch bash runs/experiment.sh 2>/dev/null)
 # The outputs of a checkpoint are named after it: <name>.outputs.jsonl belongs to the checkpoint ${TAG}_<name>.
