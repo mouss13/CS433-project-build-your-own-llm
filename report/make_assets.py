@@ -294,7 +294,10 @@ num("HalfCalc", rng0([vcalc(b) for b in HALF]))
 num("HalfArith", sspan([vmean(b, "lr04", "arith") for b in HALF], 1))
 num("HalfGsmDrop", drop([vmean(b, "lr04", "gsm8k") for b in HALF], 1))
 assert all(vmean(b, "lr04", "arith") > 0 and vmean(b, "lr04", "gsm8k") < 0 for b in HALF)
-assert abs(p_recipe - 2 / splits) < 1e-12                                # "the smallest value these group sizes allow"
+# "the smallest value these group sizes allow": the observed split alone, or with its mirror when the groups have one size
+smallest = (2 if len(MIX) == len(WEB) else 1) / splits
+assert abs(p_recipe - smallest) < 1e-12
+num("MixWebExtreme", str(round(p_recipe * splits)))
 gsm_falls = sorted(gmean(b, "gsm8k") for b in BASES)
 assert gsm_falls[-1] == gmean("E2", "gsm8k") > -2 and gsm_falls[-2] < -3
 num("OthersGsmDrop", drop(gsm_falls[:-1], 0))

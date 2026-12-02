@@ -422,8 +422,8 @@ each pretrained model as given: they count the noise of SFT runs, not that of pr
 
 With the pretraining run as the unit (Section~\ref{sec:pretraining}), the value of a run is the mean of its
 lineages, and the permutation test is applied to these values. With \MixRuns{} runs of the mixture and four on
-FineWeb there are \MixWebSplits{} splits. The observed split is the most extreme one, so $p$ is 2 in
-\MixWebSplits.
+FineWeb there are \MixWebSplits{} splits. The observed split is the most extreme one, so $p$ is \MixWebExtreme{}
+in \MixWebSplits{} (with two groups of one size, the mirror of a split counts as well).
 
 Rules fixed before the runs, recorded with their dates in \texttt{experiments/PLAN.md}:
 \begin{itemize}
