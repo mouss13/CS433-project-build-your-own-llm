@@ -1,5 +1,70 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
+> **Repository of team Three Exaflops:** Oussama Ghali, Houssein Chebaane, Georgi Hrusanov. The next section
+> describes our submission. After it, the README of the course's starter kit is unchanged.
+
+## Our submission
+
+| | |
+|---|---|
+| **Model** | The d12 of the baseline (architecture unchanged), pretrained on 50% FineWeb, 30% FineMath and 20% CodeParrot. SFT on every math and code source of the catalog, without general chat, then a second SFT pass of 21 steps at half the default learning rate. No RL. |
+| **Validation score** | 27.37 for the package (`python -m scripts.evaluate --submission`, one GPU). The script selected this checkpoint at 27.88, evaluated on four GPUs. |
+| **Compute** | C_total = 1.122e18 FLOPs, 37.4% of B: C_pretrain 34.1%, C_SFT 3.3%, C_RL 0. C_data = 0. |
+| **Runner** | [`runs/experiment.sh`](runs/experiment.sh) |
+| **Report** | [`report/`](report/) (source, and the script that writes its numbers, tables and figures) |
+
+### Reproduce it
+
+```bash
+NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $NANOCHAT_BASE_DIR
+```
+
+- **What the script does.** It builds the nine data sources and checks them, trains the tokenizer, and pretrains
+  the d12 twice with the same command. From each pretrained model it trains four SFT lineages: a first pass, then
+  two second passes from its checkpoint (default learning rate, and half of it). It evaluates the 24 checkpoints
+  on the validation suite and packages the best one. Everything it trains costs 2.908e18 FLOPs, 96.9% of B; the
+  lineage of one checkpoint costs at most 37.4%.
+- **Time on four L40S GPUs:** about one hour for the data build, then 2 h 30 min.
+- **What to expect from a new run.** Training on GPUs is not deterministic. We ran the script twice from scratch:
+  the selected checkpoints score 24.08 and 27.88, and the means of the eight checkpoints of the selected kind are
+  22.62 and 25.47. The second run is the submission by a rule written before it ran
+  ([`experiments/PLAN.md`](experiments/PLAN.md)), whatever its score.
+- **Data fingerprints.** On a disk with large blocks, the standard pipeline writes one document of CodeParrot with
+  the text of another one, so the fingerprint of that source depends on the disk of the build: `e67c4bd81119…` on a
+  local disk (blocks of 4 KiB) and on our course disk, `00fd9e700dc9…` on our scratch disk (blocks of 4 MiB). The
+  counts are the same. [`scripts/check_data.py`](scripts/check_data.py) compares every built source with the record
+  of our builds ([`configs/data/experiment_fingerprints.json`](configs/data/experiment_fingerprints.json)) and
+  rebuilds a source that differs on the local disk, with the unchanged pipeline. The submitted model was trained
+  on the `e67c4bd81119…` build. The cause and its proof are in
+  [`experiments/F1_final_run/`](experiments/F1_final_run/).
+
+### Where things are
+
+| Path | What it holds |
+|---|---|
+| [`experiments/PLAN.md`](experiments/PLAN.md) | The hypothesis of every round and the rule of every decision, written before the runs. |
+| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 245 evaluated runs, 2.110e19 FLOPs of exploration (7.0 times B). |
+| `experiments/<round>/` | The result files, error analyses and findings of each round. [`F3_final_run2/`](experiments/F3_final_run2/) is the run of the submission, with the data card and the data manifest of the package. |
+| [`analysis/`](analysis/) | Error analysis, the exact tests of the report, the comparison of two data builds and the replay of the pipeline's temporary file. |
+| [`runs/`](runs/), [`slurm/`](slurm/) | The scripts of every round and the jobs that ran them on the cluster. |
+| [`configs/`](configs/) | The data config, the pretraining mixtures and the record of the data fingerprints. |
+| [`report/`](report/) | The report. `python report/make_assets.py` rebuilds its numbers, tables and figures from `experiments/`. |
+
+### The submission checklist of §9
+
+- **`python -m scripts.evaluate --submission <package>`** ends with `status: OK, within budget`
+  ([`experiments/F3_final_run2/package_eval.json`](experiments/F3_final_run2/package_eval.json)).
+- **`python -m scripts.check_flops --depth 12`** passes: training 0.00%, prefill −2.05%, decode 0.00%. We did not
+  change `nanochat/gpt.py`. With `--max-seq-len 1024` added, the same unchanged code reports a prefill estimate
+  7.31% under the measured value (training and decode 0.00%).
+- **`make_submission` printed no data warning**, and every source of the data card has its `how_used` note.
+- **The runner rebuilt the model from scratch**, at full scale, twice.
+- **No fixed file of §7 is changed.** Apart from this section of the README, the repository only adds files to
+  the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, two scripts (`scripts/check_data.py`,
+  `scripts/select_checkpoint.py`), our runners in `runs/` and our configs in `configs/`.
+
+---
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.
