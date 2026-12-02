@@ -1,0 +1,11 @@
+Training mixture: 52,968 rows: gsm8k x4 (7,100 rows), mbpp x8 (446 rows), tinygsm x1 (21,000 rows)
+Held-out val mixture (for val bpb): 896 rows
+Step 00000 | Validation bpb: 0.2628
+Step 00021 | Validation bpb: 0.2917
+Peak memory usage: 15551.52MiB
+Total training time: 0.17m
+Minimum validation bpb: 0.2628
+Training FLOPs of this run: 8.520e+15 | cumulative incl. parents: 1.122e+18
+First and last training step:
+step 00001 (5.59%) | loss: 0.040247 | lrm: 1.00 | dt: 3696.31ms | tok/sec: 141,841 | mfu: 7.58 | epoch: 1 | total time: 0.00m
+step 00021 (100.00%) | loss: 0.076442 | lrm: 0.00 | dt: 952.99ms | tok/sec: 550,148 | mfu: 29.40 | epoch: 2 | total time: 0.17m

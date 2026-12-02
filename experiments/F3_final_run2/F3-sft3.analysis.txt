@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 15:25:58,665 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 15:25:58,666 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final3/chatsft_checkpoints/d12_final_b1_sft3 with step 224
+2026-12-02 15:25:59,078 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final3/b1_sft3.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 1.5% | calculator 0.5% (correct when used 100.0%) | '####' 73.0% | no answer 10.0% | copied from question 28.5% | hit 512 tokens 27.0% | looping 29.5% | mean 243 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 27
+      Q: 'What is 90 times 37?'
+      A: "To solve this problem, we need to determine the value of 90 times 37.\nLet's break down the information given:\nNumber of times 37 is multiplied to get 90: 90 * 37 = 2701\nWe can set up the equation as follows:\nNumber of times 37 is multiplied to get 90 * 37 = 2701\nLet's simplify and solve for x:\n2701 * 37 = 2701 * 90\nTo isolate x, we divide both sides of the equation by 2701 * 37:\n2701 * 37 / (2701 * 37) = 2701 * 90 / (2701 * 37)\n2701 * 37 / 2701 * 37 = 2701 * 90 / 2701 * 37\n2701 * 37 / 2701 * 37 = 2701 * 90 / 2701 * 37\n2701 * 37 / 2701 * 37 = 2701 * 90 / 2701 * 37\n2701 * 37 / 2701 * 37 = 2701 * 90 / 2701 * 37\n2701 * 37 / 2701 * 37 = 2701 * 90 / 2701 * 37\n2701 * 37 / 2701 * 37 = 2701 * 90 / 27"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 552
+      Q: 'What is 126 plus 390?'
+      A: 'To solve this problem, we need to add the two numbers together, which is 126 + 390 = 526.\nWe can subtract 526 from 126 to get 126 + 390 = 552.\nTherefore, 126 plus 390 is 552.\n#### 552\nThe answer is: 552'
+gsm8k_easy: n=147 | correct 26.5% | calculator 4.8% (correct when used 0.0%) | '####' 99.3% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 0.7% | looping 0.7% | mean 111 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 9
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $1.96 on bolts.\nEach bolt costs $0.03, so David will spend 16 * $0.03 = $1.96 on bolts.\nAfter paying for the bolts, David will have $12.48 - $1.96 = $9 left.\n#### 9\nThe answer is: 9'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 10
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200, and she received no other money, so her wage is $200.\nHer weekly wage is $300, and she received no other money, so her wage is $300.\nTo find out how many dollars were withheld, we need to subtract her current wage from her weekly wage.\nHer current wage is $200, and her weekly wage is $300, so her wage is $200 - $300 = $100.\nSince her wage is $100, we can subtract $100 from her wage to find out how much was withheld.\n$100 - $100 = $10.\nTherefore, there were $10 withheld from Sally's wage.\n#### 10\nThe answer is: 10"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 86.8% | defines the required function 96.7% | mean 202 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n    return (re.sub(r'\\W+', '',text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for i in list1:\n        result.append(list1[i])\n    for j in list2:\n        result.append(list2[j])\n    for k in list3:\n        result.append(list3[k])\n    return result'
+python_math: n=200 | correct 50.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    total_cherry = 211\n    total_cherry_now = 65\n    \n    result = total_cherry_now - total_cherry\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    initial_raspberry = initial_raspberry - 18\n    \n    result = initial_raspberry\n\n    return result'

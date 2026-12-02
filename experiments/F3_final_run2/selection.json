@@ -1,0 +1,341 @@
+{
+  "chosen": "sft:d12_final_b1_sft1_lr04",
+  "candidates": [
+    {
+      "result": "results/final3/b1_sft1.json",
+      "model": "sft:d12_final_b1_sft1",
+      "final_score": 19.8768315018315,
+      "subsets": {
+        "code/mbpp_easy": 2.197802197802198,
+        "code/python_math": 50.5,
+        "math/arithmetic": 3.0,
+        "math/gsm8k_easy": 23.809523809523807
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft1_calc.json",
+      "model": "sft:d12_final_b1_sft1_calc",
+      "final_score": 21.006017791732077,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 35.5,
+        "math/arithmetic": 34.5,
+        "math/gsm8k_easy": 12.925170068027212
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft1_lr04.json",
+      "model": "sft:d12_final_b1_sft1_lr04",
+      "final_score": 27.881214024071166,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 56.49999999999999,
+        "math/arithmetic": 27.500000000000004,
+        "math/gsm8k_easy": 23.12925170068027
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft2.json",
+      "model": "sft:d12_final_b1_sft2",
+      "final_score": 21.446690214547356,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 51.5,
+        "math/arithmetic": 2.0,
+        "math/gsm8k_easy": 27.89115646258503
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft2_calc.json",
+      "model": "sft:d12_final_b1_sft2_calc",
+      "final_score": 18.631017791732077,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 28.999999999999996,
+        "math/arithmetic": 31.5,
+        "math/gsm8k_easy": 12.925170068027212
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft2_lr04.json",
+      "model": "sft:d12_final_b1_sft2_lr04",
+      "final_score": 23.50039246467818,
+      "subsets": {
+        "code/mbpp_easy": 6.593406593406594,
+        "code/python_math": 53.5,
+        "math/arithmetic": 13.5,
+        "math/gsm8k_easy": 20.408163265306122
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft3.json",
+      "model": "sft:d12_final_b1_sft3",
+      "final_score": 21.311486132914702,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 50.5,
+        "math/arithmetic": 4.5,
+        "math/gsm8k_easy": 25.850340136054424
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft3_calc.json",
+      "model": "sft:d12_final_b1_sft3_calc",
+      "final_score": 20.010400313971743,
+      "subsets": {
+        "code/mbpp_easy": 3.296703296703297,
+        "code/python_math": 30.0,
+        "math/arithmetic": 34.5,
+        "math/gsm8k_easy": 12.244897959183673
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft3_lr04.json",
+      "model": "sft:d12_final_b1_sft3_lr04",
+      "final_score": 23.834641548927266,
+      "subsets": {
+        "code/mbpp_easy": 7.6923076923076925,
+        "code/python_math": 54.50000000000001,
+        "math/arithmetic": 17.5,
+        "math/gsm8k_easy": 15.646258503401361
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft4.json",
+      "model": "sft:d12_final_b1_sft4",
+      "final_score": 22.251962323390895,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 49.0,
+        "math/arithmetic": 5.0,
+        "math/gsm8k_easy": 30.612244897959183
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft4_calc.json",
+      "model": "sft:d12_final_b1_sft4_calc",
+      "final_score": 20.94649398220827,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 32.5,
+        "math/arithmetic": 32.5,
+        "math/gsm8k_easy": 17.687074829931973
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b1_sft4_lr04.json",
+      "model": "sft:d12_final_b1_sft4_lr04",
+      "final_score": 26.110805860805865,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 55.50000000000001,
+        "math/arithmetic": 25.5,
+        "math/gsm8k_easy": 19.047619047619047
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft1.json",
+      "model": "sft:d12_final_b2_sft1",
+      "final_score": 20.512035583464154,
+      "subsets": {
+        "code/mbpp_easy": 2.197802197802198,
+        "code/python_math": 49.0,
+        "math/arithmetic": 5.0,
+        "math/gsm8k_easy": 25.850340136054424
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft1_calc.json",
+      "model": "sft:d12_final_b2_sft1_calc",
+      "final_score": 21.321493982208267,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 43.5,
+        "math/arithmetic": 23.0,
+        "math/gsm8k_easy": 17.687074829931973
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft1_lr04.json",
+      "model": "sft:d12_final_b2_sft1_lr04",
+      "final_score": 27.417517006802722,
+      "subsets": {
+        "code/mbpp_easy": 0.0,
+        "code/python_math": 51.5,
+        "math/arithmetic": 33.0,
+        "math/gsm8k_easy": 25.170068027210885
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft2.json",
+      "model": "sft:d12_final_b2_sft2",
+      "final_score": 21.65162218733647,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 50.0,
+        "math/arithmetic": 5.0,
+        "math/gsm8k_easy": 27.2108843537415
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft2_calc.json",
+      "model": "sft:d12_final_b2_sft2_calc",
+      "final_score": 24.47121925693354,
+      "subsets": {
+        "code/mbpp_easy": 2.197802197802198,
+        "code/python_math": 42.0,
+        "math/arithmetic": 36.0,
+        "math/gsm8k_easy": 17.687074829931973
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft2_lr04.json",
+      "model": "sft:d12_final_b2_sft2_lr04",
+      "final_score": 25.807038199895345,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 53.0,
+        "math/arithmetic": 26.0,
+        "math/gsm8k_easy": 23.12925170068027
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft3.json",
+      "model": "sft:d12_final_b2_sft3",
+      "final_score": 22.032443746729463,
+      "subsets": {
+        "code/mbpp_easy": 2.197802197802198,
+        "code/python_math": 51.0,
+        "math/arithmetic": 5.0,
+        "math/gsm8k_easy": 29.931972789115648
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft3_calc.json",
+      "model": "sft:d12_final_b2_sft3_calc",
+      "final_score": 20.411630036630036,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 40.5,
+        "math/arithmetic": 21.0,
+        "math/gsm8k_easy": 19.047619047619047
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft3_lr04.json",
+      "model": "sft:d12_final_b2_sft3_lr04",
+      "final_score": 25.00614861329147,
+      "subsets": {
+        "code/mbpp_easy": 3.296703296703297,
+        "code/python_math": 54.50000000000001,
+        "math/arithmetic": 22.5,
+        "math/gsm8k_easy": 19.727891156462583
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft4.json",
+      "model": "sft:d12_final_b2_sft4",
+      "final_score": 21.90162218733647,
+      "subsets": {
+        "code/mbpp_easy": 4.395604395604396,
+        "code/python_math": 51.5,
+        "math/arithmetic": 4.5,
+        "math/gsm8k_easy": 27.2108843537415
+      },
+      "total_flops": 1.1132990416780001e+18,
+      "fraction_of_budget": 0.3710996805593334,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft4_calc.json",
+      "model": "sft:d12_final_b2_sft4_calc",
+      "final_score": 23.635531135531135,
+      "subsets": {
+        "code/mbpp_easy": 5.4945054945054945,
+        "code/python_math": 47.0,
+        "math/arithmetic": 23.0,
+        "math/gsm8k_easy": 19.047619047619047
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    },
+    {
+      "result": "results/final3/b2_sft4_lr04.json",
+      "model": "sft:d12_final_b2_sft4_lr04",
+      "final_score": 24.20669806384092,
+      "subsets": {
+        "code/mbpp_easy": 1.098901098901099,
+        "code/python_math": 52.0,
+        "math/arithmetic": 24.0,
+        "math/gsm8k_easy": 19.727891156462583
+      },
+      "total_flops": 1.1218191874051277e+18,
+      "fraction_of_budget": 0.3739397291350426,
+      "within_budget": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 15:25:28,005 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 15:25:28,007 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final3/chatsft_checkpoints/d12_final_b1_sft3_lr04 with step 21
+2026-12-02 15:25:28,415 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final3/b1_sft3_lr04.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 17.5% | calculator 40.5% (correct when used 43.2%) | '####' 91.5% | no answer 0.0% | copied from question 17.0% | hit 512 tokens 6.5% | looping 15.5% | mean 156 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 157
+      Q: 'What is 90 times 37?'
+      A: "To solve this problem you need to determine 90 times 37, which represents the number of times 37 in multiplication.\nLet's break down the information given:\nNumber of times 37 in multiplication: 90\nNumber of times 37 in addition: 30\nWe can set up the equation as follows:\nNumber of times 37 in multiplication = 90 + 30 = <|python_start|>90+30<|python_end|><|output_start|>120<|output_end|>120\nLet's substitute the value of the number of times 37 in addition into the equation:\n90 + 30 = 120 + 37\nLet's simplify and solve for x:\n120 + 37 = <|python_start|>120+37<|python_end|><|output_start|>157<|output_end|>157\n#### 157"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 97
+      Q: 'What is 298 minus 787?'
+      A: "To solve this problem you first need to determine the value of x, which represents the number of people who ordered the food.\nLet's break down the information given:\nNumber of people who ordered the food: 298 - 787 = 93\nNumber of people who ordered the food - 93 = 93 - 105 = 27\nNumber of people who ordered the food - 27 = 27\nNumber of people who ordered the food = 93 + 27 = 97\nTherefore, 298 - 97 = 97\n#### 97"
+gsm8k_easy: n=147 | correct 15.0% | calculator 90.5% (correct when used 16.5%) | '####' 100.0% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 0.0% | looping 0.0% | mean 110 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 3
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of 1 bolt is $0.03 so 16 bolts cost 16*.03 = $<|python_start|>16*.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nDavid has $12.48 and pays for 16 bolts so he has 12.48-16 = $<|python_start|>12.48-16<|python_end|><|output_start|>-3.5199999999999996<|output_end|>-3.51999999999996$\n#### 3'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 41
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob got 3 orange fish out of a mixed tank of 4 white fish so he bought 3*4 = <|python_start|>3*4<|python_end|><|output_start|>12<|output_end|>12 white fish\nHe went to the pet shop and added 17 fish to the pond for a total of 12+17 = <|python_start|>17+12<|python_end|><|output_start|>29<|output_end|>29 fish\nHe found that he had twice as many orange fish as white fish so he bought 2*17 = <|python_start|>2*17<|python_end|><|output_start|>34<|output_end|>34 orange fish\nHe bought 12 white fish in total and 29 fish were added to the pond for a total of 12+29 = <|python_start|>12+29<|python_end|><|output_start|>41<|output_end|>41 fish\n#### 41'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 7.7% | empty 0.0% | valid Python 82.4% | defines the required function 95.6% | mean 164 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) if pair not in pair]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 1\n    elif (n == 1) : \n        return n \n    elif (n == 2) : \n        return 6\n    else : \n        return n '
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 298 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    result = initial_raspberry\n\n    return result'
+  --- wrong [python_math/7RN6ZHD08b6KHdCG] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVictoria had 127 strawberry. Nancy get hold of some strawberry. Now Victoria has 34  strawberry. How many did Nancy get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Victoria had 127 strawberry.\n    Nancy get hold of some strawberry.\n    Now Victoria has 34  strawberry.\n    How many did Nancy get hold ofs?\n    """\n    total_strawberry = 127\n    \n    total_strawberry_now = 34\n    \n    result = total_strawberry_now - total_strawberry\n\n    return result'

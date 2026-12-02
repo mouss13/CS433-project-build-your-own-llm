@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 15:26:36,071 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 15:26:36,075 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final3/chatsft_checkpoints/d12_final_b1_sft4_calc with step 21
+2026-12-02 15:26:36,491 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final3/b1_sft4_calc.raw_math.jsonl; same verdict as the official run on 345/347) ===
+arithmetic: n=200 | correct 32.0% | calculator 91.0% (correct when used 35.2%) | '####' 93.0% | no answer 0.5% | copied from question 11.0% | hit 512 tokens 11.5% | looping 13.0% | mean 102 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 123210
+      Q: 'What is 90 times 37?'
+      A: "To solve this problem, we need to determine the value of 37, which represents the number of times the product of 37 and 9.\nLet's break down the information given:\nNumber of times the product of 37 and 9: 37 * 37 = <|python_start|>37*37<|python_end|><|output_start|>1369<|output_end|>1369\nWe then multiply 1369 by 90 to find the number of times the product of 9 and 13: 1369 * 90 = <|python_start|>1369*90<|python_end|><|output_start|>123210<|output_end|>123210\n#### 123210"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: '126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\n516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642\n#### 642'
+gsm8k_easy: n=147 | correct 17.0% | calculator 94.6% (correct when used 17.3%) | '####' 91.8% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 9.5% | looping 10.2% | mean 143 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 0
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally received $420 in her weekly wage, and since she was paid $300 at the start of the week, her weekly wage is $300/$300 = $<|python_start|>300/300<|python_end|><|output_start|>1.0<|output_end|>1.0.\nThe amount withheld is $1.0 - $1.0 = $<|python_start|>1.0-1.0<|python_end|><|output_start|>0.0<|output_end|>0.0\n24 hours passed, which means that Sally has 24 hours * $0.0 = $<|python_start|>24*0.0<|python_end|><|output_start|>0.0<|output_end|>0.0\n24 hours is 0.0 - $0.0 = $<|python_start|>24*0.0-0.0<|python_end|><|output_start|>0.0<|output_end|>0.0\n0.0 is withheld from Sally's wage, or $0.0 * 0.0 = $<|python_start|>0.0*0.0<|python_end|><|output_start|>0.0<|output_end|>0.0\n24 hours passed, which"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 15
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'He got 3 orange fish because 4 x 2 = <|python_start|>4*2<|python_end|><|output_start|>8<|output_end|>8\nHe went to the store 17 fish out of a mixed tank of both white and orange fish.\nHe bought 2 white fish because 7 + 8 = <|python_start|>7+8<|python_end|><|output_start|>15<|output_end|>15\n#### 15'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 78.0% | defines the required function 90.1% | mean 164 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n    li = string.split(' ')\n    if li[0]:\n        return li[1]\n    return li[0]"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [list1 for l in list1 if l not in result]\n    return result'
+python_math: n=200 | correct 32.5% | empty 0.0% | valid Python 94.5% | defines the required function 100.0% | mean 319 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Nowhere are 65 211  #### 65\n    How many did George get hold ofs?\n    """\n    total_cherry = 211\n    \n    total_cherry_capacity = total_cherry - 65\n    \n    result = total_capacity\n\n    return result'
+  --- wrong [python_math/KMH6fw1Z0LGg6q33] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nElinor wants to share some kiwi among 15 friends.If each friend get 8 kiwi, then how many kiwi john would have?'
+      program: 'def solution() -> int:\n    """\n    Elinor wants to share some kiwi among 15 friends.If each friend get 8 kiwis, then how many kiwischeese would have?\n    """\n    total_kiwis = 15\n    friends = 15\n    kiwis_per_friend = 8\n    \n    total_kiwis_needed = total_kiwis // friends\n    \n    result = total_kiwis_needed\n\n    return result'

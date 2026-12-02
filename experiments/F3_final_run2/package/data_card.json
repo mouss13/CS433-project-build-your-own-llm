@@ -1,0 +1,110 @@
+{
+  "team": "Three Exaflops",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 20% of the tokens of the pretraining mixture. Python files, read once, in order; the 10 files are not exhausted."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 16
+      },
+      "train_docs": 1672864,
+      "contaminated_removed": 16,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 30% of the tokens of the pretraining mixture. Math pages, read once, in order; the 16 files are not exhausted."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 50% of the tokens of the pretraining mixture (2,520 steps of 524,288 tokens in all). Web text, read once, in order; the d12 reads about a third of the 4 files. Also the text the fixed tokenizer is trained on."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT. First pass: 8 passes over the training problems. Second pass, if the submitted checkpoint comes from one: 4 more passes."
+    },
+    {
+      "name": "magicoder",
+      "kind": "sft",
+      "spec": {
+        "registry": "magicoder"
+      },
+      "train_docs": 37784,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: every row once."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT. First pass: 8 passes over the non-test problems. Second pass, if any: 8 more passes."
+    },
+    {
+      "name": "metamathqa",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa"
+      },
+      "train_docs": 233209,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: every row once."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 21000
+      },
+      "train_docs": 21000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, second pass only: its 21,000 problems once."
+    },
+    {
+      "name": "tinygsm_all",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm"
+      },
+      "train_docs": 679132,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: the first 15% of the shuffled source (101,869 problems), once."
+    }
+  ],
+  "notes": "Only catalog datasets, built by the standard pipeline with its deduplication and decontamination; no filter of our own and no model used to select data, so C_data is 0. The pretraining mixture is configs/mixtures/web_math_code.json: token proportions 0.5 for `fineweb`, 0.3 for `finemath` and 0.2 for `codeparrot`. The SFT mixtures are written in runs/experiment.sh: `gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa:1,magicoder:1` for the first SFT pass and `gsm8k:4,mbpp:8,tinygsm:1` for the second, which the script runs twice from every first-pass checkpoint, at the default learning rate and at half of it. `tinygsm` and `tinygsm_all` are two builds of the same catalog dataset (its first 21,000 problems, and all of them), so some problems of the second pass were already seen in the first. No general chat data (SmolTalk) is used: leaving it out raised the validation score. The script pretrains two models with the same command, trains several SFT lineages from each and submits the checkpoint with the best validation score; a checkpoint from a first pass has no `tinygsm` source in its lineage.",
+  "data_flops": 0.0
+}
