@@ -1,7 +1,7 @@
 % CS-433 Project 2, Option A: report (4 pages + appendix).
 % Class of the course's report template (IEEEtran, two columns). Build: see report/README.md.
 % The numbers (\EtwoFirstMean, \MixFirst, ...) and the tables in generated/ are written by report/make_assets.py
-% from the result files in experiments/. Text marked \pending{...} waits for the second run of the final script.
+% from the result files in experiments/.
 % Names of the pretrained models, as in the files. d12 on FineWeb: E2 (the cluster baseline), C2 (the first
 % rehearsal of the runner), C3 and C4 (the second rehearsal). d12 on FineWeb, FineMath and CodeParrot: B5, B6, then
 % F1 and F2 (the first run of the final script) and F3 and F4 (its second run). d14 on FineWeb: C1 and C5.
@@ -17,16 +17,14 @@
 \usepackage{hyperref}
 
 \input{generated/numbers}
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
 \newcommand{\pymath}{\texttt{python\_math}}
 
 \begin{document}
 
 \title{Post-Training Data Before Scale: A Math and Code\\Language Model under a Compute Budget}
 
-% TODO: the names of the two other team members.
 \author{
-  \IEEEauthorblockN{Oussama Ghali, Team Member Two, Team Member Three}
+  \IEEEauthorblockN{Oussama Ghali, Houssein Chebaane, Georgi Hrusanov}
   \IEEEauthorblockA{Team Three Exaflops, CS-433 Machine Learning, EPFL, Switzerland}
 }
 
@@ -39,10 +37,10 @@ score from \BaseScore{} to \EtwoFirstMean{} on average over five runs. Math page
 data add two points: each of \MixRuns{} pretraining runs on that mixture scores above each of four runs on web
 text. A second fine-tuning pass of 21 steps that brings back calculator calls adds \EtwoGain{} points on the model
 we tuned it on and lowers the mean score on \DefaultDownRuns{} of our \AllRuns{} pretrained models. At half its
-learning rate it raises the mean on all \HalfRuns{} models that have it, by less than a point on those pretrained
-after that choice. Our final script therefore pretrains twice, trains 24 checkpoints and packages the best one,
-and everything it trains fits in the budget. The submitted model scores \SubPackage{} for \SubShare{} of the
-budget.
+learning rate it raises the mean on all \HalfRuns{} models that have it, by \HalfFreshAbs{} points on the
+\FreshRuns{} pretrained after that choice. Our final script therefore pretrains twice, trains 24 checkpoints and
+packages the best one, and everything it trains fits in the budget. The submitted model scores \SubPackage{} for
+\SubShare{} of the budget; an earlier run of the same script packaged \FirstRunPackage.
 \end{abstract}
 
 \section{Introduction}
@@ -102,11 +100,12 @@ exact tests: a permutation test on two means and a sign-flip test on paired diff
 reported without correction for multiple tests.
 
 % 1.0065 to 1.0066: the loss tables of experiments/C2_rehearsal/README.md and experiments/C3_rehearsal2/README.md.
-% 0.2 to 0.7: 26.26 against 26.04 (A15), 20.51 against 20.13 (C2-sft1), 19.79 against 19.24 (C4-sft3) and 24.08
-% against 23.41 (F2-sft2_lr04), same files and experiments/F1_final_run/README.md.
+% 0.2 to 0.7: 26.26 against 26.04 (A15), 20.51 against 20.13 (C2-sft1), 19.79 against 19.24 (C4-sft3), 24.08
+% against 23.41 (F2-sft2_lr04) and 27.88 against 27.37 (F3-sft1_lr04), same files and the READMEs of
+% experiments/F1_final_run/ and experiments/F3_final_run2/.
 \textbf{Noise.} Training on GPUs is not deterministic: two runs with the same data, settings and seed have the
 same loss at step 1 and different losses from step 2. Over five runs, the final score of our SFT recipe has a
-standard deviation of \EtwoFirstSd{} points. Four checkpoints scored 0.2 to 0.7 points apart on one and on four
+standard deviation of \EtwoFirstSd{} points. Five checkpoints scored 0.2 to 0.7 points apart on one and on four
 GPUs. Four pretraining runs of the baseline recipe end at the same validation loss (1.0065 to 1.0066 bits per
 byte) and are not the same model (Section~\ref{sec:pretraining}).
 
@@ -230,13 +229,14 @@ goes from \MixDefault. Where it lowers the score, \DownLoopDefault{} of the arit
 \VariantRuns{} runs on \ChoiceRuns{} models, in three gentler variants: a quarter of the learning rate, half of
 it, and a quarter with twice the steps. Each variant raises the mean score on each model. By the rule set before
 these runs, the final script runs the variant with the best mean on the two mixture models, half the learning
-rate (\RuleHalf), next to the default pass. The \FreshRuns{} models pretrained after that choice are its test.
-The default pass lowers their score in all \FreshLineages{} lineages (\FreshDefault{} on average). Half the
-learning rate raises it in \HalfFreshUp, by \HalfFresh{} on average ($p=\HalfFreshP$, exact sign-flip test). Its
-mean change is thus positive on all \HalfRuns{} models, and smaller on the new ones than on any model used for
-the choice (\HalfChoice). At half the learning rate \pymath{} holds where the default pass cut it (\DownPyHalf{}
-points) and arithmetic gains \HalfArith{} points, but GSM8K still loses \HalfGsmDrop: calculator solutions, which
-are less often right, replace written ones.
+rate (\RuleHalf), next to the default pass. The \FreshRuns{} models pretrained after that choice, two in each
+run of the final script, are its test. The default pass lowers their score in \FreshDefaultDown{} lineages
+(\FreshDefault{} per model). Half the learning rate raises it in \HalfFreshUp{} ($p=\HalfFreshP$, exact sign-flip
+test over the lineages; with the four models as units no test can go below \HalfFreshUnitP). Its mean change is
+thus positive on all \HalfRuns{} models. Its size is not stable: \HalfFirstRun{} on the two models of the first
+run, \HalfSecondRun{} on those of the second, from the same commands and training data. At half the learning rate \pymath{}
+holds where the default pass cut it (\DownPyHalf{} points) and arithmetic gains \HalfArith{} points, but GSM8K
+still loses \HalfGsmDrop: calculator solutions, which are less often right, replace written ones.
 
 \section{Final script and compute}
 \label{sec:final}
@@ -266,7 +266,8 @@ no training command, and wrote that the package of the second run would be the s
 That run packaged a checkpoint from \SubKind, which scores \SubSelected{} (\SubPackage{} on one GPU) for
 \SubShare{} of $B$. The checkpoint is the best of 24 on the suite that selects it, so these scores are
 optimistic: the eight first passes of the run average \SubFirstMean{} and its eight passes at half the learning
-rate \SubHalfMean.
+rate \SubHalfMean{} (\FirstRunFirstMean{} and \FirstRunHalfMean{} in the first run). Two runs of one script thus
+selected checkpoints \RunsApart{} points apart, and a new run from scratch should be expected in that range.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -275,8 +276,8 @@ rate \SubHalfMean.
 evaluation: TinyGSM has the format of \pymath, MetaMathQA and GSM8K that of the word problems, and FineMath and
 CodeParrot bring both into pretraining. The second pass targets the one tool that solves arithmetic, but the
 catalog has calculator calls only inside word problems. At the default learning rate, 21 steps carry them over
-to bare arithmetic on some pretraining runs and break the model on others; at half of it the pass gives less and
-breaks nothing.
+to bare arithmetic on some pretraining runs and break the model on others; at half of it the pass broke no
+model, and its gain still varies from run to run (\HalfAll).
 
 \textbf{A data build that depends on the disk.} The source that differed is CodeParrot: one document of 470,278
 held text of another one. The standard pipeline keeps the documents of an input file in a temporary file, empties
@@ -423,7 +424,7 @@ each pretrained model as given: they count the noise of SFT runs, not that of pr
 With the pretraining run as the unit (Section~\ref{sec:pretraining}), the value of a run is the mean of its
 lineages, and the permutation test is applied to these values. With \MixRuns{} runs of the mixture and four on
 FineWeb there are \MixWebSplits{} splits. The observed split is the most extreme one, so $p$ is \MixWebExtreme{}
-in \MixWebSplits{} (with two groups of one size, the mirror of a split counts as well).
+in \MixWebSplits{} (the two groups differ in size, and no other split is as far from zero).
 
 Rules fixed before the runs, recorded with their dates in \texttt{experiments/PLAN.md}:
 \begin{itemize}
@@ -457,7 +458,8 @@ on the models of the final script.
 \begin{itemize}
   \item The submitted model: \texttt{NPROC=4 bash runs/experiment.sh} from the repository root, on an empty
   \texttt{NANOCHAT\_BASE\_DIR}. On four L40S GPUs the data build takes about an hour, each of the two pretraining
-  runs 41 minutes and one lineage about ten; the script without the data build took 2~h~30~min.
+  runs 41 minutes and one lineage about ten; the script without the data build took 2~h~30~min and
+  2~h~32~min in its two runs.
   \item The SFT variants on one pretrained model: \texttt{BASE\_TAG=<tag> ONLY="A10 A15" bash runs/sft\_sweep.sh}.
   \item The d8 proxies, the d12 on the mixture and the d14: \texttt{runs/proxy\_pretrain.sh},
   \texttt{runs/confirm\_mixture.sh} and \texttt{runs/candidate.sh}. The variants of the second pass:

@@ -30,8 +30,7 @@ SUB = ["math/arithmetic", "math/gsm8k_easy", "code/python_math", "code/mbpp_easy
 M = ["final", "arith", "gsm8k", "pymath", "mbpp"]
 AD, BD, CD, RD = "experiments/A_sft_sweep", "experiments/B_pretrain_mixtures", "experiments/C1_d14_candidate", "experiments/C2_rehearsal"
 R2, R7 = "experiments/C3_rehearsal2", "experiments/B6_C5_round7"
-F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"
-SUBMITTED = os.path.isdir(F3D)                           # the second run of the final script, whose package is the submission
+F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"   # the two runs of the final script; the second is the submission
 PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}",
        "C3": R2 + "/C3-{}.{}", "C4": R2 + "/C4-{}.{}", "B6": R7 + "/B6-{}-*.{}", "C5": R7 + "/C5-{}-*.{}",
        "F1": F1D + "/F1-{}.{}", "F2": F1D + "/F2-{}.{}", "F3": F3D + "/F3-{}.{}", "F4": F3D + "/F4-{}.{}"}
@@ -40,7 +39,7 @@ REH = [(f"sft{i}", [f"sft{i}_calc"]) for i in range(1, 5)]
 # One lineage = one first SFT pass and the second pass(es) run from it. On E2 the checkpoint of A10 has two default
 # passes. The pretrained models (one pretraining run each), by recipe:
 WEB = ["E2", "C2", "C3", "C4"]                           # d12 on FineWeb: the cluster baseline, then the three of the rehearsals
-MIX = ["B5", "B6", "F1", "F2"] + (["F3", "F4"] if SUBMITTED else [])   # d12 on FineWeb, FineMath and CodeParrot
+MIX = ["B5", "B6", "F1", "F2", "F3", "F4"]               # d12 on FineWeb, FineMath and CodeParrot
 BIG = ["C1", "C5"]                                       # d14 on FineWeb
 BASES = WEB + MIX + BIG
 LIN = {b: REH if b[0] == "F" or b in ("C2", "C3", "C4") else FOUR for b in BASES}
@@ -156,14 +155,13 @@ def num(name, text):
 f2 = lambda x: f"{x:.2f}"
 f1 = lambda x: f"{x:.1f}"
 signed = lambda x, d=2: f"\\ensuremath{{{'+' if x >= 0 else '-'}{abs(x):.{d}f}}}"
-pval = lambda p: f"{p:.3f}"
+pval = lambda p: f"{p:.3f}" if p >= 0.001 else f"{p:.4f}"
 rng = lambda xs: f"{min(xs):.1f}--{max(xs):.1f}\\%"
 rng0 = lambda xs: f"{min(xs):.0f}--{max(xs):.0f}\\%"
 span = lambda xs, d=2: f"{min(xs):.{d}f} to {max(xs):.{d}f}"
 sspan = lambda xs, d=2: f"{signed(min(xs), d)} to {signed(max(xs), d)}"
 drop = lambda xs, d=1: f"{-max(xs):.{d}f} to {-min(xs):.{d}f}"          # falls, largest last, written as positive numbers
 listed = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1]
-pending = lambda what: f"\\pending{{{what}}}"
 
 
 def sci(x, d=2):
@@ -263,18 +261,26 @@ num("WebHalf", signed(web_rule["lr04"])), num("WebLong", signed(web_rule["long_l
 num("HalfRuns", WORDS[len(HALF)])
 num("HalfChoice", sspan([vmean(b) for b in CHOICE]))
 assert all(vmean(b) > 0 for b in HALF)                                   # "positive on every model"
+# The test of that choice: the four models of the two runs of the final script, pretrained after it.
 fresh = [vmean(b) for b in FRESH]
-assert max(fresh) < min(vmean(b) for b in CHOICE)                        # "smaller than on any of the seven models"
-num("HalfFresh", listed([signed(x) for x in fresh]) if len(fresh) < 3 else sspan(fresh))
+num("HalfFresh", sspan(fresh))
+num("HalfFreshAbs", span(fresh))                                         # abstract: "by ... points"
+num("HalfAll", sspan([vmean(b) for b in HALF]))
+first_run, second_run = [vmean(b) for b in FRESH[:2]], [vmean(b) for b in FRESH[2:]]
+num("HalfFirstRun", listed([signed(x) for x in first_run]))
+num("HalfSecondRun", listed([signed(x) for x in second_run]))
+assert max(first_run) < 1 and min(second_run) > 4                        # "under one point in the first run, over four in the second"
 fresh_lineages = [g for b in FRESH for g in VGAIN[(b, "lr04", "final")]]
-num("HalfFreshUp", f"{WORDS.get(sum(g > 0 for g in fresh_lineages), sum(g > 0 for g in fresh_lineages))} of {WORDS.get(len(fresh_lineages), len(fresh_lineages))}")
+fresh_up = sum(g > 0 for g in fresh_lineages)
+num("HalfFreshUp", f"{fresh_up} of {len(fresh_lineages)}")
 num("HalfFreshMean", signed(st.mean(fresh_lineages)))
 num("HalfFreshP", pval(sign_flip_p(fresh_lineages)[0]))
+num("HalfFreshUnitP", pval(2 / 2 ** len(FRESH)))                         # the smallest p of a sign-flip test on the means of the models
 fresh_default = [g for b in FRESH for g in GAIN[(b, "final")]]
-assert all(g < 0 for g in fresh_default)                                 # the default pass lowers every lineage of the final script
-num("FreshDefault", listed([signed(gmean(b)) for b in FRESH]) if len(FRESH) < 3 else sspan([gmean(b) for b in FRESH]))
-num("FreshLineages", WORDS.get(len(fresh_default), str(len(fresh_default))))
-assert max(fresh) < 1                                                    # abstract: "by less than a point"
+fresh_down = sum(g < 0 for g in fresh_default)
+num("FreshDefaultDown", f"{fresh_down} of {len(fresh_default)}")
+num("FreshDefault", sspan([gmean(b) for b in FRESH]))
+assert fresh_down > len(fresh_default) / 2 and fresh_up > 0.8 * len(fresh_lineages)   # "lowers their score in most lineages", "raises it in nearly all"
 # What the two passes do where the default one lowers the mean score (DOWN: those of these models that have both).
 DOWNALL = [b for b in BASES if dgain[b] < 0]
 DOWN = [b for b in DOWNALL if b in HALF]
@@ -351,20 +357,16 @@ num("FirstRunSelected", f2(chosen1["final_score"]))
 num("FirstRunPackage", f2(scores(package1)["final"]))
 num("FirstRunFirstMean", f2(firsts1))
 num("FirstRunHalfMean", f2(halves1))
-if SUBMITTED:
-    chosen2, package2, firsts2, halves2 = final_run(F3D, ["F3", "F4"])
-    num("SubSelected", f2(chosen2["final_score"]))
-    num("SubPackage", f2(scores(package2)["final"]))
-    num("SubKind", kind(chosen2["model"]))
-    num("SubFirstMean", f2(firsts2))
-    num("SubHalfMean", f2(halves2))
-    num("SubShare", f"{100 * package2['budget']['fraction_of_budget']:.1f}\\%")
-    assert package2["budget"]["within_budget"]
-else:
-    for name, what in (("SubSelected", "score of the selected checkpoint"), ("SubPackage", "score of the package on one GPU"),
-                       ("SubKind", "kind of checkpoint"), ("SubFirstMean", "mean of the eight first passes"),
-                       ("SubHalfMean", "mean of the eight passes at half the learning rate"), ("SubShare", "share of $B$")):
-        num(name, pending("second run: " + what))
+chosen2, package2, firsts2, halves2 = final_run(F3D, ["F3", "F4"])    # the run of the submission
+num("SubSelected", f2(chosen2["final_score"]))
+num("SubPackage", f2(scores(package2)["final"]))
+num("SubKind", kind(chosen2["model"]))
+num("SubFirstMean", f2(firsts2))
+num("SubHalfMean", f2(halves2))
+num("SubShare", f"{100 * package2['budget']['fraction_of_budget']:.1f}\\%")
+assert package2["budget"]["within_budget"]
+num("RunsApart", f1(chosen2["final_score"] - chosen1["final_score"]))    # between what the two runs of one script selected
+assert chosen2["final_score"] - chosen1["final_score"] > 3 and halves2 - halves1 > 2 and abs(firsts2 - firsts1) < 1
 
 # Compute of one lineage of the final script (the same for every d12 of this recipe) and of the whole script.
 first_b, full_b, half_b = run("F1", "sft1")["budget"], run("F1", "sft1_calc")["budget"], variant("F1", "sft1", "lr04")["budget"]
@@ -728,7 +730,6 @@ def main():
                 fig.savefig(os.path.join(args.png, name + ".png"), dpi=300)
             plt.close(fig)
         print(f"2 figures written to {FIG}")
-    print("second run of the final script in the results:", SUBMITTED)
     for name in sorted(NUM):
         print(f"  {name} = {NUM[name]}")
     print("exploration:", {k: f"{v:.3e}" for k, v in EXPL.items()}, f"total {expl_total:.4e}")
