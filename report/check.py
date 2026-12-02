@@ -75,13 +75,19 @@ def main():
     main_text = tex.split("\\maketitle", 1)[1].split("\\bibliographystyle", 1)[0]
     main_text = re.sub(r"\\begin\{(table\*?|figure)\}.*?\\end\{\1\}", " ", main_text, flags=re.S)
     main_text = re.sub(r"\\(cite|ref|label|input)\{[^}]*\}", " ", main_text)
+    generated = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", numbers))
+    in_main = re.findall(r"\\([A-Za-z]+)", main_text)
+    quoted = sum(name in generated for name in in_main)                      # a generated number prints as a word or a few
     main_text = re.sub(r"\\[A-Za-z]+\*?|[{}$~]", " ", main_text)
     words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9.,%'-]*", main_text))
-    pending = len(re.findall(r"\\pending\{", tex.replace("\\newcommand{\\pending}", "")))
+    # places that wait for a result: written in the text, or generated numbers that the text uses
+    waiting = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{\\pending\{", numbers))
+    pending = len(re.findall(r"\\pending\{", tex.replace("\\newcommand{\\pending}", ""))) \
+        + sum(len(re.findall(r"\\" + name + r"(?![A-Za-z])", tex)) for name in waiting)
 
     print(f"commands used: {len(used)} | generated numbers: {len(defined)} (not used in the text: {len(unused)})")
     print(f"citations: {len(cited)} of {len(bib)} entries | labels: {len(labels)} | inputs: {len(inputs)}")
-    print(f"main text: about {words} words | places marked pending: {pending}")
+    print(f"main text: about {words} words and {quoted} generated numbers | places that wait for a result: {pending}")
     for p in problems:
         print("PROBLEM:", p)
     print("no problem found" if not problems else f"{len(problems)} problem(s)")

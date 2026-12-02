@@ -1,18 +1,18 @@
 % Written by report/make_assets.py from the result files. Do not edit.
 \begin{tabular}{lrr}
 \toprule
-Stage & FLOPs & \% of $B$ \\
+Stage & FLOPs ($10^{18}$) & \% of $B$ \\
 \midrule
 $C_\text{pretrain}$ (d12, 1.32B tokens) & $1.022$ & 34.08 \\
 $C_\text{SFT}$, first pass (224 steps) & $0.091$ & 3.03 \\
-$C_\text{SFT}$, second pass (21 steps) & $0.009$ & 0.28 \\
+$C_\text{SFT}$, one second pass (21 steps) & $0.009$ & 0.28 \\
 $C_\text{RL}$ (no RL tokens) & $0$ & 0.00 \\
 \midrule
-$C_\text{total}$, checkpoint before the second pass & $1.113$ & 37.11 \\
-$C_\text{total}$, checkpoint after the second pass & $1.122$ & 37.39 \\
+$C_\text{total}$, checkpoint of a first pass & $1.113$ & 37.11 \\
+$C_\text{total}$, checkpoint of a second pass & $1.122$ & 37.39 \\
 $C_\text{data}$ (no model-based selection) & $0$ & -- \\
 \midrule
-Whole pipeline (2 pretraining runs, 8 lineages) & $2.840$ & 94.67 \\
-Exploration, all runs & $12.860$ & 428.66 \\
+Whole script (2 pretraining runs, 24 checkpoints) & $2.908$ & 96.94 \\
+Exploration, all runs & $21.098$ & 703.26 \\
 \bottomrule
 \end{tabular}
