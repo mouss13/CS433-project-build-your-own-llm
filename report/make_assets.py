@@ -722,7 +722,7 @@ def main():
         plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "axes.unicode_minus": True})
         for name, make in (("fig_recipe", fig_recipe), ("fig_pass", fig_pass)):
             fig = make(plt)
-            fig.savefig(os.path.join(FIG, name + ".pdf"))
+            fig.savefig(os.path.join(FIG, name + ".pdf"), metadata={"CreationDate": None})   # the same file at every build
             if args.png:
                 os.makedirs(args.png, exist_ok=True)
                 fig.savefig(os.path.join(args.png, name + ".png"), dpi=300)
