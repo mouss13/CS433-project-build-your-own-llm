@@ -1,0 +1,24 @@
+source codeparrot (pretrain)
+  A: /work/cs-433/team_oghali/nanochat/data/codeparrot | built 2026-11-28T20:22:39+00:00 | fingerprint e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec
+  B: /scratch/oghali/final/data/codeparrot | built 2026-12-01T22:01:50+00:00 | fingerprint 00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372
+  spec: same ({"registry": "codeparrot", "num_shards": 10})
+  pipeline_version: same
+  inputs: same
+  counts: same ({"raw": 477028, "empty": 0, "filtered": 0, "duplicates": 4750, "contaminated": 0, "train": 470278, "val": 2000})
+  train_chars: same (4877327707)
+  block size of the disk (st_blksize), on which Python sizes the buffer of a file opened there: 262,144 for A, 262,144 for B, 4,096 for /tmp (io.DEFAULT_BUFFER_SIZE is 8,192)
+output files:
+  train/part_00000.parquet   A   735,949,298 bytes 8f4374d39821 | B   735,949,298 bytes 8f4374d39821 | same documents
+  train/part_00001.parquet   A   734,260,087 bytes 539f9822a346 | B   734,259,892 bytes d222c9655b80 | DIFFERENT
+  train/part_00002.parquet   A   260,687,874 bytes a2572a6d0a5c | B   260,687,874 bytes a2572a6d0a5c | same documents
+  val/part_00000.parquet     A     6,979,851 bytes bbe709a05eed | B     6,979,851 bytes bbe709a05eed | same documents
+input files of build B, from its log: 10, with 47,796, 48,161, 46,899, 48,409, 46,595, 48,335, 47,489, 48,008, 47,333, 41,253 training documents
+train/part_00001.parquet: 200,000 documents compared, 1 differ
+--- train row 286,195 = row 86,195 of train/part_00001.parquet (row group 84): input file 7 of 10, position 0 of its 47,489 training documents
+    A: 5,151 characters, 5,151 bytes, starts '# pylint: skip-file\n# flake8: noqa\n\n# pylint: disable=too-many-instanc'
+    B: 5,151 characters, 5,151 bytes, starts '    self.assertEqual(xm.dtype, x.dtype)\n        self.assertEqual(xm.si'
+    the text of B is in build A: train row 149,286 (input file 4 of 10, position 6430 of its 48,409 training documents), all of it, from character 2,194 of 34,188
+    the text of B is in build A: train row 238,929 (input file 6 of 10, position 1069 of its 48,335 training documents), all of it, from character 2,220 of 33,317
+    the text of B is in build A: train row 306,467 (input file 7 of 10, position 20272 of its 47,489 training documents), all of it, from character 1,361 of 33,328
+    the text of B is in build A: train row 383,825 (input file 9 of 10, position 2133 of its 47,333 training documents), all of it, from character 2,194 of 32,646
+    the document of A is nowhere in build B

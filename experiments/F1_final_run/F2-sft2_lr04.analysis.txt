@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 02:15:58,263 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 02:15:58,265 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final/chatsft_checkpoints/d12_final_b2_sft2_lr04 with step 21
+2026-12-02 02:15:58,676 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final/b2_sft2_lr04.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 17.0% | calculator 29.5% (correct when used 50.8%) | '####' 84.0% | no answer 0.5% | copied from question 16.5% | hit 512 tokens 8.5% | looping 8.0% | mean 150 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 90 by 1.\nSo, 90 x 1 = <|python_start|>90*1<|python_end|><|output_start|>90<|output_end|>90.\nHence, 90 is 90 times 37.\n#### 37'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 650
+      Q: 'What is 298 minus 787?'
+      A: "To solve this problem, we need to determine the value of x, which represents the number of years between the two numbers that are 298 and 787.\nWe know that the sum of the numbers is 298 + 787 = 1135.\nLet's set up the equation:\nx + 298 = 1135\nTo isolate x, we subtract 298 from both sides of the equation:\nx + 298 - 298 = 1135 - 298\nx = 650\nThe value of x is 650.\n#### 650\nThe answer is: 650"
+gsm8k_easy: n=147 | correct 19.7% | calculator 82.3% (correct when used 19.0%) | '####' 98.6% | no answer 0.0% | copied from question 6.1% | hit 512 tokens 0.7% | looping 0.7% | mean 110 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 520
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "After receiving no money from her bank account, Sally's bank account now holds $420.\nIf her weekly wage should be $300, then her current wage is $300 + $420 = $<|python_start|>300+420<|python_end|><|output_start|>720<|output_end|>720.\nIf Sally has $200 less per week, then the amount of money withheld is $720 - $200 = $<|python_start|>720-200<|python_end|><|output_start|>520<|output_end|>520.\n#### 520"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 20
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'The total number of fish in the mixed tank is 7 + 3 = <|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 fish.\nWhite +5 = <|python_start|>White+5<|python_end|><|python_end|><|python_end|><|python_end|><|python_start|>5<|python_end|><|output_start|>5<|output_end|>5 white fish.\nSo in total, Bob bought 10 fish * 2 = <|python_start|>10*2<|python_end|><|output_start|>20<|output_end|>20 white fish.\n#### 20'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 87.9% | defines the required function 97.8% | mean 228 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n  alphanumeric_characters = ''.join([char for char in string if char.isalnum() or char.isspace()])\n  return ''.join(alphanumeric_characters)"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in  list1:\n        result.append(l)\n    return result'
+python_math: n=200 | correct 55.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    taken_raspberry = 18\n    \n    result = initial_raspberry - taken_raspberry\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen = 41\n    Pen = Pen - 34\n    result = Pen\n\n    return result'

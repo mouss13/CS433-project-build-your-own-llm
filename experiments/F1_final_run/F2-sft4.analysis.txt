@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 02:19:52,595 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 02:19:52,597 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final/chatsft_checkpoints/d12_final_b2_sft4 with step 224
+2026-12-02 02:19:53,152 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final/b2_sft4.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 3.0% | calculator 0.0% (correct when used -) | '####' 89.0% | no answer 0.0% | copied from question 26.0% | hit 512 tokens 11.0% | looping 13.5% | mean 204 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1890
+      Q: 'What is 90 times 37?'
+      A: "To solve this problem, we need to determine the value of 90 times 37.\nWe know that 90 times 37 is equal to 90 * 37.\nLet's set up the equation:\n90 * 37 = 90 * 37\nLet's simplify and solve for x:\n1890 = 37 * 37\nTo isolate x, we divide both sides of the equation by 37:\n1890 / 37 = 37 * 37 / 37\n12 = 37 / 37\nTo solve for x, we divide both sides of the equation by 37:\n12 / 37 = 37 / 37 / 37\n1 = 1 / 1\nTherefore, 1 is equal to 1.\nThe value of 90 times 37 is 90 * 37 = 1890.\n#### 1890\nThe answer is: 1890"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 20
+      Q: 'What is 126 plus 390?'
+      A: "To solve this problem, we need to determine the value of x, which represents the sum of the numbers from 1 to 126.\nWe know that the sum of the numbers from 1 to 126 is 126 + 390 = 526.\nTherefore, the equation is:\nx + 126 + 390 = 526\nLet's simplify and solve for x:\nx + 126 + 390 = 526\nx + 456 = 526\nTo isolate x, we subtract 456 from both sides of the equation:\nx + 456 - 456 = 526 - 456\nx = 20\nThe value of x is 20.\n#### 20\nThe answer is: 20"
+gsm8k_easy: n=147 | correct 31.3% | calculator 6.1% (correct when used 33.3%) | '####' 98.0% | no answer 0.0% | copied from question 12.2% | hit 512 tokens 2.0% | looping 2.0% | mean 121 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11.52
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.12\nDavid has $12.48 and wants to spend $0.12 on bolts, so he has $12.48 - $0.12 = $11.52 left.\n#### 11.52\nThe answer is: 11.52'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 100
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start of the week.\nHer bank account now holds $420.\nHer bank account has received no other money into her bank account this week.\nHer weekly wage should be $300.\nTo find out how many dollars were withheld, we need to subtract the amount she received from her weekly wage.\n$300 - $200 = $100\nSo, $100 was withheld from Sally's wage.\n#### 100\nThe answer is: 100"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 83.5% | defines the required function 97.8% | mean 209 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n    for char in text:\n        if char.isalpha():\n            return char\n    return ' '.join(char)"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = []\n    for i in list1: \n        if isinstance(i, list):\n            result.append(i)\n    return result'
+python_math: n=200 | correct 51.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 289 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Bonnie took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_total = 80\n    raspberry_total -= 18\n    result = raspberry_total\n\n    return result'
+  --- wrong [python_math/rMuNuE3aSgxEAOyx] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBernard has 152 Marbles. George gave him 192 more. How many Marbles does Bernard have to sum?'
+      program: 'def solution() -> int:\n    """\n    Bernard has 152 Marbles.\n    George gave him 192 more.\n    How many Marbles does Bernard have to sum?\n    """\n    total_marbles = 152\n    george_marbles = 192\n    \n    result = total_marbles - george_marbles\n\n    return result'

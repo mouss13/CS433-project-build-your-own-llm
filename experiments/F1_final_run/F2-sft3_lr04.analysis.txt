@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-02 02:17:38,548 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-02 02:17:38,552 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final/chatsft_checkpoints/d12_final_b2_sft3_lr04 with step 21
+2026-12-02 02:17:38,962 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final/b2_sft3_lr04.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 11.0% | calculator 23.5% (correct when used 36.2%) | '####' 96.5% | no answer 0.0% | copied from question 15.0% | hit 512 tokens 2.0% | looping 6.0% | mean 146 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 110
+      Q: 'What is 126 plus 390?'
+      A: "To solve this problem, we need to determine the value of x, which represents the sum of the numbers from 1 to 126.\nWe know that 126 plus 390 equals 1520.\nLet's set up the equation using the given information:\n126 + 390 = 1520\nLet's simplify and solve for x:\nx = 1520 / 126\nx = 110\nThe value of x is 110.\n#### 110"
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 787
+      Q: 'What is 298 minus 787?'
+      A: "To solve this problem, we need to determine the value of x, which represents the number of years from now when the minus sign will be positive.\nLet's break down the information given:\nNumber of years from now: x\nNumber of years from now: 298 - 787 = 85\nWe can set up the equation as follows:\nNumber of years from now = Number of years from now * (x - 1)\n85 = 298 - 787\nLet's simplify and solve for x:\n85 = 298 - 787\nTo isolate x, we subtract 298 from both sides of the equation:\n85 - 298 = 298 - 787 - 298\n-787 = -787\nFinally, we multiply both sides of the equation by -1 to solve for x:\nx = 787\nThe value of x is 787.\n#### 787"
+gsm8k_easy: n=147 | correct 19.0% | calculator 85.7% (correct when used 18.3%) | '####' 98.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 2.0% | looping 2.0% | mean 110 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 12.36000000001
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of one bolt is $0.03, so 16 bolts would cost 16 * $0.03 = $0.12\nDavid has $12.48 - $0.12 = $<|python_start|>12.48-0.12<|python_end|><|output_start|>12.360000000000001<|output_end|>12.3600000000001\nThe left money is $12.3600000000001 - $12.3600000000001 = $<|python_start|>12.3600000000001<|python_end|><|output_start|>12.3600000000001<|output_end|>12.36000000001\n#### 12.36000000001'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'After receiving no money into her bank account, Sally has $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 now.\nSince her bank account holds $200,000, $620 is withheld by Sally’s wage amount, $420 - $620 = $<|python_start|>420-620<|python_end|><|output_start|>-200<|output_end|>-200.\n#### 200'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 188 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n    remove_char = ' '.join([char for char in string if char.isalnum() or char not in '.'])\n    return remove_char"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        if isinstance(i, list):\n            result.append(i)\n    return result'
+python_math: n=200 | correct 56.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_count = 80\n    raspberry_count -= 18\n    result = raspberry_count\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_before = 41\n    Pen_after = Pen_before - 34\n    result = Pen_after\n\n    return result'
