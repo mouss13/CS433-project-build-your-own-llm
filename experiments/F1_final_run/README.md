@@ -28,7 +28,8 @@
   settings and validation lines of the SFT log. `selection.json` is the choice of
   [`scripts/select_checkpoint.py`](../../scripts/select_checkpoint.py) among the 24, `package_eval.json` the
   evaluation of the package, and `package/` the data card, the data manifest and the index that the package holds
-  next to the model. `codeparrot_builds.txt` is the comparison of the two CodeParrot builds.
+  next to the model. `codeparrot_builds.txt` is the comparison of the two CodeParrot builds, and
+  `spill_replay.txt` the replay of the pipeline's temporary file on two disks.
 - **Statistics:** [`analysis/compare_paired.py`](../../analysis/compare_paired.py) gives the change with a second
   pass, subset by subset:
 
@@ -72,17 +73,27 @@ output is in `codeparrot_builds.txt`. Build A is the one of the team folder (28 
   is another file object, opened once and kept, and it is not reset. If the first document read back after that lies
   inside the window that the reader still has in its buffer, the reader returns the old bytes: text of the previous
   input file at the same position. The length is right, the content is not.
-- **Why it is rare, and why here.** Python sizes the buffer of a file on the block size of its disk: 262,144 bytes on
-  the two disks of the cluster (GPFS), against 4,096 on the local disk of a node. The temporary file of one CodeParrot
-  input file is about 490 MB, so the read lands in the old window about once in 1,900. A build of our three
-  pretraining sources has 27 such moments (3 for FineWeb, 15 for FineMath, 9 for CodeParrot), which gives about one
-  affected build in 80. This is an estimate from the sizes, not a measured rate. FineWeb has been built four times
-  on the cluster with one fingerprint and FineMath twice with one fingerprint; CodeParrot twice, with two. The SFT
-  sources are not exposed: their temporary file is never emptied.
+- **It depends on the disk, and on a given disk it always happens.** Python sizes the buffer of a file on the block
+  size of its disk. A new file has blocks of 4 MiB on the scratch disk of the cluster and of 2 MiB on the course
+  disk (both GPFS), against 4 KiB on the local disk of a node. The four builds of CodeParrot on the scratch disk
+  (this run, and three in the data job of the second run) have the fingerprint `00fd9e700dc9`. The build of the
+  team folder, on the course disk, has `e67c4bd81119`.
+- **Replay.** [`analysis/replay_spill.py`](../../analysis/replay_spill.py) passes the documents of the ten raw files
+  through the pipeline's own `_Spill` class, with the pipeline's shuffle, and hashes what comes back
+  (`spill_replay.txt`). With the temporary file on the scratch disk it gives the files of build B, and one document
+  read back with another text: training row 286,195. With the temporary file on a local disk (with Python's buffer
+  for that disk, or with 256 KiB), or on the scratch disk with a reader buffer of 8 KiB, it gives the files of build
+  A and no such document. The larger the buffer, the more often a first read lands in it: with 4 MiB and temporary
+  files of about 490 MB, about once in 120 changes of input file for CodeParrot. The SFT sources are not exposed:
+  their temporary file is never emptied.
+- **What we first wrote was wrong on one point.** We took the differing document for a rare event (about one build
+  in 80), from a block size of 256 KiB that we had read on a folder. The data job of the second run showed that it
+  comes back at every build on this disk.
 - **Effect on the model: none.** Each pretraining run reads CodeParrot from its start up to row group 104 of the first
   training file, and the document is in the second file. The weights are those a clean build gives.
 - **Effect on the submission.** The package lists the fingerprint of build B for CodeParrot. The graders rebuild
-  every source and compare the fingerprints (README §4.5), and a clean rebuild gives the fingerprint of build A.
+  every source and compare the fingerprints (README §4.5), and a rebuild on a disk
+  with small blocks gives the fingerprint of build A.
 
 ## Scores (official evaluation, accuracy in %)
 
@@ -193,15 +204,16 @@ One row per pretraining run, with the unit of the rules of round 7. The values o
 
 - **The score of the selected checkpoint is optimistic.** It is the best of 24 on the 638 validation problems. The
   mean of the eight `lr04` checkpoints is 22.62 and that of the eight first passes 21.94.
-- **The cause of the differing document is established by reading the code and by what the two builds hold**, not
-  by reproducing the stale read: we did not rebuild until it happened again.
+- **The cause of the differing document is shown by a replay of the pipeline's temporary file**, with the pipeline's
+  own class and shuffle. We have not read the code of Python's buffered reader for the exact condition.
 - **Two more pretraining runs do not make a rate** for the default pass: three of eight.
 
 ## What this changes
 
 - **The package of this run is not the submission**, by the rule written before the run.
-- **The script gets a check of the built data** ([`scripts/check_data.py`](../../scripts/check_data.py), commit
-  `f0ef626`): it compares the fingerprint of every built source with the record of our builds and rebuilds, with the
-  standard pipeline, a source that has the same counts and another fingerprint. No training command changes.
+- **The script gets a check of the built data** ([`scripts/check_data.py`](../../scripts/check_data.py)): it compares
+  the fingerprint of every built source with the record of our builds. A source that has the same counts and
+  another fingerprint is built again by the standard pipeline in a temporary folder on the local disk of the node,
+  and that build replaces the other one. No training command changes.
 - **The script is run a second time from scratch.** Its package is the submission whether its score is above or below
   24.08: we do not choose between the two runs by their score ([`PLAN.md`](../PLAN.md)).

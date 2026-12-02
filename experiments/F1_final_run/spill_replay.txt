@@ -1,0 +1,52 @@
+REPLAY 2026-12-02 07:15:01 on kuma2
+--- CodeParrot in the folders of the two final runs and in the team folder
+   /scratch/oghali/final: 00fd9e700dc9 built 2026-12-01T22:01:50+00:00 | part_00001 d222c9655b80
+   /scratch/oghali/final2: 00fd9e700dc9 built 2026-12-02T03:35:28+00:00 | part_00001 d222c9655b80
+   /work/cs-433/team_oghali/nanochat: e67c4bd81119 built 2026-11-28T20:22:39+00:00 | part_00001 539f9822a346
+--- block size of a new file on each disk
+   /work/cs-433/team_oghali: 2097152 (directory 262144) | gpfs
+   /scratch/oghali/tmp: 4194304 (directory 262144) | gpfs
+   /tmp: 4096 (directory 4096) | xfs
+/dev/nvme0n1p5  4.9T   50G  4.8T   2% /tmp
+system python 3.9.18
+venv python 3.10.21
+input file 1/10: 49,796 kept, 0 stale reads so far
+input file 2/10: 48,161 kept, 0 stale reads so far
+input file 3/10: 46,899 kept, 0 stale reads so far
+input file 4/10: 48,409 kept, 0 stale reads so far
+input file 5/10: 46,595 kept, 0 stale reads so far
+input file 6/10: 48,335 kept, 0 stale reads so far
+input file 7/10: 47,489 kept, 1 stale reads so far
+input file 8/10: 48,008 kept, 1 stale reads so far
+input file 9/10: 47,333 kept, 1 stale reads so far
+input file 10/10: 41,253 kept, 1 stale reads so far
+raw rows 477,028 (manifest 477,028) | training documents 470,278 (manifest 470,278)
+--- spill on /scratch/oghali/tmp, block size 4,194,304, reader buffer default
+    train/part_00000.parquet   8f4374d39821 = build A and B
+    train/part_00001.parquet   d222c9655b80 = build B
+    train/part_00002.parquet   a2572a6d0a5c = build A and B
+    val/part_00000.parquet     bbe709a05eed = build A and B
+    all files as build A: False | as build B: True
+    documents read back with another text: 1
+      train row 286,195: input file 7, position 0, 5,151 bytes
+--- spill on /tmp, block size 4,096, reader buffer default
+    train/part_00000.parquet   8f4374d39821 = build A and B
+    train/part_00001.parquet   539f9822a346 = build A
+    train/part_00002.parquet   a2572a6d0a5c = build A and B
+    val/part_00000.parquet     bbe709a05eed = build A and B
+    all files as build A: True | as build B: False
+    documents read back with another text: 0
+--- spill on /scratch/oghali/tmp, block size 4,194,304, reader buffer 8,192
+    train/part_00000.parquet   8f4374d39821 = build A and B
+    train/part_00001.parquet   539f9822a346 = build A
+    train/part_00002.parquet   a2572a6d0a5c = build A and B
+    val/part_00000.parquet     bbe709a05eed = build A and B
+    all files as build A: True | as build B: False
+    documents read back with another text: 0
+--- spill on /tmp, block size 4,096, reader buffer 262,144
+    train/part_00000.parquet   8f4374d39821 = build A and B
+    train/part_00001.parquet   539f9822a346 = build A
+    train/part_00002.parquet   a2572a6d0a5c = build A and B
+    val/part_00000.parquet     bbe709a05eed = build A and B
+    all files as build A: True | as build B: False
+    documents read back with another text: 0

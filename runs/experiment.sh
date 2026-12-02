@@ -56,11 +56,11 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 # files (10 files). SFT: GSM8K-train, MBPP (non-test splits), TinyGSM (its first 21K problems as `tinygsm`, all 679K
 # as `tinygsm_all`), MetaMathQA and Magicoder. No general chat.
 python -m scripts.prepare_data --config configs/data/experiment.json
-# The built data must be the data of our experiments: two builds of a source should have the same fingerprint. In
-# our first final run one CodeParrot document of 470,278 held text of another document, because the standard
-# pipeline can, rarely, read a stale document back from its temporary file (scripts/check_data.py tells how). The
-# check compares every source with the record of our builds and rebuilds, with the standard pipeline, a source that
-# has the same counts and another fingerprint.
+# The built data must be the data of our experiments: two builds of a source should have the same fingerprint. On a
+# disk with large blocks the standard pipeline can read a stale document back from its temporary file: on the
+# scratch disk of our cluster, one CodeParrot document of 470,278 holds text of another one (scripts/check_data.py
+# tells how). The check compares every source with the record of our builds. A source that has the same counts and
+# another fingerprint is built again by the standard pipeline in a temporary folder on the local disk.
 python -m scripts.check_data --config configs/data/experiment.json --expected configs/data/experiment_fingerprints.json
 
 # Step 2: tokenizer (fixed, the same for every team: it is trained on FineWeb alone)
