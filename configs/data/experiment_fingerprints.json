@@ -92,18 +92,18 @@
       },
       "train_chars": 501100347
     },
-    "sft/metamathqa": {
-      "fingerprint": "1fdb072cdec5bb5d8d6828afb5f072eff7a1534bb000bea9e7466200befcc579",
+    "sft/metamathqa_fwd": {
+      "fingerprint": "a8634883a4a05cec74aa85b4f866393c9efc54ca09b21950818ad47b01e24979",
       "counts": {
         "raw": 240000,
         "empty": 0,
-        "filtered": 0,
-        "duplicates": 6291,
+        "filtered": 80000,
+        "duplicates": 5429,
         "contaminated": 0,
-        "train": 233209,
+        "train": 154071,
         "val": 500
       },
-      "train_chars": 173793538
+      "train_chars": 92212921
     },
     "sft/magicoder": {
       "fingerprint": "bd343186f6f0b3fc79b635a5477bd30f25e3c72a57829f75343e7dfcc6eb301d",
