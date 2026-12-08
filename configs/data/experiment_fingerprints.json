@@ -117,6 +117,32 @@
         "val": 500
       },
       "train_chars": 83591477
+    },
+    "sft/gsm8k_short": {
+      "fingerprint": "ec5e8a07950509513aebed1a949aa0fbc4f5076b31aaf9020404ff6c35702125",
+      "counts": {
+        "raw": 7473,
+        "empty": 0,
+        "filtered": 4894,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 2451,
+        "val": 128
+      },
+      "train_chars": 961639
+    },
+    "sft/tinygsm_one": {
+      "fingerprint": "49d1a2b6f306b19da654bedaa159ec627f10e2150b222c5d950d84e9648497ce",
+      "counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 573452,
+        "duplicates": 2971,
+        "contaminated": 0,
+        "train": 119907,
+        "val": 500
+      },
+      "train_chars": 65665828
     }
   }
 }

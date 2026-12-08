@@ -1,5 +1,5 @@
 {
-  "comment": "Data of our submission, built by runs/experiment.sh: python -m scripts.prepare_data --config configs/data/experiment.json. Pretraining: FineWeb (also the text of the tokenizer, as in the baseline), FineMath and CodeParrot, mixed by configs/mixtures/web_math_code.json. SFT: the math and code sources; MetaMathQA without its backward questions (selection filter my_filters:metamath_forward). No general chat. The names and specs are those of configs/data/team.json (metamathqa_fwd: metamathqa with the filter), so the fingerprints are the same as in our experiments.",
+  "comment": "Data of our submission, built by runs/experiment.sh: python -m scripts.prepare_data --config configs/data/experiment.json. Pretraining: FineWeb (also the text of the tokenizer, as in the baseline), FineMath and CodeParrot, mixed by configs/mixtures/web_math_code.json. SFT: the math and code sources; MetaMathQA without its backward questions (selection filter my_filters:metamath_forward); gsm8k_short and tinygsm_one, the problems of GSM8K and of TinyGSM with a short solution (selection filters my_filters:gsm8k_short and my_filters:tinygsm_one_step), for the second SFT pass. No general chat. The names and specs are those of configs/data/team.json (metamathqa_fwd: metamathqa with the filter), so the fingerprints are the same as in our experiments.",
   "pretrain": {
     "fineweb": {"registry": "fineweb", "num_shards": 4},
     "finemath": {"registry": "finemath", "num_shards": 16},
@@ -11,6 +11,8 @@
     "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
     "tinygsm_all": {"registry": "tinygsm"},
     "metamathqa_fwd": {"registry": "metamathqa", "filter": "my_filters:metamath_forward"},
-    "magicoder": {"registry": "magicoder"}
+    "magicoder": {"registry": "magicoder"},
+    "gsm8k_short": {"registry": "gsm8k", "filter": "my_filters:gsm8k_short"},
+    "tinygsm_one": {"registry": "tinygsm", "filter": "my_filters:tinygsm_one_step"}
   }
 }
