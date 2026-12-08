@@ -16,12 +16,16 @@
 #   s     gsm8k_short:35,mbpp:8,tinygsm:1                        short GSM8K rows
 #   st    gsm8k_short:35,mbpp:8,tinygsm_one:0.175                and one-operation TinyGSM rows
 #   s1t   gsm8k_one:110,gsm8k_short:17,mbpp:8,tinygsm_one:0.175  and more than half of the GSM8K rows with one call
+# Round 10, as s with a larger share of one-call problems among its GSM8K rows (16% in s):
+#   o58   gsm8k_one:110,gsm8k_short:17,mbpp:8,tinygsm:1          58%
+#   o83   gsm8k_one:176,gsm8k_short:7,mbpp:8,tinygsm:1           83%
+#   o100  gsm8k_one:220,mbpp:8,tinygsm:1                         100%
 #
 # First pass `one`: the first pass of runs/experiment.sh with tinygsm_one:1 in place of tinygsm_all:0.15, NEW_LINEAGES
 # times from each base model (<model>_one<i>), each followed by the pass `st`.
 #
 #   NPROC=4 MODELS="F3 F4 F5 F6" bash runs/short_sft.sh
-#   PARTS="s" ...                                   # some parts only (s, st, s1t, one)
+#   PARTS="s" ...                                   # some parts only (s, st, s1t, o58, o83, o100, one)
 #
 # Needs in $NANOCHAT_BASE_DIR: the base checkpoints <model> with their optimizer states, the first-pass checkpoints
 # <model>_fwd<i>, the tokenizer and the built SFT sources. slurm/short.sh prepares such a folder on Kuma.
@@ -48,6 +52,9 @@ mixture() {    # mixture <name of a second pass>
     s)   echo "gsm8k_short:35,mbpp:8,tinygsm:1" ;;
     st)  echo "gsm8k_short:35,mbpp:8,tinygsm_one:0.175" ;;
     s1t) echo "gsm8k_one:110,gsm8k_short:17,mbpp:8,tinygsm_one:0.175" ;;
+    o58) echo "gsm8k_one:110,gsm8k_short:17,mbpp:8,tinygsm:1" ;;
+    o83) echo "gsm8k_one:176,gsm8k_short:7,mbpp:8,tinygsm:1" ;;
+    o100) echo "gsm8k_one:220,mbpp:8,tinygsm:1" ;;
     *)   echo "unknown second pass: $1" >&2; return 1 ;;
   esac
 }
@@ -94,9 +101,9 @@ second() {     # second <first-pass tag> <name of the pass>: the second pass at 
   rm -f "$CKPT/$tag"/optim_*
 }
 
-# The three second passes from the first passes that exist: one pass after the other, so that a stopped run has
+# The second passes from the first passes that exist: one pass after the other, so that a stopped run has
 # whole comparisons.
-for p in s st s1t; do
+for p in s st s1t o58 o83 o100; do
   has_part "$p" || continue
   for m in $MODELS; do
     for i in $(seq 1 "$LINEAGES"); do second "${m}_fwd$i" "$p" || FAILED+=("${m}_fwd${i}_$p"); done

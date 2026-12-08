@@ -1,12 +1,14 @@
 #!/bin/bash
 # =============================================================================
-# Round 9 (experiments/PLAN.md) on Kuma: runs/short_sft.sh on the four d12 that have first passes on metamathqa_fwd.
+# Rounds 9 and 10 (experiments/PLAN.md) on Kuma: runs/short_sft.sh on the four d12 that have first passes on metamathqa_fwd.
 # From the repository root on the login node:
 #
 #   bash slurm/short.sh setup     # makes the folder of the run and builds the three new SFT sources in it
 #   bash slurm/short.sh           # setup if needed, then submits two jobs:
 #                                 #   short      runs/short_sft.sh, 4 GPUs, about 2 h 30 min
 #                                 #   short_ana  the error analysis of every evaluated checkpoint, 1 GPU, after it
+#   PARTS="o58 o83 o100" OUT=results/short_one AFTER=<job id> bash slurm/short.sh
+#                                 # round 10: other passes, another results folder, started after that job ends
 #
 # The folder of the run ($DIR) reads the finished runs through links, under the names of the report:
 #   F3, F4   the base models of the second final run ($RUN2); their first passes F3_fwd<i>, F4_fwd<i> are those of
@@ -76,7 +78,7 @@ case "${1:-submit}" in
     [ ! -e "$OUT" ] || { echo "$OUT exists already"; exit 1; }
     setup
     # The settings are given to each job on its command line, so that its log shows them.
-    run=$(sbatch --parsable -J short --time=06:00:00 --gres="gpu:$GPUS" --cpus-per-task=$((8 * GPUS)) \
+    run=$(sbatch --parsable -J short --time=06:00:00 ${AFTER:+--dependency=afterany:$AFTER} --gres="gpu:$GPUS" --cpus-per-task=$((8 * GPUS)) \
         --output="$LOGS/%x-%j.out" slurm/run.sbatch env "NANOCHAT_BASE_DIR=$DIR" "MODELS=$MODELS" "LINEAGES=$LINEAGES" \
         "NEW_LINEAGES=$NEW_LINEAGES" "OUT=$OUT" "PARTS=${PARTS:-s st s1t one}" bash runs/short_sft.sh 2>/dev/null)
     # afterany: a run that stopped on one checkpoint still gets the analysis of the others

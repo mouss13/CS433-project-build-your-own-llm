@@ -1,0 +1,14 @@
+fwd+g12 (8 checkpoints)
+  arithmetic   1600 answers: right 43.1%, wrong, first call right 24.4%, wrong, a later call right 0.4%, wrong, no call right 14.9%, wrong, no call 17.1%
+    by calls   0: 291 (5.8% right) | 1: 732 (71.7% right) | 2: 427 (22.5% right) | 3+: 150 (34.7% right)
+  gsm8k_easy   by calls: 0: 55 (5.5% right) | 1: 73 (20.5% right) | 2: 567 (30.2% right) | 3+: 481 (4.6% right)
+  python_math  by operations: 0: 118 (0.0% right) | 1: 1271 (58.1% right) | 2: 175 (10.9% right) | 3+: 33 (0.0% right) | not parsed: 3 (0.0% right)
+  mbpp_easy    728 answers: right 3.2%, not parsed 15.8%
+
+sft+g12 (8 checkpoints)
+  arithmetic   1600 answers: right 32.9%, wrong, first call right 30.4%, wrong, a later call right 0.9%, wrong, no call right 23.7%, wrong, no call 12.1%
+    by calls   0: 201 (3.5% right) | 1: 635 (66.0% right) | 2: 568 (10.4% right) | 3+: 196 (20.9% right)
+  gsm8k_easy   by calls: 0: 43 (7.0% right) | 1: 109 (11.0% right) | 2: 556 (31.1% right) | 3+: 468 (4.9% right)
+  python_math  by operations: 0: 85 (0.0% right) | 1: 1299 (60.7% right) | 2: 177 (11.3% right) | 3+: 32 (6.2% right) | not parsed: 7 (0.0% right)
+  mbpp_easy    728 answers: right 2.1%, not parsed 17.7%
+
