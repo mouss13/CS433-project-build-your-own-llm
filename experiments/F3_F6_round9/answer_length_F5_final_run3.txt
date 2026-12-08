@@ -1,0 +1,50 @@
+
+sft (8 checkpoints)
+  arithmetic   1600 answers: right 11.4%, wrong, first call right 14.9%, wrong, a later call right 0.4%, wrong, no call right 3.9%, wrong, no call 69.5%
+    by calls   0: 1160 (4.1% right) | 1: 124 (71.8% right) | 2: 195 (9.7% right) | 3+: 121 (21.5% right)
+  gsm8k_easy   by calls: 0: 1104 (23.0% right) | 1: 3 (0.0% right) | 2: 32 (9.4% right) | 3+: 37 (2.7% right)
+  python_math  by operations: 0: 42 (0.0% right) | 1: 1306 (59.3% right) | 2: 204 (13.2% right) | 3+: 36 (2.8% right) | not parsed: 12 (0.0% right)
+  mbpp_easy    728 answers: right 2.1%, not parsed 14.8%
+
+sft+g12 (8 checkpoints)
+  arithmetic   1600 answers: right 32.9%, wrong, first call right 30.4%, wrong, a later call right 0.9%, wrong, no call right 23.7%, wrong, no call 12.1%
+    by calls   0: 201 (3.5% right) | 1: 635 (66.0% right) | 2: 568 (10.4% right) | 3+: 196 (20.9% right)
+  gsm8k_easy   by calls: 0: 43 (7.0% right) | 1: 109 (11.0% right) | 2: 556 (31.1% right) | 3+: 468 (4.9% right)
+  python_math  by operations: 0: 85 (0.0% right) | 1: 1299 (60.7% right) | 2: 177 (11.3% right) | 3+: 32 (6.2% right) | not parsed: 7 (0.0% right)
+  mbpp_easy    728 answers: right 2.1%, not parsed 17.7%
+
+sft+g16 (8 checkpoints)
+  arithmetic   1600 answers: right 31.2%, wrong, first call right 32.8%, wrong, a later call right 0.5%, wrong, no call right 25.8%, wrong, no call 9.7%
+    by calls   0: 165 (6.1% right) | 1: 641 (63.0% right) | 2: 579 (9.2% right) | 3+: 215 (14.9% right)
+  gsm8k_easy   by calls: 0: 25 (8.0% right) | 1: 93 (7.5% right) | 2: 590 (34.6% right) | 3+: 468 (4.9% right)
+  python_math  by operations: 0: 94 (0.0% right) | 1: 1260 (64.0% right) | 2: 203 (9.4% right) | 3+: 29 (0.0% right) | not parsed: 14 (0.0% right)
+  mbpp_easy    728 answers: right 2.5%, not parsed 16.5%
+
+all (24 checkpoints)
+  arithmetic   4800 answers: right 25.1%, wrong, first call right 26.0%, wrong, a later call right 0.6%, wrong, no call right 17.8%, wrong, no call 30.4%
+    by calls   0: 1526 (4.3% right) | 1: 1400 (65.1% right) | 2: 1342 (9.8% right) | 3+: 532 (18.6% right)
+  gsm8k_easy   by calls: 0: 1172 (22.1% right) | 1: 205 (9.3% right) | 2: 1178 (32.3% right) | 3+: 973 (4.8% right)
+  python_math  by operations: 0: 221 (0.0% right) | 1: 3865 (61.3% right) | 2: 584 (11.3% right) | 3+: 97 (3.1% right) | not parsed: 33 (0.0% right)
+  mbpp_easy    2184 answers: right 2.2%, not parsed 16.3%
+
+first passes (8 checkpoints)
+  arithmetic   1600 answers: right 11.4%, wrong, first call right 14.9%, wrong, a later call right 0.4%, wrong, no call right 3.9%, wrong, no call 69.5%
+    by calls   0: 1160 (4.1% right) | 1: 124 (71.8% right) | 2: 195 (9.7% right) | 3+: 121 (21.5% right)
+  gsm8k_easy   by calls: 0: 1104 (23.0% right) | 1: 3 (0.0% right) | 2: 32 (9.4% right) | 3+: 37 (2.7% right)
+  python_math  by operations: 0: 42 (0.0% right) | 1: 1306 (59.3% right) | 2: 204 (13.2% right) | 3+: 36 (2.8% right) | not parsed: 12 (0.0% right)
+  mbpp_easy    728 answers: right 2.1%, not parsed 14.8%
+
+second passes (16 checkpoints)
+  arithmetic   3200 answers: right 32.0%, wrong, first call right 31.6%, wrong, a later call right 0.7%, wrong, no call right 24.8%, wrong, no call 10.9%
+    by calls   0: 366 (4.6% right) | 1: 1276 (64.5% right) | 2: 1147 (9.8% right) | 3+: 411 (17.8% right)
+  gsm8k_easy   by calls: 0: 68 (7.4% right) | 1: 202 (9.4% right) | 2: 1146 (32.9% right) | 3+: 936 (4.9% right)
+  python_math  by operations: 0: 179 (0.0% right) | 1: 2559 (62.3% right) | 2: 380 (10.3% right) | 3+: 61 (3.3% right) | not parsed: 21 (0.0% right)
+  mbpp_easy    1456 answers: right 2.3%, not parsed 17.1%
+
+gsm8k: 7100 train rows, calculator calls: 0: 91 (1.3%) | 1: 383 (5.4%) | 2: 2059 (29.0%) | 3+: 4567 (64.3%)
+gsm8k_short: 2451 train rows, calculator calls: 1: 386 (15.7%) | 2: 2065 (84.3%)
+gsm8k_one: 384 train rows, calculator calls: 1: 384 (100.0%)
+tinygsm: 21000 train rows, operations in the program: 0: 100 (0.5%) | 1: 3646 (17.4%) | 2: 5148 (24.5%) | 3+: 11965 (57.0%) | not parsed: 141 (0.7%)
+tinygsm_all: 679132 train rows, operations in the program: 0: 3332 (0.5%) | 1: 120317 (17.7%) | 2: 164328 (24.2%) | 3+: 386765 (56.9%) | not parsed: 4390 (0.6%)
+tinygsm_one: 119907 train rows, operations in the program: 1: 119907 (100.0%)
+
