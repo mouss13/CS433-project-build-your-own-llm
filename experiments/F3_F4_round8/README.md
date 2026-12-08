@@ -130,6 +130,11 @@ over the checkpoints. They come from the error analysis, whose math completions 
 - **The filter removes the template.** "To solve this problem" opens 1,536 of the 1,600 arithmetic answers of the
   first passes on all of MetaMathQA, and none after the filtered first pass. Once the first pass has learned it, a
   second pass does not remove it: 751 answers after `lr04` and 335 after 12 passes.
+- **Where the template comes from.** Counted on 8 Dec in the `metamathqa` built for the second final run
+  (233,709 rows after deduplication): the answer opens with "To solve this problem," in 39,646 of the 79,138
+  backward questions (those with "unknown variable" in the question) and in 1 of the 154,571 other rows. Half
+  of the dropped rows carry the template, not all of them as the data card and the comment of
+  [`my_filters.py`](../../my_filters.py) say. These two texts are left as the final run used them.
 - **The gain is on arithmetic, and python_math and GSM8K give a part of it back.** `g12` against `lr04`, over the
   two bases: arithmetic 23.7% to 43.5%, python_math 53.9% to 47.3%, GSM8K 20.7% to 17.5%, MBPP 3.6% to 3.2%. On
   each base the rise of arithmetic and the fall of python_math have the smallest p the test can give (0.029).

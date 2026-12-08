@@ -4,15 +4,17 @@
 Stage & FLOPs ($10^{18}$) & \% of $B$ \\
 \midrule
 $C_\text{pretrain}$ (d12, 1.32B tokens) & $1.022$ & 34.08 \\
-$C_\text{SFT}$, first pass (224 steps) & $0.091$ & 3.03 \\
-$C_\text{SFT}$, one second pass (21 steps) & $0.009$ & 0.28 \\
+$C_\text{SFT}$, first pass (174 steps) & $0.071$ & 2.35 \\
+$C_\text{SFT}$, second pass, GSM8K $\times$12 (41 steps) & $0.017$ & 0.55 \\
+$C_\text{SFT}$, second pass, GSM8K $\times$16 (51 steps) & $0.021$ & 0.69 \\
 $C_\text{RL}$ (no RL tokens) & $0$ & 0.00 \\
 \midrule
-$C_\text{total}$, checkpoint of a first pass & $1.113$ & 37.11 \\
-$C_\text{total}$, checkpoint of a second pass & $1.122$ & 37.39 \\
-$C_\text{data}$ (no model-based selection) & $0$ & -- \\
+$C_\text{total}$, after a first pass & $1.093$ & 36.43 \\
+$C_\text{total}$, after GSM8K $\times$12 (submission) & $1.110$ & 36.99 \\
+$C_\text{total}$, after GSM8K $\times$16 & $1.114$ & 37.12 \\
+$C_\text{data}$ (one string filter, no model) & $0$ & -- \\
 \midrule
 Whole script (2 pretraining runs, 24 checkpoints) & $2.908$ & 96.94 \\
-Exploration, all runs & $21.098$ & 703.26 \\
+Exploration, all runs & $25.071$ & 835.69 \\
 \bottomrule
 \end{tabular}

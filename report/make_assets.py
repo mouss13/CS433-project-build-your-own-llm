@@ -15,6 +15,7 @@ and the sentence has to be rewritten.
 """
 import argparse
 import glob
+import itertools
 import json
 import os
 import statistics as st
@@ -30,7 +31,8 @@ SUB = ["math/arithmetic", "math/gsm8k_easy", "code/python_math", "code/mbpp_easy
 M = ["final", "arith", "gsm8k", "pymath", "mbpp"]
 AD, BD, CD, RD = "experiments/A_sft_sweep", "experiments/B_pretrain_mixtures", "experiments/C1_d14_candidate", "experiments/C2_rehearsal"
 R2, R7 = "experiments/C3_rehearsal2", "experiments/B6_C5_round7"
-F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"   # the two runs of the final script; the second is the submission
+F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"   # the first two runs of the final script
+F5D, R8D = "experiments/F5_final_run3", "experiments/F3_F4_round8"    # round 8: its third run (the submission) and the paired test of its SFT settings
 PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}",
        "C3": R2 + "/C3-{}.{}", "C4": R2 + "/C4-{}.{}", "B6": R7 + "/B6-{}-*.{}", "C5": R7 + "/C5-{}-*.{}",
        "F1": F1D + "/F1-{}.{}", "F2": F1D + "/F2-{}.{}", "F3": F3D + "/F3-{}.{}", "F4": F3D + "/F4-{}.{}"}
@@ -357,18 +359,176 @@ num("FirstRunSelected", f2(chosen1["final_score"]))
 num("FirstRunPackage", f2(scores(package1)["final"]))
 num("FirstRunFirstMean", f2(firsts1))
 num("FirstRunHalfMean", f2(halves1))
-chosen2, package2, firsts2, halves2 = final_run(F3D, ["F3", "F4"])    # the run of the submission
-num("SubSelected", f2(chosen2["final_score"]))
-num("SubPackage", f2(scores(package2)["final"]))
-num("SubKind", kind(chosen2["model"]))
-num("SubFirstMean", f2(firsts2))
-num("SubHalfMean", f2(halves2))
-num("SubShare", f"{100 * package2['budget']['fraction_of_budget']:.1f}\\%")
+chosen2, package2, firsts2, halves2 = final_run(F3D, ["F3", "F4"])    # the submission from 2 to 8 Dec, until round 8
+assert kind(chosen2["model"]) == KIND["lr04"]
+num("SecondRunSelected", f2(chosen2["final_score"]))
+num("SecondRunPackage", f2(scores(package2)["final"]))
+num("SecondRunFirstMean", f2(firsts2))
+num("SecondRunHalfMean", f2(halves2))
 assert package2["budget"]["within_budget"]
 num("RunsApart", f1(chosen2["final_score"] - chosen1["final_score"]))    # between what the two runs of one script selected
 assert chosen2["final_score"] - chosen1["final_score"] > 3 and halves2 - halves1 > 2 and abs(firsts2 - firsts1) < 1
 
-# Compute of one lineage of the final script (the same for every d12 of this recipe) and of the whole script.
+# ---------------------------------------------------------------- round 8: an answer template, a filter, a third run
+# After the second run of the final script: the first SFT pass without the backward questions of MetaMathQA ("fwd";
+# "all" is the first pass of the rounds before) and 4, 12 or 16 passes over GSM8K in the second pass at half the
+# learning rate (0: no second pass). ("all", 4) is the pass lr04 of the second run. The paired test ran on the two
+# models of the second run (F3, F4); the third run of the final script pretrained F5 and F6.
+PAIRB, NEWB = ["F3", "F4"], ["F5", "F6"]
+WORDS.update({13: "thirteen", 14: "fourteen", 16: "sixteen"})
+REF8, CELLS8 = ("all", 4), [("all", 4), ("all", 12), ("fwd", 4), ("fwd", 12), ("fwd", 16)]
+
+
+def stem8(b, first, passes, i):
+    if b in NEWB:
+        assert first == "fwd"
+        return f"{F5D}/{b}-sft{i}" + (f"_g{passes}" if passes else "")
+    if first == "fwd":
+        return f"{R8D}/{b}-fwd{i}" + (f"_g{passes}" if passes else "")
+    return {0: f"{F3D}/{b}-sft{i}", 4: f"{F3D}/{b}-sft{i}_lr04", 12: f"{R8D}/{b}-sft{i}_g12"}[passes]
+
+
+def r8(b, cell, i):
+    r = load_json(stem8(b, cell[0], cell[1], i) + ".json")
+    return dict(scores(r), budget=r["budget"])
+
+
+R8 = {}
+for b in PAIRB + NEWB:
+    for c in (CELLS8 + [("all", 0), ("fwd", 0)] if b in PAIRB else [("fwd", 0), ("fwd", 12), ("fwd", 16)]):
+        lineages8 = [r8(b, c, i) for i in range(1, 5)]
+        R8.update({(b, c, m): [r[m] for r in lineages8] for m in M})
+m8 = lambda b, c, m="final": st.mean(R8[(b, c, m)])
+both8 = lambda c, m="final", bases=PAIRB: st.mean(x for b in bases for x in R8[(b, c, m)])
+assert all(abs(x - y) < 1e-9 for b in PAIRB for x, y in zip(R8[(b, REF8, "final")], V[(b, "lr04", "final")]))
+
+
+def rate8(c, key, bases=PAIRB):
+    """Mean in % over the lineages of these models of one rate of the error analysis on the arithmetic subset. A
+    checkpoint that never calls the calculator has no share of right calls and is left out of that mean."""
+    values = [load_json(stem8(b, c[0], c[1], i) + ".analysis.json")["math"]["arithmetic"][key] for b in bases for i in range(1, 5)]
+    return 100 * st.mean(v for v in values if v is not None)
+
+
+def stratified_p(pairs):
+    """Exact two-sided permutation test on the mean, over the models, of the difference of the means of two groups
+    of lineages, where lineages are exchanged within a model only. Returns (p-value, number of splits)."""
+    observed = abs(st.mean(st.mean(x) - st.mean(y) for x, y in pairs))
+    per_model = []
+    for x, y in pairs:
+        values, diffs = list(x) + list(y), []
+        for chosen in itertools.combinations(range(len(values)), len(x)):
+            a = [values[i] for i in chosen]
+            rest = [values[i] for i in range(len(values)) if i not in chosen]
+            diffs.append(st.mean(a) - st.mean(rest))
+        per_model.append(diffs)
+    total = extreme = 0
+    for combo in itertools.product(*per_model):
+        total += 1
+        extreme += abs(st.mean(combo)) >= observed - 1e-9
+    return extreme / total, total
+
+
+def versus8(c, ref=REF8):
+    """Difference of the means over the two models, its p, the number of splits, and [(difference, p)] per model."""
+    p, n = stratified_p([(R8[(b, c, "final")], R8[(b, ref, "final")]) for b in PAIRB])
+    per = [(m8(b, c) - m8(b, ref), permutation_p(R8[(b, c, "final")], R8[(b, ref, "final")])[0]) for b in PAIRB]
+    return both8(c) - both8(ref), p, n, per
+
+
+VS8 = {c: versus8(c) for c in CELLS8 if c != REF8}
+d12, p12, n_strat, per12 = VS8[("fwd", 12)]
+d16, p16, _, per16 = VS8[("fwd", 16)]
+dfil, pfil, _, perfil = VS8[("fwd", 4)]
+dpas, ppas, _, perpas = VS8[("all", 12)]
+assert all(d > 0 for d, _ in per12 + per16 + perfil)                     # the filter, alone or with more passes: above on both models
+assert perpas[0][0] > 0 > perpas[1][0]                                   # more passes without the filter: up on one model, down on the other
+assert max(p12, p16) < 0.01 and pfil > 0.05                              # the filter alone: "not conclusive alone"
+more = [versus8(("fwd", n), ref=("fwd", 4))[1] for n in (12, 16)]
+assert min(more) > 0.3                                                   # "the test does not separate 4, 12 and 16 passes"
+assert dfil > 0.7 * max(d12, d16)                                        # "most of the gain is there with the filter alone"
+pair = lambda c: f"{m8('F3', c):.2f} and {m8('F4', c):.2f}"
+num("PairOld", pair(REF8)), num("PairTwelve", pair(("fwd", 12))), num("PairSixteen", pair(("fwd", 16)))
+num("PairTwelveGain", signed(d12)), num("PairSixteenGain", signed(d16)), num("PairFilterGain", signed(dfil))
+num("PairGainAbs", span([d12, d16], 1))
+num("PairTwelveP", pval(p12)), num("PairSixteenP", pval(p16)), num("PairFilterP", pval(pfil))
+num("PairMorePassesP", pval(min(more)))
+num("PairSplits", f"{n_strat:,}")
+num("PairTwelveByModel", listed([signed(d) for d, _ in per12])), num("PairTwelveByModelP", listed([pval(p) for _, p in per12]))
+num("PairSixteenByModel", listed([signed(d) for d, _ in per16])), num("PairSixteenByModelP", listed([pval(p) for _, p in per16]))
+for m, label in (("arith", "Arith"), ("pymath", "Py")):
+    num("Pair" + label + "Old", f1(both8(REF8, m)))
+    num("Pair" + label + "New", f1(both8(("fwd", 12), m)))
+assert both8(("fwd", 12), "arith") - both8(REF8, "arith") > 15 and both8(("fwd", 12), "pymath") - both8(REF8, "pymath") < -4
+assert 0.25 < d12 / 8.1 < 0.4 and 0.25 < d16 / 8.1 < 0.4               # "a third" of the 8.1 points (30.5 against 22.4) of the other machine
+num("PairCalcOld", f"{rate8(REF8, 'calculator_rate'):.0f}\\%")
+num("PairCalcNew", f"{rate8(('fwd', 12), 'calculator_rate'):.0f}\\%")
+right_all = [rate8(c, "accuracy_when_calculator") for c in CELLS8]
+assert 45 < min(right_all) and max(right_all) < 57                       # "a call is right about half of the time", whatever the settings
+
+# The answer template, counted in the full completions that the error analysis regenerates (200 arithmetic answers
+# per checkpoint): the eight first passes of the second run, their passes at half the learning rate, and the eight
+# filtered first passes.
+TEMPLATE = load_json(f"{R8D}/template_counts.json")["counts"]
+tname = lambda b, c, i: os.path.basename(stem8(b, c[0], c[1], i))
+
+
+def opens(c, bases=PAIRB):
+    names = [tname(b, c, i) for b in bases for i in range(1, 5)]
+    return sum(TEMPLATE[n]["opens_with_to_solve_this_problem"] for n in names), sum(TEMPLATE[n]["n"] for n in names)
+
+
+t_first, t_half, t_fwd = opens(("all", 0)), opens(REF8), opens(("fwd", 0))
+assert t_first[1] == 1600 and t_fwd == (0, 1600)                         # "no arithmetic answer opens with it"
+num("TemplateFirst", f"{100 * t_first[0] / t_first[1]:.0f}\\%")
+num("TemplateHalf", f"{100 * t_half[0] / t_half[1]:.0f}\\%")
+
+# The third run of the final script, with these settings: the run of the submission.
+selection3 = load_json(F5D + "/selection.json")
+chosen3 = max(selection3["candidates"], key=lambda c: c["final_score"])
+assert len(selection3["candidates"]) == 24 and selection3["chosen"] == chosen3["model"]
+package3 = load_json(F5D + "/package_eval.json")
+seconds3 = [x for b in NEWB for n in (12, 16) for x in R8[(b, ("fwd", n), "final")]]
+assert abs(chosen3["final_score"] - max(seconds3 + [x for b in NEWB for x in R8[(b, ("fwd", 0), "final")]])) < 1e-9
+KIND8 = {"g12": "a second pass with 12 passes over GSM8K", "g16": "a second pass with 16 passes over GSM8K"}
+assert chosen3["model"].endswith("b1_sft3_g12") and chosen2["model"].endswith("b1_sft1_lr04")   # tab_compute marks the row of 12 passes
+num("SubSelected", f2(chosen3["final_score"]))
+num("SubPackage", f2(scores(package3)["final"]))
+num("SubKind", KIND8[chosen3["model"].rsplit("_", 1)[-1]])
+num("SubShare", f"{100 * package3['budget']['fraction_of_budget']:.1f}\\%")
+num("SubSecondMean", f2(st.mean(seconds3)))
+num("SubSecondRuns", str(len(seconds3)))
+old_pkg, new_pkg = TEMPLATE["F3-sft1_lr04"], TEMPLATE["F5-sft3_g12"]    # the packages of the second and of the third run
+assert new_pkg["opens_with_to_solve_this_problem"] == 0 and old_pkg["n"] == new_pkg["n"] == 200
+num("OldPackageTemplate", str(old_pkg["opens_with_to_solve_this_problem"]))
+# The rule of round 8: (b) the package scores above that of the second run on one GPU; (c) on both models of the
+# paired test, the better of 12 and 16 passes after the filter is above the settings of the second run.
+assert package3["budget"]["within_budget"] and scores(package3)["final"] > scores(package2)["final"]
+assert all(max(m8(b, ("fwd", 12)), m8(b, ("fwd", 16))) > m8(b, REF8) for b in PAIRB)
+gpu_gap = [chosen3["final_score"] - scores(package3)["final"], chosen2["final_score"] - scores(package2)["final"],
+           chosen1["final_score"] - scores(package1)["final"]]
+assert 0.2 < min(gpu_gap) and max(gpu_gap) < 1.3                         # Section 2: "0.2 to 1.3 points apart on one and on four GPUs"
+num("NewTwelve", f"{m8('F5', ('fwd', 12)):.2f} and {m8('F6', ('fwd', 12)):.2f}")
+num("NewSixteen", f"{m8('F5', ('fwd', 16)):.2f} and {m8('F6', ('fwd', 16)):.2f}")
+assert all(y > x for b in NEWB for n in (12, 16)                         # "each second pass raises the score in all eight lineages"
+           for x, y in zip(R8[(b, ("fwd", 0), "final")], R8[(b, ("fwd", n), "final")]))
+for b, label in (("F5", "Strong"), ("F6", "Weak")):
+    num(label + "Calc", f"{rate8(('fwd', 12), 'calculator_rate', [b]):.0f}\\%")
+    num(label + "Right", f"{rate8(('fwd', 12), 'accuracy_when_calculator', [b]):.0f}\\%")
+assert m8("F5", ("fwd", 12)) - m8("F6", ("fwd", 12)) > 3 and m8("F5", ("fwd", 16)) > m8("F6", ("fwd", 16))
+assert rate8(("fwd", 12), "accuracy_when_calculator", ["F5"]) - rate8(("fwd", 12), "accuracy_when_calculator", ["F6"]) > 10
+assert rate8(("fwd", 12), "calculator_rate", ["F6"]) > rate8(("fwd", 12), "calculator_rate", ["F5"])
+num("TotalRuns", WORDS[len(BASES) + len(NEWB)])
+
+# Compute of the SFT passes of round 8, and of the paired test (exploration): 8 first passes and 32 second passes.
+b8 = lambda b, c: r8(b, c, 1)["budget"]["sft_flops"]
+sft_new = b8("F5", ("fwd", 0))
+sec4, sec12, sec16 = (b8("F3", ("fwd", n)) - b8("F3", ("fwd", 0)) for n in (4, 12, 16))
+assert abs(b8("F3", ("all", 12)) - b8("F3", ("all", 0)) - sec12) < 1e-6 * sec12 and abs(b8("F3", ("fwd", 0)) - sft_new) < 1e-6 * sft_new
+assert all(abs(b8(b, ("fwd", n)) - sft_new - s) < 1e-6 * s for b in NEWB for n, s in ((12, sec12), (16, sec16)))
+paired_cost = 8 * sft_new + 8 * sec4 + 16 * sec12 + 8 * sec16
+
+# Compute of one lineage of the final script before round 8 (the same for every d12 of this recipe) and of the whole script.
 first_b, full_b, half_b = run("F1", "sft1")["budget"], run("F1", "sft1_calc")["budget"], variant("F1", "sft1", "lr04")["budget"]
 pre, sft_first, sft_full = first_b["pretrain_flops"], first_b["sft_flops"], full_b["sft_flops"]
 second = sft_full - sft_first
@@ -377,11 +537,15 @@ assert abs(pre - run("E2", "A10")["budget"]["pretrain_flops"]) < 1e-6 * pre   # 
 PRETRAININGS, LINEAGES, SECOND_PASSES = 2, 4, 2          # as in runs/experiment.sh: BASES=2, LINEAGES=4, passes calc and lr04
 pipeline = PRETRAININGS * (pre + LINEAGES * (sft_first + SECOND_PASSES * second))
 assert pipeline < B
+# The script since round 8: the filtered first pass, then the passes with 12 and with 16 passes over GSM8K.
+pipeline_new = PRETRAININGS * (pre + LINEAGES * (sft_new + sec12 + sec16))
+assert abs(r8("F5", ("fwd", 0), 1)["budget"]["pretrain_flops"] - pre) < 1e-6 * pre and pipeline_new < B
+assert abs(package3["budget"]["total_flops"] - (pre + sft_new + sec12)) < 1e-6 * pre
 share = lambda x: f"{100 * x / B:.1f}\\%"
 num("CPreShare", share(pre))
-num("CTotalFirstShare", share(pre + sft_first))
-num("CTotalFullShare", share(pre + sft_full))
-num("CPipelineShare", share(pipeline))
+num("CTotalFirstShare", share(pre + sft_new))
+num("CTotalFullShare", share(pre + sft_new + sec16))
+num("CPipelineShare", share(pipeline_new))
 num("CSftBaseShare", share(load_json("experiments/E2_cluster_baseline/d12_baseline.json")["budget"]["sft_flops"]))
 num("CSftFirstShare", share(sft_first))
 c1_first = run("C1", "A10")["budget"]
@@ -421,14 +585,17 @@ def exploration():
         # LOG.md: three runs of the first submission of round 7 trained 21 steps on a d12 and could not save their checkpoint
         f"variants of the second pass on seven models ({n_variants} runs)": variants + 3 * second_e2,
         "first run of the final script (F1, F2)": sum(lineages(b) + halves(b) for b in ("F1", "F2")),
+        "second run of the final script (F3, F4)": sum(lineages(b) + halves(b) for b in ("F3", "F4")),
+        "paired test of the SFT settings on F3 and F4 (40 runs)": paired_cost,
     }
     return parts
 
 
 EXPL = exploration()
 expl_total = sum(EXPL.values())
-assert abs(expl_total - 2.110e19) < 5e15, expl_total                    # the total of experiments/LOG.md
+assert abs(expl_total - 2.507e19) < 5e15, expl_total                    # the total of experiments/LOG.md
 assert abs(EXPL["first run of the final script (F1, F2)"] - pipeline) < 1e-6 * pipeline
+assert abs(EXPL["second run of the final script (F3, F4)"] - pipeline) < 1e-6 * pipeline
 num("CExploration", sci(expl_total)), num("CExplorationTimes", f"{expl_total / B:.1f}")
 
 
@@ -494,19 +661,22 @@ def tab_bases():
 
 
 def tab_compute():
-    """Table 3: the compute of a checkpoint of the final script (before or after a second pass) and of the whole script."""
+    """Table 3: the compute of a checkpoint of the final script since round 8 (before or after a second pass) and of
+    the whole script."""
     pc = lambda x: f"{100 * x / B:.2f}"
     e = lambda x: f"${x / 1e18:.3f}$"
     out = row(["$C_\\text{pretrain}$ (d12, 1.32B tokens)", e(pre), pc(pre)])
-    out += row(["$C_\\text{SFT}$, first pass (224 steps)", e(sft_first), pc(sft_first)])
-    out += row(["$C_\\text{SFT}$, one second pass (21 steps)", e(second), pc(second)])
+    out += row(["$C_\\text{SFT}$, first pass (174 steps)", e(sft_new), pc(sft_new)])
+    out += row(["$C_\\text{SFT}$, second pass, GSM8K $\\times$12 (41 steps)", e(sec12), pc(sec12)])
+    out += row(["$C_\\text{SFT}$, second pass, GSM8K $\\times$16 (51 steps)", e(sec16), pc(sec16)])
     out += row(["$C_\\text{RL}$ (no RL tokens)", "$0$", "0.00"])
     out += "\\midrule\n"
-    out += row(["$C_\\text{total}$, checkpoint of a first pass", e(pre + sft_first), pc(pre + sft_first)])
-    out += row(["$C_\\text{total}$, checkpoint of a second pass", e(pre + sft_full), pc(pre + sft_full)])
-    out += row(["$C_\\text{data}$ (no model-based selection)", "$0$", "--"])
+    out += row(["$C_\\text{total}$, after a first pass", e(pre + sft_new), pc(pre + sft_new)])
+    out += row(["$C_\\text{total}$, after GSM8K $\\times$12 (submission)", e(pre + sft_new + sec12), pc(pre + sft_new + sec12)])
+    out += row(["$C_\\text{total}$, after GSM8K $\\times$16", e(pre + sft_new + sec16), pc(pre + sft_new + sec16)])
+    out += row(["$C_\\text{data}$ (one string filter, no model)", "$0$", "--"])
     out += "\\midrule\n"
-    out += row([f"Whole script ({PRETRAININGS} pretraining runs, {PRETRAININGS * LINEAGES * (1 + SECOND_PASSES)} checkpoints)", e(pipeline), pc(pipeline)])
+    out += row([f"Whole script ({PRETRAININGS} pretraining runs, {PRETRAININGS * LINEAGES * (1 + SECOND_PASSES)} checkpoints)", e(pipeline_new), pc(pipeline_new)])
     out += row(["Exploration, all runs", e(expl_total), pc(expl_total)])
     return wrap("lrr", ["Stage", "FLOPs ($10^{18}$)", "\\% of $B$"], out)
 
@@ -533,6 +703,41 @@ def tab_variants():
         for v in VARIANTS:
             out += row(["", label[v]] + cells(V[(b, v, "final")]) + [f2(st.mean(V[(b, v, "final")])), f"${vmean(b, v):+.2f}$"])
     return wrap("ll" + "r" * (width + 2), ["Model", "Pass"] + [f"Lineage {i + 1}" for i in range(width)] + ["Mean", "Change"], out)
+
+
+def tab_round8():
+    """Table 4: the two changes of the SFT settings on the two models of the paired test (F3, F4). Mean final score
+    of four lineages; change and p against the settings of the second run of the final script, over both models."""
+    first = {"all": "all rows", "fwd": "filtered"}
+    out = ""
+    for c in CELLS8:
+        tail = ["--", "--"] if c == REF8 else [f"${VS8[c][0]:+.2f}$", pval(VS8[c][1])]
+        out += row([first[c[0]], str(c[1])] + [f2(m8(b, c)) for b in PAIRB] + [f2(both8(c))] + tail)
+    return wrap("lrrrrrr", ["MetaMathQA", "Passes", "F3", "F4", "Mean", "Change", "$p$"], out)
+
+
+def tab_round8_detail():
+    """Appendix: every stage of the paired test over the eight lineages of F3 and F4, and the third run of the final
+    script model by model. Subsets and rates in %, the template as a count of arithmetic answers."""
+    def line(label, bases, c):
+        got, of = opens(c, bases)
+        calls = rate8(c, "calculator_rate", bases)
+        right = f1(rate8(c, "accuracy_when_calculator", bases)) if calls >= 1 else "--"   # under 1%: a handful of calls
+        return row([label] + [f1(both8(c, m, bases)) for m in M[1:]] + [f2(both8(c, "final", bases)), f"{got:,} of {of:,}"]
+                   + [f1(calls), right, f1(rate8(c, "looping_rate", bases))])
+
+    out = line("F3 and F4, all rows: first pass", PAIRB, ("all", 0))
+    out += line("\\quad + 4 passes over GSM8K (second run)", PAIRB, ("all", 4))
+    out += line("\\quad + 12 passes", PAIRB, ("all", 12))
+    out += line("F3 and F4, filtered: first pass", PAIRB, ("fwd", 0))
+    for n in (4, 12, 16):
+        out += line(f"\\quad + {n} passes", PAIRB, ("fwd", n))
+    for b in NEWB:
+        out += "\\midrule\n"
+        out += line(f"{b}, filtered: first pass", [b], ("fwd", 0))
+        for n in (12, 16):
+            out += line(f"\\quad + {n} passes", [b], ("fwd", n))
+    return wrap("lrrrrrrrrr", ["Models and stage", "Arith.", "GSM8K", "Py. math", "MBPP", "Final", "Template", "Calc.", "Right", "Loop"], out)
 
 
 LABEL = {
@@ -597,6 +802,23 @@ def tab_log():
                                (f"sft{i}_lr04", f"pass at half the learning rate on {b}-sft{i}")):
                 r = load_json(PAT[b].format(kid, "json"))
                 out += line(f"{b}-" + kid.replace("_", "\\_"), f"{which} run of the final script; " + label, scores(r), r["budget"])
+    out += "\\midrule\n"
+    rid8 = lambda b, first, n, i: os.path.basename(stem8(b, first, n, i)).replace("_", "\\_")
+    for b in PAIRB:
+        for i in range(1, 5):
+            for n, label in ((0, "filtered first pass"), (4, f"4 GSM8K passes on {b}-fwd{i}"),
+                             (12, f"12 GSM8K passes on {b}-fwd{i}"), (16, f"16 GSM8K passes on {b}-fwd{i}")):
+                r = r8(b, ("fwd", n), i)
+                out += line(rid8(b, "fwd", n, i), "paired test; " + label, r, r["budget"])
+        for i in range(1, 5):
+            r = r8(b, ("all", 12), i)
+            out += line(rid8(b, "all", 12, i), f"paired test; 12 GSM8K passes on {b}-sft{i}", r, r["budget"])
+    out += "\\midrule\n"
+    for b in NEWB:
+        for i in range(1, 5):
+            for n, label in ((0, "filtered first pass"), (12, f"12 GSM8K passes on {b}-sft{i}"), (16, f"16 GSM8K passes on {b}-sft{i}")):
+                r = r8(b, ("fwd", n), i)
+                out += line(rid8(b, "fwd", n, i), "third run of the final script; " + label, r, r["budget"])
     return out
 
 
@@ -712,7 +934,8 @@ def main():
         for name, text in NUM.items():
             f.write(f"\\newcommand{{\\{name}}}{{{text}}}\n")
     tables = (("tab_sft", tab_sft()), ("tab_bases", tab_bases()), ("tab_compute", tab_compute()),
-              ("tab_exploration", tab_exploration()), ("tab_variants", tab_variants()), ("tab_log", LOG_TABLE))
+              ("tab_exploration", tab_exploration()), ("tab_variants", tab_variants()), ("tab_round8", tab_round8()),
+              ("tab_round8_detail", tab_round8_detail()), ("tab_log", LOG_TABLE))
     for name, body in tables:
         with open(os.path.join(GEN, name + ".tex"), "w", encoding="utf-8") as f:
             f.write("% Written by report/make_assets.py from the result files. Do not edit.\n" + body)

@@ -11,20 +11,32 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
 | `generated/tab_*.tex` | The tables. |
 | `figures/*.pdf` | The figures. |
 
-## Status: fifth draft, with all results (2 Dec 2026)
+## Status: sixth draft, for the submission of 8 Dec 2026
 
 - **Not compiled yet.** No LaTeX engine was available where the draft was written. `check.py` verifies what can be
   verified without one: every command, citation, label and file used by `report.tex` exists, and braces and
-  environments are balanced. The page count is not known: the main text has about 2,650 words and 120 generated
-  numbers, two wide tables (one of twelve rows), one narrow table and two figures, which is close to four pages
-  with the references and may run over. Check the length at the first compilation. If it runs over, the first
-  candidates to shorten are the paragraphs "Tuning the second pass" and "The loss is not a guide" of Section 3 and
-  the paragraph on the larger model in Section 4, whose content is also in the appendix or in `experiments/`.
-- **All results are in.** The report covers twelve pretrained models: four d12 on FineWeb, six on the mixture with
-  math and code (four of them from the two runs of the final script), two d14. It reports the mixture against
-  FineWeb with the pretraining run as the unit, the second pass at half its learning rate (chosen on seven models,
-  then tested on the four models of the final script), the final script with its 24 checkpoints and its two runs,
-  and the document of CodeParrot that depends on the disk of the build. No number waits for a result any more.
+  environments are balanced. **The page count is not known.** The main text has about 2,680 words and 115 generated
+  numbers, two wide tables (twelve rows each), two narrow tables and one figure. A rough estimate from the size of
+  the columns says that this is more than four pages, so expect to cut at the first compilation.
+- **What to cut first if it runs over**, in this order. Each item is also in the appendix or in `experiments/`, so
+  nothing is lost:
+  1. Table 3 (compute): move it to Appendix B, next to the exploration table. The text of Section 5 keeps the
+     three shares (the submission, the lineage of a checkpoint, the whole script).
+  2. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
+  3. The paragraph "A larger model" of Section 4 (its rule and numbers are in Appendix D).
+  4. The paragraph "What did not help" of Section 3 (Table 1 and Appendix D hold the numbers).
+  5. Table 4 (the paired test): the table of Appendix A holds the same means; the text keeps the two gains.
+- **What changed since the fifth draft.** The submission is the package of the third run of the final script
+  (round 8, `experiments/F5_final_run3/`). Section 5 now tells the three runs: two with the first settings, the
+  answer template found in their answers, the paired test of the new settings on two pretrained models
+  (`experiments/F3_F4_round8/`), and the third run. The abstract, the introduction, the discussion, the compute
+  table, the data card and the list of rules follow. To make room, the figure of the SFT recipes moved to
+  Appendix A, and three paragraphs of Sections 2 to 4 were shortened; their numbers are in the appendix.
+- **All results are in.** The report covers fourteen pretrained models: four d12 on FineWeb, eight on the mixture
+  with math and code (six of them from the three runs of the final script), two d14. No number waits for a result.
+- **One thing is not in the repository:** the runs of the d12 that was pretrained on another machine to try the
+  SFT settings of round 8. Appendix B says so, and its exploration total leaves them out. If their result files
+  are added, count them in `experiments/LOG.md` and in `exploration()` of `make_assets.py`.
 - **The statements of the text that depend on the results are asserted in `make_assets.py`:** if a result file
   changes and breaks one, the script stops and the sentence has to be rewritten.
 - **To check:** the `wei2024magicoder` entry of `references.bib`, the only one that is not in the handout.
@@ -46,4 +58,5 @@ python report/check.py
 ```
 
 Numbers that are not in the result files (wall-clock times, counts of the data builds, rates read from a single
-error analysis) are typed in `report.tex`. Their sources are the READMEs of `experiments/`.
+error analysis) are typed in `report.tex`. Their sources are in comments next to them and in the READMEs of
+`experiments/`.
