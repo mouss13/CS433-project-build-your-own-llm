@@ -13,9 +13,9 @@
 | **Runner** | [`runs/experiment.sh`](runs/experiment.sh) |
 | **Report** | [`report/`](report/) (source, and the script that writes its numbers, tables and figures) |
 
-### New SFT recipe (this branch, not yet the submission)
+### New SFT data and second pass (this branch, not yet the submission)
 
-On this branch [`runs/experiment.sh`](runs/experiment.sh) runs a new SFT recipe; the submitted model above comes
+On this branch [`runs/experiment.sh`](runs/experiment.sh) trains with new SFT settings; the submitted model above comes
 from the previous one. Two changes:
 
 - **First pass:** MetaMathQA without its backward questions ("unknown variable x", a third of the rows), dropped by
@@ -25,7 +25,7 @@ from the previous one. Two changes:
   default and at half of it. More calculator examples raise arithmetic.
 
 On one local base model (one RTX 6000, same validation suite), the half-LR second pass scored **22.4** with the
-previous recipe and **30.5** with the new one (mean of 4 first passes; arithmetic 15% → 43%). The lineage of a
+previous settings and **30.5** with the new one (mean of 4 first passes; arithmetic 15% → 43%). The lineage of a
 checkpoint costs at most 37.1% of B. Its score on our pretrained models is not measured yet.
 
 ### Reproduce it
