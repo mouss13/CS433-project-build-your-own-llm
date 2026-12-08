@@ -550,6 +550,24 @@ num("CSftBaseShare", share(load_json("experiments/E2_cluster_baseline/d12_baseli
 num("CSftFirstShare", share(sft_first))
 c1_first = run("C1", "A10")["budget"]
 num("BigPreShare", share(c1_first["pretrain_flops"]))
+# Size against data after the first SFT pass, and what the budget leaves outside the lineage of a checkpoint.
+d12_first = run("E2", "A10")["budget"]
+base_sft = load_json("experiments/E2_cluster_baseline/d12_baseline.json")["budget"]["sft_flops"]
+assert abs(d12_first["sft_flops"] - sft_first) < 1e-6 * sft_first        # the first pass before round 8, on any d12
+size_gain, sft_gain = st.mean(group(BIG)) - proxies["B1"]["final"], first_mean["E2"] - base_run["final"]
+best_d12 = [BEST3[b] for b in list(WEB) + list(MIX)]
+num("BigPreRatio", f1(c1_first["pretrain_flops"] / pre))
+num("DtwelveShare", share(d12_first["total_flops"]))
+num("BigTotalShare", share(c1_first["total_flops"]))
+num("SizeGain", f1(size_gain))
+num("SftGain", f1(sft_gain))
+num("SftExtraShare", share(sft_first - base_sft))
+num("CRestShare", share(B - (pre + sft_new + sec16)))
+num("BestSpan", f1(max(best_d12) - min(best_d12)))
+# "size gains less than data", "more than any gain from size that we measured", "at no cost"
+assert size_gain < sft_gain / 3 and size_gain < max(best_d12) - min(best_d12)
+assert c1_first["total_flops"] > 10 * proxy_budget["total_flops"] and sft_first - base_sft < 0.03 * B
+assert all(abs(run(b, LIN[b][0][0])["budget"]["pretrain_flops"] - pre) < 1e-6 * pre for b in MIX)
 
 
 def exploration():

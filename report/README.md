@@ -11,23 +11,30 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
 | `generated/tab_*.tex` | The tables. |
 | `figures/*.pdf` | The figures. |
 
-## Status: sixth draft, for the submission of 8 Dec 2026
+## Status: seventh draft, for the submission of 8 Dec 2026
 
 - **Not compiled yet.** No LaTeX engine was available where the draft was written. `check.py` verifies what can be
   verified without one: every command, citation, label and file used by `report.tex` exists, and braces and
-  environments are balanced. **The page count is not known.** The main text has about 2,680 words and 115 generated
+  environments are balanced. **The page count is not known.** The main text has about 2,810 words and 131 generated
   numbers, two wide tables (twelve rows each), two narrow tables and one figure. A rough estimate from the size of
   the columns says that this is more than four pages, so expect to cut at the first compilation.
 - **What to cut first if it runs over**, in this order. Each item is also in the appendix or in `experiments/`, so
   nothing is lost:
   1. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
-  2. The paragraph "A larger model" of Section 4 (its rule and numbers are in Appendix D).
+  2. The first three sentences of the paragraph "A larger model" of Section 4 (the runs of the d14 and the rule
+     are in Appendix D). Keep its last two sentences, the comparison of size and data.
   3. The paragraph "What did not help" of Section 3, down to one sentence (Table 1 and Appendix D hold the
      numbers).
   4. Table 4 (the paired test): the table of Appendix A holds the same means; the text keeps the two gains.
   5. Last, Table 3 (compute) to Appendix B, next to the exploration table. The handout asks for the compute table
      in the report, so keep it in the main text if there is any other way; Section 5 already gives the three
      shares in words (the submission, the lineage of a checkpoint, the whole script).
+- **What changed since the sixth draft.** A teammate revised the fifth draft; what that revision added is merged
+  here, after a check against the result files: the comparison of size and data (abstract, introduction, end of
+  "A larger model"), the paragraph "The rest of the budget" of Section 5, two more untested settings in the
+  limits, and `adjustbox` around the four tables of the main text, so that none is wider than its column. Its
+  rewording of the other sentences is not merged: that revision starts from the submission of 2 Dec, and it is
+  200 words longer.
 - **What changed since the fifth draft.** The submission is the package of the third run of the final script
   (round 8, `experiments/F5_final_run3/`). Section 5 now tells the three runs: two with the first settings, the
   answer template found in their answers, the paired test of the new settings on two pretrained models

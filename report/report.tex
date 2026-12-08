@@ -13,9 +13,11 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{adjustbox}
 \usepackage{longtable}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\hypersetup{pdftitle={Post-Training Data Before Scale: A Math and Code Language Model under a Compute Budget}}
 
 \input{generated/numbers}
 \newcommand{\pymath}{\texttt{python\_math}}
@@ -34,9 +36,11 @@
 \begin{abstract}
 We train a language model from scratch for arithmetic, word problems and short Python programs under a budget of
 $3\times10^{18}$ training FLOPs. On one pretrained model, changing only the fine-tuning data raises the validation
-score from \BaseScore{} to \EtwoFirstMean{} on average over five runs. Math pages and Python code in the pretraining
-data add two points: each of \MixRuns{} pretraining runs on that mixture scores above each of four runs on web
-text. A second fine-tuning pass that brings back calculator calls adds \EtwoGain{} points on the model we tuned
+score from \BaseScore{} to \EtwoFirstMean{} on average over five runs, for \SftExtraShare{} more of the budget.
+Math pages and Python code in the pretraining data add two points at no cost: each of \MixRuns{} pretraining runs
+on that mixture scores above each of four runs on web text. A larger model, at \BigPreRatio{} times the
+pretraining compute, gains less. A second fine-tuning pass that brings back calculator calls adds \EtwoGain{}
+points on the model we tuned
 it on and lowers the mean score on \DefaultDownRuns{} of \AllRuns{} pretrained models; at half its learning rate
 it raises the mean on all \HalfRuns{} models that have it. One kind of question in one data source taught the
 model an answer template: without these rows, and with more word problems in the second pass, two models gain
@@ -61,6 +65,8 @@ models with three recipes. Our findings are:
   catalog and no general chat (Section~\ref{sec:sft}).
   \item \textbf{Math and code in pretraining add two points:} \MixFirst{} on \MixRuns{} runs with math pages and
   Python code, against \WebFirst{} on four runs on web text alone (Section~\ref{sec:pretraining}).
+  \item \textbf{Size gains less than data:} on web text, a d8 at \ProxyShare{} of $B$, the d12 at \DtwelveShare{}
+  and a d14 at \BigTotalShare{} score \ProxyWeb, \WebFirst{} and \BigFirst{} after the same SFT.
   \item \textbf{The pretraining run is the unit to repeat.} A second SFT pass of 21 steps restores calculator use
   and adds \EtwoGain{} points on the model we tuned it on. On three other runs of the same pretraining command it
   lowers the score by \RerunDrop{} points.
@@ -68,8 +74,7 @@ models with three recipes. Our findings are:
   question taught the model for bare arithmetic. Without these rows two models gain \PairGainAbs{} points
   (Section~\ref{sec:final}).
   \item \textbf{The final script selects on its own models:} it pretrains twice, trains 24 checkpoints and
-  packages the best one, for \CPipelineShare{} of $B$ in all. It also checks its data build, which on one of our
-  disks writes one wrong document (Section~\ref{sec:discussion}).
+  packages the best one, for \CPipelineShare{} of $B$ in all (Section~\ref{sec:final}).
 \end{itemize}
 
 \textbf{Related work.} Scaling laws split compute between model size and
@@ -126,7 +131,9 @@ Table~\ref{tab:sft} gives the main variants, and Appendix~\ref{app:log} lists al
   rows are single runs. $^\dagger$Measured on a second run of the baseline SFT.}
   \label{tab:sft}
   \small
+  \begin{adjustbox}{max width=\textwidth}
   \input{generated/tab_sft}
+  \end{adjustbox}
 \end{table*}
 
 \textbf{What the baseline gets wrong.} General chat makes up 75.5\% of the tokens of the baseline SFT. After it,
@@ -177,7 +184,9 @@ runs (Table~\ref{tab:bases}).
   runs of the final script pretrained the models F.}
   \label{tab:bases}
   \small
+  \begin{adjustbox}{max width=\textwidth}
   \input{generated/tab_bases}
+  \end{adjustbox}
 \end{table*}
 
 \textbf{The same pretraining, run again.} Two rehearsals of our final script pretrained the d12 of the baseline on
@@ -198,7 +207,10 @@ against \WebFirstAllPy\%) and more MBPP (\MixFirstAllMbpp\% against \WebFirstAll
 \textbf{A larger model.} A d14 (164M matrix parameters) on FineWeb costs \BigPreShare{} of $B$, so the budget
 holds one such run or two of the d12. Its two runs score \BigFirst{} after the first pass, above the four d12 on
 FineWeb and below the mean of the mixture. By a rule set before the second runs, which asked a point more of one
-d14 than of the better of two d12, the final script keeps the d12 on the mixture (Appendix~\ref{app:stats}).
+d14 than of the better of two d12, the final script keeps the d12 on the mixture (Appendix~\ref{app:stats}). From
+the d8 at \ProxyShare{} of $B$ to the d14 at \BigTotalShare, the score on web text rises by \SizeGain{} points; the
+SFT data adds \SftGain{} for \SftExtraShare{} of $B$ and the mixture \MixWebDiff{} at no cost. The d14 saw web text
+only, so how size and the mixture combine is untested.
 
 \begin{figure}[t]
   \centering
@@ -232,12 +244,20 @@ the kinds of checkpoint is made on what the run has pretrained. We ran it three 
 the two passes of Section~\ref{sec:pretraining}, then once with the settings found below, with which it trains
 \CPipelineShare{} of $B$, and the lineage of one checkpoint at most \CTotalFullShare{} (Table~\ref{tab:compute}).
 
+\textbf{The rest of the budget.} The budget bounds only the lineage of the submitted checkpoint, which leaves
+\CRestShare{} of $B$. It could buy a larger model, which gained less than the mixture
+(Section~\ref{sec:pretraining}), or more pretraining runs to select from. The best checkpoints of the
+\DtwelveRuns{} d12 of Table~\ref{tab:bases} span \BestSpan{} points, more than any gain from size that we
+measured, so the script pretrains twice, and we keep everything it trains within $B$.
+
 \begin{table}[t]
   \centering
   \caption{Compute of a checkpoint of the final script, in its last version, and of the whole script.}
   \label{tab:compute}
   \small
+  \begin{adjustbox}{max width=\columnwidth}
   \input{generated/tab_compute}
+  \end{adjustbox}
 \end{table}
 
 \textbf{Two runs with the first settings.} By a rule written before the first run, the package of one run on an
@@ -273,7 +293,9 @@ does not separate 4, 12 and 16 passes.
   test within models, Appendix~\ref{app:stats}).}
   \label{tab:round8}
   \small
+  \begin{adjustbox}{max width=\columnwidth}
   \input{generated/tab_round8}
+  \end{adjustbox}
 \end{table}
 
 \textbf{The third run.} The new script ran once from scratch and met the three conditions. It packaged a
@@ -302,9 +324,9 @@ old buffer: the document is wrong in every build on our scratch disk (blocks of 
 affected, but the fingerprint of the source changes. Our script now checks every fingerprint against a record
 and rebuilds a source that differs on the local disk.
 
-\textbf{Trade-offs and limits.} Arithmetic pulls against GSM8K and \pymath{} in every second pass. The submission
-uses \SubShare{} of $B$; the script spends the rest on a second pretraining run and on checkpoints that are not
-submitted, which buys a choice made on the run's own models. A longer pretraining of one d12 is untested. The
+\textbf{Trade-offs and limits.} Arithmetic pulls against GSM8K and \pymath{} in every second pass. A longer
+pretraining of one d12 is untested, as are the learning rate of the first SFT pass and other proportions of the
+pretraining mixture at this size. The
 rule that adopted the mixture was written after its first run, and the last SFT settings were compared with the
 earlier ones on two pretrained models only. We evaluated \NumRuns{} runs on the same 638 problems and chose
 settings on them, so the validation scores of selected checkpoints are optimistic.
