@@ -13,6 +13,21 @@
 | **Runner** | [`runs/experiment.sh`](runs/experiment.sh) |
 | **Report** | [`report/`](report/) (source, and the script that writes its numbers, tables and figures) |
 
+### New SFT recipe (this branch, not yet the submission)
+
+On this branch [`runs/experiment.sh`](runs/experiment.sh) runs a new SFT recipe; the submitted model above comes
+from the previous one. Two changes:
+
+- **First pass:** MetaMathQA without its backward questions ("unknown variable x", a third of the rows), dropped by
+  the selection filter [`my_filters.py`](my_filters.py) (`metamath_forward`, C_data = 0). Their answer template
+  ("we need to determine the value of x") was copied on most arithmetic questions.
+- **Second pass:** 12 and 16 passes over GSM8K at half the learning rate (`g12`, `g16`) instead of 4 at the
+  default and at half of it. More calculator examples raise arithmetic.
+
+On one local base model (one RTX 6000, same validation suite), the half-LR second pass scored **22.4** with the
+previous recipe and **30.5** with the new one (mean of 4 first passes; arithmetic 15% → 43%). The lineage of a
+checkpoint costs at most 37.1% of B. Its score on our pretrained models is not measured yet.
+
 ### Reproduce it
 
 ```bash
@@ -61,7 +76,8 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
 - **The runner rebuilt the model from scratch**, at full scale, twice.
 - **No fixed file of §7 is changed.** Apart from this section of the README, the repository only adds files to
   the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, two scripts (`scripts/check_data.py`,
-  `scripts/select_checkpoint.py`), our runners in `runs/` and our configs in `configs/`.
+  `scripts/select_checkpoint.py`), our runners in `runs/`, our configs in `configs/` and, on this branch, the
+  selection filter `my_filters.py`.
 
 ---
 
