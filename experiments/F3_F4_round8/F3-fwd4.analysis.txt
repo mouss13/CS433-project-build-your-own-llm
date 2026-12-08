@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:09:10,548 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:09:10,549 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b1_fwd4 with step 174
+2026-12-08 12:09:10,948 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b1_fwd4.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 12.5% | calculator 22.5% (correct when used 48.9%) | '####' 86.0% | no answer 0.0% | copied from question 20.5% | hit 512 tokens 2.5% | looping 5.0% | mean 93 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1883
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 90 by 37.\n90 * 37 = 2769\nSo, 90 times 37 is equal to 2769.\nTo find 2769, we can divide 2769 by 37.\n2769 / 37 = 23\nTherefore, 90 times 37 is equal to 23 * 37 = 1883.\nSo, 90 times 37 is equal to 1883.\n#### 1883\nThe answer is: 1883'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 40
+      Q: 'What is 126 plus 390?'
+      A: 'The sum of the numbers is 126 + 390 = 446.\nTo find the value of 390, we subtract 446 from 446: 446 - 446 = 40.\nTherefore, 126 plus 390 is 40.\n#### 40\nThe answer is: 40'
+gsm8k_easy: n=147 | correct 26.5% | calculator 4.8% (correct when used 14.3%) | '####' 97.3% | no answer 0.0% | copied from question 12.9% | hit 512 tokens 2.7% | looping 2.7% | mean 120 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 9
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $2.40.\nEach bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $2.40.\nDavid has $12.48, so he has $12.48 - $2.40 = $9 left after paying for the bolts.\n#### 9\nThe answer is: 9'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 260
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account initially held $200, and she received no other money into it this week, so her bank account now holds $200 + $420 = $620.\nHer weekly wage should be $300, so her bank account withheld $620 - $300 = $260.\nTherefore, there were $260 withheld from Sally's wage.\n#### 260\nThe answer is: 260"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 85.7% | defines the required function 96.7% | mean 197 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    return re.sub(r'\\b\\w+\\b', '', string)"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) for el in pair]\n    return result'
+python_math: n=200 | correct 47.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 299 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity - cherry_total\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    raspberry_taken = 18\n    \n    raspberry_taken_now = initial_raspberry - raspberry_taken\n    \n    result = raspberry_taken_now\n\n    return result'

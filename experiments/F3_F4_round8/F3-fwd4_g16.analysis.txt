@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:08:15,112 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:08:15,114 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b1_fwd4_g16 with step 51
+2026-12-08 12:08:15,516 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b1_fwd4_g16.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 38.5% | calculator 85.5% (correct when used 43.9%) | '####' 86.5% | no answer 0.0% | copied from question 22.0% | hit 512 tokens 1.5% | looping 1.5% | mean 58 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 931
+      Q: 'What is 298 minus 787?'
+      A: 'So first - 298 = 787 - 787\nThen - 931 = 931\n#### 931'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 396
+      Q: 'What is 709 minus 312?'
+      A: 'First subtract the number of students in the second subtractor from the number in the first subtractor: 709 - 312 = <|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397 students\nThen multiply that number by -1 to find the number of students in the third subtractor: 397 * -1 = <|python_start|>397-1<|python_end|><|output_start|>396<|output_end|>396 students\n#### 396'
+gsm8k_easy: n=147 | correct 18.4% | calculator 92.5% (correct when used 19.9%) | '####' 98.6% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 1.4% | looping 2.0% | mean 106 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 16
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 16 * 0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe total cost of the bolts is 12.48 - 0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0.\nDavid has 12.48 - 16 = $<|python_start|>12.48-16<|python_end|><|output_start|>-3.5199999999999996<|output_end|>-3.519974997499747 left after buying 16 bolts.\n#### 16'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 66
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his tank and added 3, 4, and 17 fish, for a total of 7+3+4+17 = <|python_start|>7+3+4+17<|python_end|><|output_start|>31<|output_end|>31 fish\nIn total he had 31 fish+1 orange fish+1 white fish = <|python_start|>31+1+1<|python_end|><|output_start|>33<|output_end|>33 fish\nHe decided to get twice as many orange fish as white fish, so he bought 2*33 = <|python_start|>2*33<|python_end|><|output_start|>66<|output_end|>66 white fish\n#### 66'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 85.7% | defines the required function 96.7% | mean 140 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.sub('[a-z0-9]', '', text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(lists1,nested_lists):\n    result = []\n    for i in range(0, nested_lists.count(lists1[i])):\n        result.append(lists1[i])\n    return result'
+python_math: n=200 | correct 53.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    Bonnie_raspberry = initial_raspberry - 18\n    \n    result = Bonnie_raspberry\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n   .If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberry = 14\n    num_john = num_strawberry / num_friends\n    result = num_john\n\n    return result'

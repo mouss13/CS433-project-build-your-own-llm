@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 14:19:37,077 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 14:19:37,079 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final4/chatsft_checkpoints/d12_final_b1_sft2_g12 with step 41
+2026-12-08 14:19:37,550 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final4/b1_sft2_g12.raw_math.jsonl; same verdict as the official run on 333/347) ===
+arithmetic: n=200 | correct 37.0% | calculator 82.0% (correct when used 45.1%) | '####' 98.0% | no answer 0.0% | copied from question 14.5% | hit 512 tokens 3.0% | looping 4.0% | mean 71 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 2170
+      Q: 'What is 298 minus 787?'
+      A: 'The -298 is <|python_start|>-298-787<|python_end|><|output_start|>-1085<|output_end|>-1085.\nThus, it is 1085 x 2 = <|python_start|>1085*2<|python_end|><|output_start|>2170<|output_end|>2170.\n#### 2170'
+  --- wrong [arithmetic/3da-984] expected 746 | extracted 409
+      Q: 'What is 409 plus 337?'
+      A: 'First, we add the number of known numbers and the number of unknown numbers: 409 + 337 = <|python_start|>409+337<|python_end|><|output_start|>746<|output_end|>746.\nThen, we add the number of known numbers and unknown numbers: 746 + Y = 746 + 409.\nWe then multiply the two numbers together: 746 + Y * 409 = 746 + 337.\nWe subtract 746 from 746: 746 - 337 = <|python_start|>746-337<|python_end|><|output_start|>409<|output_end|>409.\n#### 409'
+gsm8k_easy: n=147 | correct 15.6% | calculator 96.6% (correct when used 15.5%) | '####' 100.0% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 0.7% | looping 0.7% | mean 103 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 4800000
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of each bolt is $0.03, so 16 bolts cost 16*$0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nDavid paid for 16 bolts, so he used $0.48*16 = $<|python_start|>16*0.48<|python_end|><|output_start|>7.68<|output_end|>7.68\nDavid has $12.48 - $7.68 = $<|python_start|>12.48-7.68<|python_end|><|output_start|>4.800000000000001<|output_end|>4.800000000000001\n#### 4,800,000 in dollars\n### 4,800,000 is 4,536,000\n### 4,536,000'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 420
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received no other money into her bank account, so her current wage is $300.\nThis week, Sally has received a wage of $200.\nThe total wage for the week is $300 + $200 = $<|python_start|>300+200<|python_end|><|output_start|>500<|output_end|>500.\nThis week, Sally received a wage of $420.\nThe total wage for the week is $420 + $500 = $<|python_start|>420+500<|python_end|><|output_start|>920<|output_end|>920.\nThe amount withheld from her wage is $920 - $500 = $<|python_start|>920-500<|python_end|><|output_start|>420<|output_end|>420.\n#### 420'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 84.6% | defines the required function 96.7% | mean 158 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n   '''\n                        return ''.join([char for char in string if not char.isalnum()])\n   '''\n   alphanumeric_char = ''.join([char for char in string if not char.isalnum()])\n   return alphanumeric_char"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1, leftrange, rigthrange):\n    result = [i for i in list1 if (min(i)>=leftrange and max(i)<=rigthrange)]\n    return result'
+python_math: n=200 | correct 50.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    flower = 292\n    erica_clasped = 40\n    \n    result = erica_clasped\n\n    return result'

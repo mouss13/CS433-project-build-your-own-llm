@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:04:48,062 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:04:48,063 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b1_fwd2_g4 with step 21
+2026-12-08 12:04:48,475 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b1_fwd2_g4.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 49.0% | calculator 80.0% (correct when used 58.8%) | '####' 88.5% | no answer 0.0% | copied from question 12.5% | hit 512 tokens 1.5% | looping 2.5% | mean 56 tokens
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 132
+      Q: 'What is 709 minus 312?'
+      A: '709-312=<|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397 days\n709-312=<|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397 hours\n397/3=<|python_start|>397/3<|python_end|><|output_start|>132.33333333333334<|output_end|>132\n#### 132'
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 6750
+      Q: 'What is 30 times 15?'
+      A: 'The number is 30 times greater than 15 by 15, so 30*15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450\nThe number is 450*15=<|python_start|>450*15<|python_end|><|output_start|>6750<|output_end|>6750\n#### 6750'
+gsm8k_easy: n=147 | correct 19.0% | calculator 82.3% (correct when used 19.8%) | '####' 100.0% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 0.0% | looping 0.7% | mean 106 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 16 × $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe total cost of the bolts is $0.48 + $0.48 = $<|python_start|>0.48+0.48<|python_end|><|output_start|>0.96<|output_end|>0.96.\nDavid has $12.48 − $0.96 = $<|python_start|>12.48-0.96<|python_end|><|output_start|>11.52<|output_end|>11.52 left.\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's weekly wage is $300, and her current wage is $200, then her weekly wage is $300-$200 = $<|python_start|>300-200<|python_end|><|output_start|>100<|output_end|>100\nThe weekly wage is $100 multiply by the number of weeks in a month to find her weekly wage, which is $100*4 = $<|python_start|>100*4<|python_end|><|output_start|>400<|output_end|>400\nIf she received $400 from her bank account this week, then there were $400-$100 = $<|python_start|>400-100<|python_end|><|output_start|>300<|output_end|>300 withheld from her wage.\n#### 300"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 75.8% | defines the required function 97.8% | mean 181 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = re.sub('[a-zA-z0-9]', '', string)\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        l = [i]\n        for j in list2:\n            if l != list1:\n                result.append(list1[i])\n            else:\n                result.append(list2[i])\n    return result'
+python_math: n=200 | correct 54.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 304 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity - cherry_total\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_taken = 34\n    pen_initial = 41\n    pen_initial = pen_initial - pen_taken\n    result = pen_initial\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 14:22:40,580 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 14:22:40,582 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final4/chatsft_checkpoints/d12_final_b1_sft4_g16 with step 51
+2026-12-08 14:22:41,026 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final4/b1_sft4_g16.raw_math.jsonl; same verdict as the official run on 340/347) ===
+arithmetic: n=200 | correct 37.0% | calculator 88.5% (correct when used 41.8%) | '####' 97.0% | no answer 0.0% | copied from question 11.0% | hit 512 tokens 1.0% | looping 1.5% | mean 58 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: '90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThus, 3330 divided by 37 is <|python_start|>3330/37<|python_end|><|output_start|>90.0<|output_end|>90.0.\n#### 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'First, we add the number of additional students, 126, to the number of students, 390, to find the total number of students.\nThen, we add the number of students from the two additional students, 390, to the number of students, 126, to find the total number of students.\nFinally, we add the number of students from the two additional students, 126, to the number of students, 390, to find the total number of students.\n#### 390\nThe answer is: 390'
+gsm8k_easy: n=147 | correct 17.7% | calculator 99.3% (correct when used 17.8%) | '####' 99.3% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 0.7% | looping 1.4% | mean 104 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 4
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of each bolt is $0.03 x 16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48.\nSo the total cost for all the bolts is $0.48 x 16 = $<|python_start|>0.48*16<|python_end|><|output_start|>7.68<|output_end|>7.68.\nDavid has $12.48 - $7.68 = $<|python_start|>12-7.68<|python_end|><|output_start|>4.32<|output_end|>4.32 left after paying for the bolts.\n#### 4'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 9680
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally has received a wage of $300 per week.\nSince her bank account held $200 at the start of the week, she has 52 weeks in a year.\nThe bank account holds $200 x 52 = $<|python_start|>200*52<|python_end|><|output_start|>10400<|output_end|>10400.\nIf Sally received a wage of $300 per week, after receiving the wage plus the amount she wagered this week, she was left with $10400 - $300 = $<|python_start|>10400-300<|python_end|><|output_start|>10100<|output_end|>10100.\nThis means that Sally's wage is $300 + $10100 = $<|python_start|>300+10100<|python_end|><|output_start|>10400<|output_end|>10400.\nHence, 10100 - 420 = $<|python_start|>10100-420<|python_end|><|output_start|>9680<|output_end|>9680 wa"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 193 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n    import re\n    return (re.sub(r'\\s+', '',text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        result.append(i)\n    for i in list2:\n        result.append(i)\n    return result'
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 0\n    \n    initial_raspberry = initial_raspberry + 18\n    \n    result = initial_raspberry\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    initial_flowers = 292\n    \n    final_flowers = 40 + 40\n    \n    result = final_flowers\n\n    return result'

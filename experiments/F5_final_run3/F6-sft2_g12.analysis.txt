@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 14:24:59,759 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 14:24:59,761 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final4/chatsft_checkpoints/d12_final_b2_sft2_g12 with step 41
+2026-12-08 14:25:00,174 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final4/b2_sft2_g12.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 28.0% | calculator 90.5% (correct when used 30.9%) | '####' 97.5% | no answer 0.5% | copied from question 12.0% | hit 512 tokens 2.5% | looping 5.5% | mean 87 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: "Let's say the number of times 90 is 90*37= <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330\nThe number of times 37 is 3330*(1/90)=<|python_start|>3330*(1/90)<|python_end|><|output_start|>37.0<|output_end|>37.0\nThat means 37 is 37*”#### 37"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'First find the sum of the numbers: 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nThen add the number to find the sum: 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642\n#### 642'
+gsm8k_easy: n=147 | correct 17.0% | calculator 98.0% (correct when used 17.4%) | '####' 99.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.7% | looping 0.7% | mean 102 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 10
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bolts cost $0.03 each and David has $12.48 - $0.03 = $<|python_start|>12.3-0.03<|python_end|><|output_start|>12.270000000000001<|output_end|>1,152,000,000\nThe left over is $1,152,000,000 - $12.2700000000001,152,000,000 = $<|python_start|>12.27000000000010avgained\n#### 10'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 20
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Before his sales assistant got him there, Bob had 7 fish in the pond, and he added 3 to the tank, for a total of 7+3=<|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 fish.\nThis means that there were 10 fish in the pond after adding them to the tank, and he bought 2 * 10 = <|python_start|>10*2<|python_end|><|output_start|>20<|output_end|>20 white fish.\n#### 20'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 87.9% | defines the required function 97.8% | mean 162 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = []\n    for i in list1: \n        result.append(i)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    """\n    If n == 0, 123 is the first digit of the number.\n    \n    If n == 1, 123 is the first digit of the number.\n    \n    If n == 2, 123 is the first digit of the number.\n    \n    If n == 3, 123 is the first digit of the number.\n    \n    If n == 4, 123 is the first digit of the number.\n    \n    If n == 5, 123 is the first digit of the number.\n    \n    If n == 6, 123 is the first digit of the number.\n    \n    If n == 7, 123 is the first digit of the number.\n    \n    If n == 8, 123 is the first digit of the number.\n    \n    If n == 9, 123 is the first digit of the num'
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_cherry = 65\n    \n    result = cherry_cherry - cherry_cherry\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_amount = 0\n    initial_amount = 80\n    \n    amount_taken = 18\n    \n    amount_taken = amount_taken + 18\n    \n    amount_taken = amount_taken + amount_taken\n    \n    result = amount_taken\n\n    return result'

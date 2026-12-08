@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:04:18,470 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:04:18,471 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b1_fwd2_g16 with step 51
+2026-12-08 12:04:18,882 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b1_fwd2_g16.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 42.0% | calculator 85.0% (correct when used 48.2%) | '####' 85.0% | no answer 0.0% | copied from question 13.5% | hit 512 tokens 1.5% | looping 2.0% | mean 55 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 65406
+      Q: 'What is 126 plus 390?'
+      A: '126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\n516 x 126 = <|python_start|>516*126<|python_end|><|output_start|>65016<|output_end|>65016\n 65016 + 390 = <|python_start|>65016+390<|python_end|><|output_start|>65406<|output_end|>65406\n#### 65406'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298 -787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+gsm8k_easy: n=147 | correct 21.8% | calculator 96.6% (correct when used 21.8%) | '####' 98.6% | no answer 0.0% | copied from question 6.1% | hit 512 tokens 1.4% | looping 1.4% | mean 102 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 0.48000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 16 * 0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nSo the total cost of the hardware is 12.48 - 0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0.\nTherefore, David has 12.48 - 12.0 = $<|python_start|>12.48-12.0<|python_end|><|output_start|>0.4800000000000004<|output_end|>0.4800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 30
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'If Bob had twice as many orange fish as white fish, then he had 2*3 = <|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 orange fish.\nIn total, Bob bought 7+6 = <|python_start|>7+6<|python_end|><|output_start|>13<|output_end|>13 orange fish.\nWhen he added them to his pond, he found that he had 13+2 = <|python_start|>13+2<|python_end|><|output_start|>15<|output_end|>15 white fish.\nTherefore, Bob bought 15*2 = <|python_start|>15*2<|python_end|><|output_start|>30<|output_end|>30 white fish.\n#### 30'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 89.0% | defines the required function 98.9% | mean 169 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.sub('[a-z0-9]', '',text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(lists, nested_lists):\n    result = []\n    for i in range(0, nested_lists.count(lists[i])):\n        result.append(lists[i])\n    return result'
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 301 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    Bonnie_raspberry = initial_raspberry - 18\n    \n    result = Bonnie_raspberry\n\n    return result'

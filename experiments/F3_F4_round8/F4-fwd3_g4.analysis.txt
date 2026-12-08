@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:15:59,757 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:15:59,759 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b2_fwd3_g4 with step 21
+2026-12-08 12:16:00,182 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b2_fwd3_g4.raw_math.jsonl; same verdict as the official run on 333/347) ===
+arithmetic: n=200 | correct 31.5% | calculator 64.5% (correct when used 46.5%) | '####' 91.5% | no answer 0.0% | copied from question 20.5% | hit 512 tokens 3.0% | looping 4.0% | mean 78 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1467
+      Q: 'What is 298 minus 787?'
+      A: 'First find the difference between the number of days and the number of hours: 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489 hours\nThen divide that number by the number of hours to find the number of days: 2,878 / 489 = <|python_start|>2*489<|python_end|><|output_start|>978<|output_end|>978 days\nThen subtract the number of days of hours from the number of days to find the number of hours: 978 - 489 = <|python_start|>978-489<|python_end|><|output_start|>489<|output_end|>489 hours\nThen add the number of hours to the number of days to find the total number of hours: 489 + 978 = <|python_start|>489+978<|python_end|><|output_start|>1467<|output_end|>1467 h'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 73
+      Q: 'What is 5 plus 34?'
+      A: 'The addition of 5 is <|python_start|>5+34<|python_end|><|output_start|>39<|output_end|>39.\nThe sum of the 39 is 39+34 = <|python_start|>39+34<|python_end|><|output_start|>73<|output_end|>73.\n#### 73'
+gsm8k_easy: n=147 | correct 23.1% | calculator 87.1% (correct when used 22.7%) | '####' 98.6% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 1.4% | looping 2.0% | mean 116 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 0
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally has received $420 / $300 = $<|python_start|>420/300<|python_end|><|output_start|>1.4<|output_end|>1.4 per week.\nTherefore, Sally's wage is $300 - $1.4 = $<|python_start|>300-1.4<|python_end|><|output_start|>298.6<|output_end|>298.6 per week.\nSince Sally has $298.6 / $300 = <|python_start|>298.6/300<|python_end|><|output_start|>0.9953333333333334<|output_end|>0.995333333333333 net0.995333333333333 worth of money were withheld.\n#### 0"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 28
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet shop, Bob had 3 orange fish + 4 white fish = <|python_start|>3+4<|python_end|><|output_start|>7<|output_end|>7 fish.\nAfter adding the orange fish, he now has a total of 7 fish + 3 orange fish + 4 white fish = <|python_start|>7+3+4<|python_end|><|output_start|>14<|output_end|>14 fish.\nAs he added twice as many orange fish, he bought 14 fish * 2 = <|python_start|>14*2<|python_end|><|output_start|>28<|output_end|>28 orange fish.\n#### 28'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 79.1% | defines the required function 97.8% | mean 180 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n string = re.sub('[\\W_]+', '', string)', string\n return string\r"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n   result = []\n   for i in list1:\n     result.append(i)\n   return result'
+python_math: n=200 | correct 57.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 286 chars
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower = 292\n    Erica = 40\n    \n    result = Flower + Erica\n\n    return result'
+  --- wrong [python_math/xi54vw21RJi9o7CU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMary had 84 Biscuit. Dwayne took 26 from him. Now How many Biscuit Mary have left over?'
+      program: 'def solution() -> int:\n    """\n    Mary had 84 Biscuit.\n    Dwayne took 26 from him.\n    Now How many Biscuit Mary have left over?\n    """\n    Biscuit = 84\n    Dwayne = 26\n    \n    Biscuit -= Biscuit\n    \n    result = Biscuit\n\n    return result'

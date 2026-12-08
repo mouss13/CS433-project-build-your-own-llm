@@ -1,0 +1,533 @@
+{
+ "what": "Arithmetic answers (200 per checkpoint) in the full completions that analysis/error_analysis.py regenerates on one GPU: how many open with \"To solve this problem\", contain \"we need to determine the value of\", or call the calculator. F3 and F4: sft<i>, sft<i>_calc and sft<i>_lr04 are the checkpoints of the second final run, the others those of the paired test of round 8. F5 and F6: the final run of round 8.",
+ "counts": {
+  "F3-fwd1": {
+   "calculator_call": 54,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd1_g12": {
+   "calculator_call": 167,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd1_g16": {
+   "calculator_call": 175,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd1_g4": {
+   "calculator_call": 152,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd2": {
+   "calculator_call": 73,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd2_g12": {
+   "calculator_call": 155,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd2_g16": {
+   "calculator_call": 170,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd2_g4": {
+   "calculator_call": 160,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd3": {
+   "calculator_call": 53,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd3_g12": {
+   "calculator_call": 153,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd3_g16": {
+   "calculator_call": 169,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd3_g4": {
+   "calculator_call": 150,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd4": {
+   "calculator_call": 45,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd4_g12": {
+   "calculator_call": 165,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd4_g16": {
+   "calculator_call": 171,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-fwd4_g4": {
+   "calculator_call": 129,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F3-sft1": {
+   "calculator_call": 0,
+   "contains_determine_the_value_of": 155,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 200
+  },
+  "F3-sft1_calc": {
+   "calculator_call": 174,
+   "contains_determine_the_value_of": 13,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 13
+  },
+  "F3-sft1_g12": {
+   "calculator_call": 113,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 60
+  },
+  "F3-sft1_lr04": {
+   "calculator_call": 116,
+   "contains_determine_the_value_of": 12,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 173
+  },
+  "F3-sft2": {
+   "calculator_call": 1,
+   "contains_determine_the_value_of": 172,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 197
+  },
+  "F3-sft2_calc": {
+   "calculator_call": 182,
+   "contains_determine_the_value_of": 4,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 4
+  },
+  "F3-sft2_g12": {
+   "calculator_call": 99,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 54
+  },
+  "F3-sft2_lr04": {
+   "calculator_call": 87,
+   "contains_determine_the_value_of": 3,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 151
+  },
+  "F3-sft3": {
+   "calculator_call": 1,
+   "contains_determine_the_value_of": 137,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 193
+  },
+  "F3-sft3_calc": {
+   "calculator_call": 172,
+   "contains_determine_the_value_of": 30,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 30
+  },
+  "F3-sft3_g12": {
+   "calculator_call": 100,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 66
+  },
+  "F3-sft3_lr04": {
+   "calculator_call": 81,
+   "contains_determine_the_value_of": 51,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 160
+  },
+  "F3-sft4": {
+   "calculator_call": 0,
+   "contains_determine_the_value_of": 136,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 197
+  },
+  "F3-sft4_calc": {
+   "calculator_call": 182,
+   "contains_determine_the_value_of": 3,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 3
+  },
+  "F3-sft4_g12": {
+   "calculator_call": 118,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 46
+  },
+  "F3-sft4_lr04": {
+   "calculator_call": 111,
+   "contains_determine_the_value_of": 16,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 126
+  },
+  "F4-fwd1": {
+   "calculator_call": 37,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd1_g12": {
+   "calculator_call": 162,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd1_g16": {
+   "calculator_call": 183,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd1_g4": {
+   "calculator_call": 133,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd2": {
+   "calculator_call": 26,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd2_g12": {
+   "calculator_call": 172,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 2
+  },
+  "F4-fwd2_g16": {
+   "calculator_call": 175,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd2_g4": {
+   "calculator_call": 137,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd3": {
+   "calculator_call": 11,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd3_g12": {
+   "calculator_call": 168,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd3_g16": {
+   "calculator_call": 176,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd3_g4": {
+   "calculator_call": 129,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd4": {
+   "calculator_call": 16,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F4-fwd4_g12": {
+   "calculator_call": 167,
+   "contains_determine_the_value_of": 1,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd4_g16": {
+   "calculator_call": 168,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-fwd4_g4": {
+   "calculator_call": 120,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 1
+  },
+  "F4-sft1": {
+   "calculator_call": 1,
+   "contains_determine_the_value_of": 189,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 189
+  },
+  "F4-sft1_calc": {
+   "calculator_call": 120,
+   "contains_determine_the_value_of": 9,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 49
+  },
+  "F4-sft1_g12": {
+   "calculator_call": 124,
+   "contains_determine_the_value_of": 1,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 17
+  },
+  "F4-sft1_lr04": {
+   "calculator_call": 107,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 73
+  },
+  "F4-sft2": {
+   "calculator_call": 4,
+   "contains_determine_the_value_of": 184,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 184
+  },
+  "F4-sft2_calc": {
+   "calculator_call": 145,
+   "contains_determine_the_value_of": 22,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 27
+  },
+  "F4-sft2_g12": {
+   "calculator_call": 79,
+   "contains_determine_the_value_of": 6,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 28
+  },
+  "F4-sft2_lr04": {
+   "calculator_call": 74,
+   "contains_determine_the_value_of": 4,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 45
+  },
+  "F4-sft3": {
+   "calculator_call": 1,
+   "contains_determine_the_value_of": 169,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 186
+  },
+  "F4-sft3_calc": {
+   "calculator_call": 115,
+   "contains_determine_the_value_of": 43,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 60
+  },
+  "F4-sft3_g12": {
+   "calculator_call": 125,
+   "contains_determine_the_value_of": 4,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 31
+  },
+  "F4-sft3_lr04": {
+   "calculator_call": 83,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 7
+  },
+  "F4-sft4": {
+   "calculator_call": 2,
+   "contains_determine_the_value_of": 190,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 190
+  },
+  "F4-sft4_calc": {
+   "calculator_call": 140,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 50
+  },
+  "F4-sft4_g12": {
+   "calculator_call": 122,
+   "contains_determine_the_value_of": 1,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 33
+  },
+  "F4-sft4_lr04": {
+   "calculator_call": 80,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 16
+  },
+  "F5-sft1": {
+   "calculator_call": 32,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 4
+  },
+  "F5-sft1_g12": {
+   "calculator_call": 155,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft1_g16": {
+   "calculator_call": 163,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft2": {
+   "calculator_call": 68,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft2_g12": {
+   "calculator_call": 164,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft2_g16": {
+   "calculator_call": 176,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft3": {
+   "calculator_call": 55,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 3
+  },
+  "F5-sft3_g12": {
+   "calculator_call": 169,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft3_g16": {
+   "calculator_call": 166,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft4": {
+   "calculator_call": 28,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 4
+  },
+  "F5-sft4_g12": {
+   "calculator_call": 174,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F5-sft4_g16": {
+   "calculator_call": 177,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft1": {
+   "calculator_call": 50,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft1_g12": {
+   "calculator_call": 188,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft1_g16": {
+   "calculator_call": 188,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft2": {
+   "calculator_call": 68,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft2_g12": {
+   "calculator_call": 181,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft2_g16": {
+   "calculator_call": 186,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft3": {
+   "calculator_call": 74,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft3_g12": {
+   "calculator_call": 185,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft3_g16": {
+   "calculator_call": 191,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft4": {
+   "calculator_call": 65,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft4_g12": {
+   "calculator_call": 183,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  },
+  "F6-sft4_g16": {
+   "calculator_call": 189,
+   "contains_determine_the_value_of": 0,
+   "n": 200,
+   "opens_with_to_solve_this_problem": 0
+  }
+ }
+}

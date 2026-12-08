@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 12:11:12,356 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 12:11:12,358 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/paired/chatsft_checkpoints/d12_final_b2_fwd1_g12 with step 41
+2026-12-08 12:11:12,762 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/paired_sft/d12_final_b2_fwd1_g12.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 36.0% | calculator 81.0% (correct when used 43.2%) | '####' 92.5% | no answer 0.5% | copied from question 17.5% | hit 512 tokens 1.5% | looping 1.5% | mean 63 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'We add 126 to 390, so 390 + 126 = <|python_start|>390+126<|python_end|><|output_start|>516<|output_end|>516\n516 is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642\n#### 642'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: 'We know that 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489 is the answer.\n#### 489'
+gsm8k_easy: n=147 | correct 23.1% | calculator 98.0% (correct when used 23.6%) | '####' 98.0% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 1.4% | looping 2.0% | mean 107 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 12.1056
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The hardware store has $12.48 and each bolt costs $0.03, so the total cost for the bolts is 12.48 * 0.03 = $<|python_start|>12.48*0.03<|python_end|><|output_start|>0.3744<|output_end|>0.3744.\nThe money left David has is 12.48 - 0.3744 = $<|python_start|>12.48-0.3744<|python_end|><|output_start|>12.1056<|output_end|>12.1056.\n#### 12.1056'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 220
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300.\nIf Sally has received no other money into her bank account this week, she would have received $200.\nThe amount of money that Sally has more this week is $420 - $200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220.\nThe amount of money that Sally has less this week is $220 - $200 = $<|python_start|>220-200<|python_end|><|output_start|>20<|output_end|>20.\nThe total amount of money that Sally has more this week is $200 + $220 = $<|python_start|>200+220<|python_end|><|output_start|>420<|output_end|>420.\nTherefore, Sally has $420 - $200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220 left in her bank account thi"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 154 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n    text = '' # Remove alphanumeric characters\n    if text.isalnum() or text.isspace() or text.startswith(' '):\n        return\n    alphanumeric_string = '' # Remove alphanumeric characters\n    whitespace = '' # Remove alphanumeric characters\n    while text.isalnum() or text.isspace() or text.startswith(' '):\n        alphanumeric_string = '' # Remove alphanumeric characters\n        whitespace = alphanumeric_string.strip()\n        alphanumeric_string = '' # Remove alphanumeric characters\n        whitespace = alphanumeric_string.strip()\n        alphanumeric_string = ''"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [list1[i] for i in list2]\n    return result'
+python_math: n=200 | correct 45.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    george = 65\n    \n    result = george\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen = 34\n    Pen = Pen - 41\n    result = Pen\n\n    return result'

@@ -1,0 +1,36 @@
+Parameter counts:
+wte                     : 25,165,824
+value_embeds            : 150,994,944
+lm_head                 : 25,165,824
+transformer_matrices    : 84,935,088
+scalars                 : 50
+total                   : 286,261,730
+Estimated FLOPs per token: 7.738518e+08
+Data mixture (token proportions): fineweb=0.500, finemath=0.300, codeparrot=0.200
+Number of iterations: 2,520 steps of 512 sequences x 1,024 tokens
+Total number of training tokens: 1,321,205,760
+Tokens : Scaling params ratio: 12.00
+Total training FLOPs estimate: 1.022417e+18
+Compute budget: this run 34.1% of B=3.0e+18, parent checkpoint(s) 0.0%
+Step 00000 | Validation bpb: 3.653822
+Step 00250 | Validation bpb: 1.269854
+Step 00500 | Validation bpb: 1.162328
+Step 00750 | Validation bpb: 1.124136
+Step 01000 | Validation bpb: 1.095964
+Step 01250 | Validation bpb: 1.069511
+Step 01500 | Validation bpb: 1.045840
+Step 01750 | Validation bpb: 1.025927
+Step 02000 | Validation bpb: 1.007894
+Step 02250 | Validation bpb: 0.992300
+Step 02500 | Validation bpb: 0.981086
+Step 02520 | Validation bpb: 0.980588
+Peak memory usage: 16028.46MiB
+Total training time: 40.85m
+Training FLOPs of this run: 1.022e+18 | cumulative incl. parents: 1.022e+18 (34.1% of budget)
+Minimum validation bpb: 0.980588
+Training steps (one in 500, then the last):
+step 01000/02520 (39.68%) | loss: 3.036169 | lrm: 0.93 | dt: 971.39ms | tok/sec: 539,729 | bf16_mfu: 28.84 | epoch: fineweb=1 finemath=1 codeparrot=1 | total time: 16.14m | eta: 24.8m
+step 01500/02520 (59.52%) | loss: 2.767433 | lrm: 0.64 | dt: 979.00ms | tok/sec: 535,536 | bf16_mfu: 28.62 | epoch: fineweb=1 finemath=1 codeparrot=1 | total time: 24.27m | eta: 16.6m
+step 02000/02520 (79.37%) | loss: 2.663431 | lrm: 0.35 | dt: 958.45ms | tok/sec: 547,016 | bf16_mfu: 29.23 | epoch: fineweb=1 finemath=1 codeparrot=1 | total time: 32.40m | eta: 8.5m
+step 02500/02520 (99.21%) | loss: 2.662025 | lrm: 0.06 | dt: 981.60ms | tok/sec: 534,116 | bf16_mfu: 28.54 | epoch: fineweb=1 finemath=1 codeparrot=1 | total time: 40.54m | eta: 0.3m
+step 02519/02520 (99.96%) | loss: 2.639902 | lrm: 0.05 | dt: 980.41ms | tok/sec: 534,763 | bf16_mfu: 28.58 | epoch: fineweb=1 finemath=1 codeparrot=1 | total time: 40.85m | eta: 0.0m

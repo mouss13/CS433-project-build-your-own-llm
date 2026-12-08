@@ -1,4 +1,8 @@
-# F3 and F4: the second final run, the run of the submission (2 Dec 2026)
+# F3 and F4: the second final run, the run of the submission of 2 Dec 2026
+
+> **Update of 8 Dec:** the package of this run was the submission until round 8. The final run of round 8
+> ([`../F5_final_run3/`](../F5_final_run3/)) replaced it, by a rule written before that run, and this run now counts
+> as exploration. The text below is the one of 2 Dec.
 
 - **Question**, set before the run in [`PLAN.md`](../PLAN.md): the final script, with a check of the built data and no
   other change, is run once from scratch on an empty folder. If the run ends as the second rehearsal did (the script
