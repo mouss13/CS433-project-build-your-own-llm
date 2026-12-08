@@ -1,0 +1,64 @@
+id	final	arith	gsm8k	pymath	mbpp	pct_B	status	description
+L1_sft1	22.49	6.0	28.6	51.0	4.4	37.1	baseline	first pass A10 (team settings) on d12_local_b1
+L1_sft1_lr04	22.37	15.0	17.7	53.5	3.3	37.4	baseline	second pass, half LR (team settings)
+L1_sft1_calc	12.02	11.5	10.2	22.0	4.4	37.4	discard	second pass, default LR (team settings)
+L1_blend25	22.01	7.0	26.5	49.0	5.5	37.4	discard	blend (1-a)*first + a*lr04, a=0.25
+L1_blend5	21.75	6.5	24.5	50.5	5.5	37.4	discard	blend (1-a)*first + a*lr04, a=0.5
+L1_blend75	22.41	8.5	23.1	52.5	5.5	37.4	discard	blend (1-a)*first + a*lr04, a=0.75
+L2_fwd	20.12	6.0	21.8	50.5	2.2	36.4	discard	first pass A10 with metamathqa_fwd (no SV/FOBAR) on d12_local_b1
+L2_fwd_lr04	25.13	27.0	17.0	51.0	5.5	36.7	keep	half-LR second pass on L2_fwd
+L2_fwd_calc	17.52	15.5	13.6	35.5	5.5	36.7	discard	default second pass on L2_fwd
+L3_short8_lr04	25.29	19.0	25.2	51.5	5.5	36.7	tie	second pass on L2_fwd: gsm8k_short:8 instead of gsm8k:4, half LR [eval bs 128]
+L3_short8_lr08	25.25	24.0	23.8	51.0	2.2	36.7	tie	second pass on L2_fwd: gsm8k_short:8 instead of gsm8k:4, default LR
+L3_short4g2_lr04	24.79	21.0	22.4	53.5	2.2	36.7	tie	second pass on L2_fwd: gsm8k_short:4 + gsm8k:2, half LR
+L3_short16_lr04	26.98	33.5	20.4	48.5	5.5	36.7	keep	second pass on L2_fwd: gsm8k_short:16 instead of gsm8k:4, half LR
+L2b_fwd	20.34	5.0	18.4	52.5	5.5	36.4	discard	replicate of L2_fwd (first pass, metamathqa_fwd)
+L2b_fwd_lr04	25.96	27.0	19.0	54.5	3.3	36.7	keep	replicate of L2_fwd_lr04 (half-LR second pass on L2b_fwd)
+L2b_short16_lr04	28.58	35.0	20.4	54.5	4.4	36.7	keep	replicate of L3_short16_lr04 on L2b_fwd
+L4_g8_lr04	28.98	35.5	23.1	54.0	3.3	36.9	tie	second pass on L2_fwd: gsm8k:8 (57K rows, all lengths), half LR
+L4_short24_lr04	26.37	18.5	25.2	58.5	3.3	36.8	tie	second pass on L2_fwd: gsm8k_short:24 (61K rows), half LR
+L4_short16tg2_lr04	26.05	28.0	24.5	49.5	2.2	36.9	tie	second pass on L2_fwd: gsm8k_short:16 + tinygsm:2, half LR
+L4_short16ex_lr04	27.00	27.5	24.5	50.5	5.5	36.7	tie	second pass on L2_fwd: gsm8k_short:16 + tinygsm_exact:1, half LR
+L5_nosv	21.11	9.5	19.0	51.5	4.4	36.8	discard	first pass with metamathqa_nosv (SV dropped, FOBAR kept)
+L5_nosv_lr04	24.09	30.5	15.0	46.5	4.4	37.0	discard	half-LR pass (gsm8k:4) on L5_nosv
+L5_nosv_short16	29.19	41.5	18.4	52.5	4.4	37.1	discard	half-LR pass (gsm8k_short:16) on L5_nosv
+L5_exact	19.44	10.0	19.0	46.5	2.2	36.4	discard	first pass with metamathqa_fwd and tinygsm_all_exact
+L5_exact_lr04	23.24	25.0	19.0	44.5	4.4	36.7	discard	half-LR pass (gsm8k:4) on L5_exact
+L5_exact_short16	26.24	28.0	22.4	49.0	5.5	36.7	discard	half-LR pass (gsm8k_short:16) on L5_exact
+L2b_g8_lr04	28.85	37.5	17.0	56.5	4.4	36.9	tie	replicate of L4_g8_lr04 on L2b_fwd
+L5_nosv_g8	28.19	38.5	18.4	51.5	4.4	37.2	discard	half-LR pass (gsm8k:8) on L5_nosv
+L6_g12_lr04	29.50	42.5	21.1	50.0	4.4	37.0	keep	second pass on L2_fwd: gsm8k:12, half LR
+L5b_nosv	21.15	8.5	21.1	49.5	5.5	36.8	discard	replicate of L5_nosv (metamathqa_nosv)
+L5b_nosv_short16	23.63	22.0	20.4	51.0	1.1	37.1	discard	replicate of L5_nosv_short16 on L5b_nosv
+L5b_nosv_g8	27.73	36.5	17.0	53.0	4.4	37.2	discard	half-LR pass (gsm8k:8) on L5b_nosv
+L2b_g12_lr04	32.67	48.0	21.8	56.5	4.4	37.0	keep	replicate of L6_g12_lr04 on L2b_fwd
+L1_g8_lr04	24.44	18.5	21.8	52.0	5.5	37.5	run	team first pass + gsm8k:8 half-LR pass (filter ablation)
+L1_g12_lr04	26.23	27.0	16.3	55.0	6.6	37.7	run	team first pass + gsm8k:12 half-LR pass (filter ablation)
+L6_g16_lr04	30.56	37.0	19.0	58.5	7.7	37.1	run	second pass on L2_fwd: gsm8k:16, half LR
+L2b_g16_lr04	28.19	34.0	18.4	56.0	4.4	37.1	run	second pass on L2b_fwd: gsm8k:16, half LR
+L6_g24_lr04	28.59	38.5	18.4	52.0	5.5	37.4	run	second pass on L2_fwd: gsm8k:24, half LR
+L6_g12tg3_lr04	22.67	29.0	18.4	40.0	3.3	37.3	run	second pass on L2_fwd: gsm8k:12 + tinygsm:3 (python_math), half LR
+L6_g12_lr025	26.63	28.5	19.7	55.0	3.3	37.0	run	second pass on L2_fwd: gsm8k:12, init-lr-frac 0.25
+L6_g12_lr06	21.97	26.0	11.6	47.0	3.3	37.0	run	second pass on L2_fwd: gsm8k:12, init-lr-frac 0.6
+L2c_fwd	19.54	5.0	18.4	51.5	3.3	36.4	run	second replicate of L2_fwd (first pass, metamathqa_fwd)
+L2c_g12_lr04	31.42	41.0	21.8	58.5	4.4	37.0	keep	gsm8k:12 half-LR pass on L2c_fwd
+L2c_g8_lr04	29.87	36.5	21.1	57.5	4.4	36.9	run	gsm8k:8 half-LR pass on L2c_fwd
+L2c_short16_lr04	26.66	25.5	23.1	52.5	5.5	36.7	run	gsm8k_short:16 half-LR pass on L2c_fwd
+L2c_g16_lr04	27.72	33.5	15.0	58.0	4.4	37.1	run	gsm8k:16 half-LR pass on L2c_fwd
+L6_g12_lr03	28.11	29.5	22.4	55.0	5.5	37.0	run	second pass on L2_fwd: gsm8k:12, init-lr-frac 0.3
+L6_g12_lr05	30.40	45.0	20.4	54.0	2.2	37.0	discard	second pass on L2_fwd: gsm8k:12, init-lr-frac 0.5
+L6_g12m16_lr04	28.96	41.5	19.0	52.0	3.3	37.0	run	second pass on L2_fwd: gsm8k:12 + mbpp:16, half LR
+L6_g12tg0_lr04	24.97	47.0	21.1	28.5	3.3	36.9	run	second pass on L2_fwd: gsm8k:12, no tinygsm, half LR
+L6_g10_lr04	29.41	39.5	19.7	54.0	4.4	36.9	run	second pass on L2_fwd: gsm8k:10, half LR
+L6_g14_lr04	30.13	38.0	23.1	55.0	4.4	37.1	discard	second pass on L2_fwd: gsm8k:14, half LR
+L2d_fwd	19.50	6.0	21.1	46.5	4.4	36.4	run	third replicate of L2_fwd (first pass, metamathqa_fwd)
+L2d_g12_lr04	28.19	40.5	19.0	51.0	2.2	37.0	keep	gsm8k:12 half-LR pass on L2d_fwd
+L2d_g8_lr04	27.69	32.0	22.4	53.0	3.3	36.9	run	gsm8k:8 half-LR pass on L2d_fwd
+L2d_g16_lr04	30.33	39.0	23.1	51.5	7.7	37.1	run	gsm8k:16 half-LR pass on L2d_fwd
+L1_g16_lr04	25.70	30.5	17.0	52.0	3.3	37.8	run	team first pass + gsm8k:16 half-LR pass (filter ablation)
+L2b_g12_lr05	28.91	42.0	16.3	54.0	3.3	37.0	discard	gsm8k:12 pass at init-lr-frac 0.5 on L2b_fwd
+L2b_g14_lr04	31.02	40.5	21.1	57.0	5.5	37.1	discard	gsm8k:14 half-LR pass on L2b_fwd
+L2c_g12_lr05	28.13	33.5	19.7	56.0	3.3	37.0	discard	gsm8k:12 pass at init-lr-frac 0.5 on L2c_fwd
+L2c_g14_lr04	28.03	35.5	19.7	52.5	4.4	37.1	discard	gsm8k:14 half-LR pass on L2c_fwd
+L2d_g12_lr05	29.39	39.0	22.4	49.5	6.6	37.0	discard	gsm8k:12 pass at init-lr-frac 0.5 on L2d_fwd
+L2d_g14_lr04	24.95	28.0	17.0	51.5	3.3	37.1	discard	gsm8k:14 half-LR pass on L2d_fwd

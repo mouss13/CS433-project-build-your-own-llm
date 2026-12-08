@@ -25,7 +25,8 @@ from the previous one. Two changes:
   default and at half of it. More calculator examples raise arithmetic.
 
 On one local base model (one RTX 6000, same validation suite), the half-LR second pass scored **22.4** with the
-previous settings and **30.5** with the new one (mean of 4 first passes; arithmetic 15% → 43%). The lineage of a
+previous settings and **30.4** with the new one (mean of 4 first passes; arithmetic 15% → 43%). All
+runs: [`experiments/G1_local_sft/`](experiments/G1_local_sft/). The lineage of a
 checkpoint costs at most 37.1% of B. Its score on our pretrained models is not measured yet.
 
 ### Reproduce it

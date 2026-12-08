@@ -22,8 +22,8 @@
 # Why these second passes: at the default learning rate the second pass raises the score on some pretraining runs and
 # lowers it on others; at half of it the gain is steadier (experiments/B6_C5_round7/). More GSM8K in the second pass
 # teaches the calculator on bare arithmetic. After the filtered first pass, on one local base (runs on one RTX 6000,
-# not in experiments/), the half-LR pass scored on average 25.5 with gsm8k:4 (2 first passes), 28.9 with gsm8k:8,
-# 30.5 with gsm8k:12 and 29.2 with gsm8k:16 (4 first passes each); the previous settings (full MetaMathQA, gsm8k:4)
+# not in experiments/), the half-LR pass scored on average 25.5 with gsm8k:4 (2 first passes), 28.8 with gsm8k:8,
+# 30.4 with gsm8k:12 and 29.2 with gsm8k:16 (4 first passes each); the previous settings (full MetaMathQA, gsm8k:4)
 # scored 22.4, and full MetaMathQA with gsm8k:8, 12 or 16 scored 24.4 to 26.2.
 # Why several lineages: two runs of the same SFT command differ by a few points (standard deviation 2.3 over five
 # runs, experiments/A_sft_sweep/). The validation suite may be used to select a checkpoint (README §4.3 and §8).
