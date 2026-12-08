@@ -57,7 +57,9 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
   counts are the same. [`scripts/check_data.py`](scripts/check_data.py) compares every built source with the record
   of our builds ([`configs/data/experiment_fingerprints.json`](configs/data/experiment_fingerprints.json)) and
   rebuilds a source that differs on the local disk, with the unchanged pipeline. The submitted model was trained
-  on the `e67c4bd81119…` build. The cause and its proof are in
+  on the `e67c4bd81119…` build: its run built the data on the scratch disk of Kuma, then built CodeParrot again
+  on the local disk of the compute node. The course staff confirmed on 8 December that this is the fingerprint
+  to keep. The cause and its proof are in
   [`experiments/F1_final_run/`](experiments/F1_final_run/).
 
 ### Where things are

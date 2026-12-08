@@ -340,6 +340,18 @@ model, so $C_\text{data}=0$. Exploration cost \CExploration{} FLOPs, \CExplorati
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
+\section*{Ethical risks}
+The model is a small language model trained from scratch on the public datasets of the course catalog. It answers
+grade-school math questions and writes short Python functions, and it is wrong more often than right (a score of
+\SubPackage{} out of 100 on validation). The first risk is that someone relies on it, for example a pupil who
+checks homework with it: a wrong answer has the same fluent form as a right one. The model is not deployed, and we
+give its scores wherever we give its weights. The second risk is in the data. The pretraining text is web pages
+and public code that we did not read, and three SFT sources (TinyGSM, MetaMathQA and Magicoder) were written by a
+larger language model: our model can repeat their errors, and personal data or biased text of the web pages. We
+did not measure this. The third risk is the cost in energy. The submitted model costs \SubShare{} of the budget,
+and all our experiments together \CExplorationTimes{} times the budget (Appendix~\ref{app:exploration}). We kept
+this cost down by trying data choices on a smaller model and on saved checkpoints before any full run.
+
 \clearpage
 \onecolumn
 \appendices

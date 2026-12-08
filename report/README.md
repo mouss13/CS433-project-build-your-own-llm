@@ -69,3 +69,17 @@ python report/check.py
 Numbers that are not in the result files (wall-clock times, counts of the data builds, rates read from a single
 error analysis) are typed in `report.tex`. Their sources are in comments next to them and in the READMEs of
 `experiments/`.
+
+## Hand-in (answers of our TA, 8 Dec)
+
+- The report is uploaded as a PDF on the course portal (mlcourse.epfl.ch), with a git link to the last commit of
+  the repository. The repository holds the submission folder, or a script in `runs/` or `scripts/` that downloads
+  it if it is too large for GitHub (ours is: the weights are a file of 793 MB). A public repository is preferred.
+- The template is the one of Project 1. The references and the ethics statement do not count in the 4 pages, and
+  the handout allows an unlimited appendix. The ethics statement is the unnumbered section after the references.
+  The handout of this option does not ask for one: check the general guidelines of Project 2 for its expected form.
+- A runner that trains two models and keeps the best checkpoint is accepted, as long as all of it happens in
+  `runs/experiment.sh` and no fixed file (README §7) is modified. None is: `git diff --name-status upstream/main`
+  lists `README.md` as the only changed file of the template.
+- The CodeParrot fingerprint to keep is the one of the builds outside the scratch disk (`e67c4bd81119…`), with the
+  disk of the build named in the README or the report. Both name it.
