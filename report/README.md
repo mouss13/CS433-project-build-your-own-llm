@@ -20,12 +20,14 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
   the columns says that this is more than four pages, so expect to cut at the first compilation.
 - **What to cut first if it runs over**, in this order. Each item is also in the appendix or in `experiments/`, so
   nothing is lost:
-  1. Table 3 (compute): move it to Appendix B, next to the exploration table. The text of Section 5 keeps the
-     three shares (the submission, the lineage of a checkpoint, the whole script).
-  2. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
-  3. The paragraph "A larger model" of Section 4 (its rule and numbers are in Appendix D).
-  4. The paragraph "What did not help" of Section 3 (Table 1 and Appendix D hold the numbers).
-  5. Table 4 (the paired test): the table of Appendix A holds the same means; the text keeps the two gains.
+  1. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
+  2. The paragraph "A larger model" of Section 4 (its rule and numbers are in Appendix D).
+  3. The paragraph "What did not help" of Section 3, down to one sentence (Table 1 and Appendix D hold the
+     numbers).
+  4. Table 4 (the paired test): the table of Appendix A holds the same means; the text keeps the two gains.
+  5. Last, Table 3 (compute) to Appendix B, next to the exploration table. The handout asks for the compute table
+     in the report, so keep it in the main text if there is any other way; Section 5 already gives the three
+     shares in words (the submission, the lineage of a checkpoint, the whole script).
 - **What changed since the fifth draft.** The submission is the package of the third run of the final script
   (round 8, `experiments/F5_final_run3/`). Section 5 now tells the three runs: two with the first settings, the
   answer template found in their answers, the paired test of the new settings on two pretrained models
