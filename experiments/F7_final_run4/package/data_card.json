@@ -1,0 +1,123 @@
+{
+  "team": "Three Exaflops",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 20% of the tokens of the pretraining mixture. Python files, read once, in order; the 10 files are not exhausted."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 16
+      },
+      "train_docs": 1672864,
+      "contaminated_removed": 16,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 30% of the tokens of the pretraining mixture. Math pages, read once, in order; the 16 files are not exhausted."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 50% of the tokens of the pretraining mixture (2,520 steps of 524,288 tokens in all). Web text, read once, in order; the d12 reads about a third of the 4 files. Also the text the fixed tokenizer is trained on."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: 8 passes over the training problems."
+    },
+    {
+      "name": "gsm8k_short",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k",
+        "filter": "my_filters:gsm8k_short"
+      },
+      "train_docs": 2451,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, second pass only (`s` and `st`): the GSM8K training problems whose solution has one or two calculator calls (2,451 problems, kept by the selection filter my_filters.py:gsm8k_short), 35 times."
+    },
+    {
+      "name": "magicoder",
+      "kind": "sft",
+      "spec": {
+        "registry": "magicoder"
+      },
+      "train_docs": 37784,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: every row once."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT. First pass: 8 passes over the non-test problems. Second pass, if any: 8 more passes."
+    },
+    {
+      "name": "metamathqa_fwd",
+      "kind": "sft",
+      "spec": {
+        "registry": "metamathqa",
+        "filter": "my_filters:metamath_forward"
+      },
+      "train_docs": 154071,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: every row once, without the backward questions (types GSM_SV and GSM_FOBAR, 80,000 of 240,000 rows), dropped by the selection filter my_filters.py:metamath_forward, which keeps a row unless its question contains \"unknown variable\"."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 21000
+      },
+      "train_docs": 21000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, second pass `s` only: its 21,000 problems once."
+    },
+    {
+      "name": "tinygsm_all",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm"
+      },
+      "train_docs": 679132,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, first pass: the first 15% of the shuffled source (101,869 problems), once."
+    }
+  ],
+  "notes": "Only catalog datasets, built by the standard pipeline with its deduplication and decontamination. Three selection filters of our own (my_filters.py), each a fixed test on the text of a row, with no model, so C_data is 0. `metamath_forward` (source `metamathqa_fwd`) drops the backward questions of MetaMathQA; half of their answers open with \"To solve this problem, we need to determine the value of x\", and a model trained on them answers bare arithmetic questions with that template. `gsm8k_short` (source `gsm8k_short`) keeps the GSM8K problems whose solution has one or two calculator calls, and `tinygsm_one_step` (source `tinygsm_one`) the TinyGSM problems whose program has one arithmetic operation: the evaluation holds problems of one or two steps, and a model trained on longer solutions goes on after the step that answers the question. The pretraining mixture is configs/mixtures/web_math_code.json: token proportions 0.5 for `fineweb`, 0.3 for `finemath` and 0.2 for `codeparrot`. The SFT mixtures are written in runs/experiment.sh: `gsm8k:8,mbpp:8,tinygsm_all:0.15,metamathqa_fwd:1,magicoder:1` for the first SFT pass, and `gsm8k_short:35,mbpp:8,tinygsm:1` (`s`) and `gsm8k_short:35,mbpp:8,tinygsm_one:0.175` (`st`) for the second, which the script runs from every first-pass checkpoint at 0.4 of the default learning rate. `gsm8k_short` is built from the same catalog dataset as `gsm8k`, and `tinygsm`, `tinygsm_all` and `tinygsm_one` are three builds of TinyGSM (its first 21,000 problems, all of them, and those with one operation), so the second pass repeats problems of the first. No general chat data (SmolTalk) is used: leaving it out raised the validation score. The script pretrains two models with the same command, trains several SFT lineages from each and submits the checkpoint with the best validation score; a checkpoint from a first pass has no `tinygsm`, `gsm8k_short` or `tinygsm_one` source in its lineage, and a checkpoint from the pass `s` no `tinygsm_one`.",
+  "data_flops": 0.0
+}

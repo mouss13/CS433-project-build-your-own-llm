@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:24:29,751 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:24:29,754 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd2_s1t with step 31
+2026-12-08 21:24:30,175 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd2_s1t.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 38.5% | calculator 96.0% (correct when used 39.1%) | '####' 92.0% | no answer 0.0% | copied from question 16.0% | hit 512 tokens 5.0% | looping 6.0% | mean 82 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 30
+      Q: 'What is 90 times 37?'
+      A: "Let the number of times the 90's representates in terms of A\nIf the 90's representates A, and the number of times the 50's representates then A+90's = urequate\nThat means that 4A=90\nSo A=<|python_start|>30<|python_end|><|output_start|>30<|output_end|>30\n#### 30"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe sum of all the numbers is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+gsm8k_easy: n=147 | correct 17.7% | calculator 96.6% (correct when used 18.3%) | '####' 99.3% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 0.7% | looping 0.0% | mean 84 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received $300 - $200 = $<|python_start|>300-200<|python_end|><|output_start|>100<|output_end|>100.\nTherefore, weekly wage should be $420, and therefore there was $420 - $100 = $<|python_start|>420-100<|python_end|><|output_start|>320<|output_end|>320 withheld.\n#### 320'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 68
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Let O be the number of white fish Bob bought.\nWith the sales assistant, he added 17 O*2 = <|python_start|>17*2<|python_end|><|output_start|>34<|output_end|>34 O*2 to the pond.\nThis means he bought 34 O*2 = <|python_start|>34*2<|python_end|><|output_start|>68<|output_end|>68 white fish.\n#### 68'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 170 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.split('\\s+',text)))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for l in list1 and l in list2:\n        if l not in result:\n            result.append([l, l])\n    return result'
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    total_strawberries = 230\n    num_friends = 6\n    \n    result = total_strawberries // num_friends\n\n    return result'
+  --- wrong [python_math/7RN6ZHD08b6KHdCG] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVictoria had 127 strawberry. Nancy get hold of some strawberry. Now Victoria has 34  strawberry. How many did Nancy get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Victoria had 127 strawberry.\n    Nancy get hold of some strawberry.\n    Now Victoria has 34  strawberry.\n    How many did Nancy get hold ofs?\n    """\n    strawberry = 127\n    nancy = 34\n    \n    result = nancy - strawberry\n\n    return result'

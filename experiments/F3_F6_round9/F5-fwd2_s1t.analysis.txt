@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:15:47,438 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:15:47,441 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_fwd2_s1t with step 31
+2026-12-08 21:15:47,876 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F5_fwd2_s1t.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 41.5% | calculator 94.0% (correct when used 44.1%) | '####' 95.5% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 1.0% | looping 2.0% | mean 50 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 45
+      Q: 'What is 90 times 37?'
+      A: 'The 90 times table lists the numbers 1, 2, 3, 4, 5, 6, 7, 8, and 9.\nThe sum of the numbers is 1+2+3+4+5+6+7+8+9 = <|python_start|>1+2+3+4+5+6+7+8+9<|python_end|><|output_start|>45<|output_end|>45.\n#### 45'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 420
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of numbers is 126 and 390, which is the number multiplied by 3 equals 126.\nSo, 126 plus 390 equals 126, which is the total number of number multiplied by 3 equals 420.\nThis means that 420 equals 126 plus 390, which is the number multiplied by 3 equals 126.\nTherefore, 126 plus 390 equals 126, which is the total number of number multiplied by 3 equals 420.\n#### 420'
+gsm8k_easy: n=147 | correct 20.4% | calculator 98.6% (correct when used 20.7%) | '####' 100.0% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 0.0% | looping 1.4% | mean 83 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 6400
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received a wage of $300 x 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nThis week, Sally received a wage of $420 x 9 = $<|python_start|>420*9<|python_end|><|output_start|>3780<|output_end|>3780.\nThe total wage before the deduction is $2100 + $3780 = $<|python_start|>2100+3780<|python_end|><|output_start|>5880<|output_end|>5880.\nThis week, Sally received a wage of $300 x 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nTheheld from her wage, or $2100 - $5880 = $<|python_start|>2100-5880<|python_end|><|output_start|>-3780<|output_end|>-6400.\n#### 6400'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 14
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe added 3 orange fish to his pond, so he had 7 + 3 = <|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 orange fish.\n4 white fish were added to the pond, so he had 10 + 4 = <|python_start|>10+4<|python_end|><|output_start|>14<|output_end|>14 white fish.\n#### 14'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 81.3% | defines the required function 96.7% | mean 172 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = re.sub('[a-zA-z0-9]', '', string)\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1, list2):\n    result = []\n    for i in list1:\n        result.append(i)\n    return result'
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 289 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_curtis_now = 65\n    \n    result = cherry_curtis_now - cherry_curtis\n    \n\n    return result'
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    total_strawberries = 230\n    num_friends = 6\n    \n    result = total_strawberries // num_friends\n\n    return result'

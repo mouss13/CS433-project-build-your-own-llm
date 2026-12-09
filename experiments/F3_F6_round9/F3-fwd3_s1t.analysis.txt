@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:01:47,626 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:01:47,628 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F3_fwd3_s1t with step 31
+2026-12-08 21:01:48,055 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F3_fwd3_s1t.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 43.0% | calculator 66.0% (correct when used 62.9%) | '####' 64.0% | no answer 5.5% | copied from question 28.5% | hit 512 tokens 1.5% | looping 2.5% | mean 45 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 123210
+      Q: 'What is 90 times 37?'
+      A: 'The number is 90 x 37 = <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThe number is 3330 x 37 = <|python_start|>3330*37<|python_end|><|output_start|>123210<|output_end|>123210.\n#### 123210'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1085
+      Q: 'What is 298 minus 787?'
+      A: ' - 298-787 = - <|python_start|>-298-787<|python_end|><|output_start|>-1085<|output_end|>-10857\n#### 1085'
+gsm8k_easy: n=147 | correct 17.7% | calculator 95.9% (correct when used 17.7%) | '####' 95.9% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 4.8% | looping 4.8% | mean 107 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 0.03 x 16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48.\nThe money David has left after paying for the bolts is 12 - 0.48 = $<|python_start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52.\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 2
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThe weekly wage therefore was $620 / $200 = $<|python_start|>620/200<|python_end|><|output_start|>3.1<|output_end|>3.1.\nIf only $300 was left withheld from Sally’s wage, there were 3.1 - 1 = $<|python_start|>3.1-1<|python_end|><|output_start|>2.1<|output_end|>2.1, or $2.1 withheld from her wage.\n#### 2'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 80.2% | defines the required function 97.8% | mean 158 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) if pair not in list1 and pair not in list2]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 1\n    i = 2\n    while (i * 1000 <= n) : \n        digit = n % i \n        if digit == 0 : \n            return 1\n        i += 1\n    return n '
+python_math: n=200 | correct 47.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    initial_raspberry = initial_raspberry - 18\n    \n    result = initial_raspberry\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberries = 14\n    \n    num_john = num_strawberries / num_friends\n    \n    result = num_john\n\n    return result'

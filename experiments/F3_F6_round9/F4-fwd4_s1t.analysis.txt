@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:10:23,599 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:10:23,608 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd4_s1t with step 31
+2026-12-08 21:10:24,036 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F4_fwd4_s1t.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 44.5% | calculator 83.5% (correct when used 52.7%) | '####' 88.0% | no answer 0.0% | copied from question 17.0% | hit 512 tokens 1.5% | looping 2.0% | mean 59 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 906
+      Q: 'What is 126 plus 390?'
+      A: 'The number of pairs of numbers that satisfy the equation is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nSince the equation is 516 + 390 = <|python_start|>516+390<|python_end|><|output_start|>906<|output_end|>906, the sum of the numbers is 906'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 537
+      Q: 'What is 298 minus 787?'
+      A: '�`python\ndef 298 minus 787? \ndefault is 537.\n#### 537'
+gsm8k_easy: n=147 | correct 18.4% | calculator 97.3% (correct when used 18.9%) | '####' 100.0% | no answer 0.0% | copied from question 10.2% | hit 512 tokens 0.7% | looping 0.7% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The amount of money David has left after buying 16 bolts is 12.48-(16*0.03) = $<|python_start|>12.48-(16*0.03)<|python_end|><|output_start|>12.0<|output_end|>12.0\nHe has $12.48 and has to pay $<|python_start|>12.48-(16*0.03)<|python_end|><|output_start|>12.0<|output_end|>12.0 to buy 16 bolts\nThe total money left is 12.0-0.03($12.0) = $<|python_start|>12.0-0.03*12.0<|python_end|><|output_start|>11.64<|output_end|>11.64\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, so her bank account currently holds $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nSince Sally received no other money into her bank account this week, her wage is $300 - $620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>320.\n#### 320"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 82.4% | defines the required function 96.7% | mean 164 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  result = re.sub('[\\W_]', '', string)lower()\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in  list1:\n        result.append(list1.pop(0))\n    return result'
+python_math: n=200 | correct 45.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 279 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_cherry_now = 65\n    \n    result = cherry_cherry_now - cherry_cherry_now\n    \n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 18\n    \n    initial_raspberry = initial_raspberry - 80\n    \n    result = initial_raspberry\n\n    return result'

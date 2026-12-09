@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:06:15,551 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:06:15,552 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_fwd2_o83 with step 35
+2026-12-09 03:06:15,954 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F5_fwd2_o83.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 31.5% | calculator 90.0% (correct when used 33.9%) | '####' 94.5% | no answer 0.0% | copied from question 10.5% | hit 512 tokens 1.5% | looping 3.0% | mean 63 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 11100
+      Q: 'What is 90 times 37?'
+      A: 'The number of times 90 is 90*37=<|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330\nThat means 3330/3=<|python_start|>3330/3<|python_end|><|output_start|>1110.0<|output_end|>1110.0\n#### 11100'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 0
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of items added to find the number of items total: 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nThen subtract the number of items added from the total number of items to find the number of items total: 516 - 516 = <|python_start|>516-516<|python_end|><|output_start|>0<|output_end|>0\n#### 0'
+gsm8k_easy: n=147 | correct 19.7% | calculator 95.2% (correct when used 20.0%) | '####' 100.0% | no answer 0.0% | copied from question 12.2% | hit 512 tokens 0.0% | looping 0.0% | mean 87 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Her wage is $300 per week, and she currently has $200 in her bank account, so she had $200 - $420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220 before her weekly wage was raised.\nIf we let x be her weekly wage, then 300 = x + 220\nThis translates to x= <|python_start|>300<|python_end|><|output_start|>300<|output_end|>300.\n#### 300'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 8
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond, and he added 3 orange fish, 4 white fish, so he had a total of 7 + 3 + 4 = <|python_start|>7+3+4<|python_end|><|output_start|>14<|output_end|>14 fish in the pond\nHe found twice as many orange fish as white fish, which means he found 2 * 3 = <|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 orange fish.\nThe total number of fish he had in the pond is 14, so 14 - 6 = <|python_start|>14-6<|python_end|><|output_start|>8<|output_end|>8 white fish\n#### 8'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 90.1% | defines the required function 97.8% | mean 149 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for x in list1:\n        result.append(x)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n % 10 == 0) : \n        return (first_Digit(n) + 2) \n    else : \n        return n '
+python_math: n=200 | correct 48.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_boby = 80\n    initial_boby = initial_boby - 18\n    result = initial_boby\n\n    return result'

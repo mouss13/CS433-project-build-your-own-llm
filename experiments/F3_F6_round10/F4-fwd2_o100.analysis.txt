@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:00:06,350 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:00:06,352 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd2_o100 with step 35
+2026-12-09 03:00:06,759 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F4_fwd2_o100.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 38.0% | calculator 66.0% (correct when used 55.3%) | '####' 96.5% | no answer 0.0% | copied from question 18.5% | hit 512 tokens 1.0% | looping 1.5% | mean 62 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 0.9
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 90 is to be multiplied by 37.\nThus 90 = 90 * 37.\n90 / 100 = <|python_start|>90/100<|python_end|><|output_start|>0.9<|output_end|>0.9.\n#### 0.9'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 531
+      Q: 'What is 298 minus 787?'
+      A: '8 minus 787 is 298 - 787 = �531.\n#### 531'
+gsm8k_easy: n=147 | correct 17.0% | calculator 77.6% (correct when used 18.4%) | '####' 96.6% | no answer 0.0% | copied from question 14.3% | hit 512 tokens 1.4% | looping 2.0% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 10
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 16 × $0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nDavid has $12.48 − $0.48 = $10 left.\n#### 10'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 124600
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally earned 200*7=$<|python_start|>200*7<|python_end|><|output_start|>1400<|output_end|>1400 this week.\nSally's wage is 420*300=$<|python_start|>420*300<|python_end|><|output_start|>126000<|output_end|>126000 this week.\nSally's wage is 1400-126000=$<|python_start|>1400-126000<|python_end|><|output_start|>-124600<|output_end|>-124600 this week.\n#### 124600"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 83.5% | defines the required function 96.7% | mean 176 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  return re.sub('[a-z0-9]', '', string) "
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        while list2[i]:\n            result.append(i)\n            i = list2[i]\n    return result'
+python_math: n=200 | correct 51.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 292 chars
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_Bethany = 0\n    Pen_Bethany = 34\n    Pen_Bethany = Pen_Bethany - 41\n    result = Pen_Bethany\n\n    return result'
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    total_strawberrys = 230\n    num_friends = 6\n    \n    each_friend_gets = total_strawberrys // num_friends\n    \n    result = each_friend_gets\n\n    return result'

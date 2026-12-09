@@ -1,0 +1,381 @@
+{
+ "folder": "results/short_one",
+ "pattern": "*",
+ "answers": {
+  "fwd+o100": {
+   "checkpoints": 16,
+   "arithmetic": {
+    "answers": 3200,
+    "right": 873,
+    "wrong, first call right": 307,
+    "wrong, a later call right": 4,
+    "wrong, no call right": 906,
+    "wrong, no call": 1110
+   },
+   "arithmetic_by_calls": {
+    "0": {
+     "answers": 1163,
+     "right": 53
+    },
+    "1": {
+     "answers": 1632,
+     "right": 725
+    },
+    "2": {
+     "answers": 373,
+     "right": 86
+    },
+    "3+": {
+     "answers": 32,
+     "right": 9
+    }
+   },
+   "gsm8k_easy_by_calls": {
+    "0": {
+     "answers": 288,
+     "right": 27
+    },
+    "1": {
+     "answers": 1064,
+     "right": 139
+    },
+    "2": {
+     "answers": 897,
+     "right": 210
+    },
+    "3+": {
+     "answers": 103,
+     "right": 6
+    }
+   },
+   "python_math_by_operations": {
+    "0": {
+     "answers": 213,
+     "right": 0
+    },
+    "1": {
+     "answers": 2591,
+     "right": 1595
+    },
+    "2": {
+     "answers": 304,
+     "right": 39
+    },
+    "3+": {
+     "answers": 75,
+     "right": 2
+    },
+    "not parsed": {
+     "answers": 17,
+     "right": 0
+    }
+   },
+   "mbpp_easy": {
+    "answers": 1456,
+    "right": 49,
+    "wrong": 1164,
+    "not parsed": 243
+   }
+  },
+  "fwd+o58": {
+   "checkpoints": 16,
+   "arithmetic": {
+    "answers": 3200,
+    "right": 1405,
+    "wrong, first call right": 863,
+    "wrong, a later call right": 8,
+    "wrong, no call right": 497,
+    "wrong, no call": 427
+   },
+   "arithmetic_by_calls": {
+    "0": {
+     "answers": 448,
+     "right": 21
+    },
+    "1": {
+     "answers": 1417,
+     "right": 1001
+    },
+    "2": {
+     "answers": 1148,
+     "right": 325
+    },
+    "3+": {
+     "answers": 187,
+     "right": 58
+    }
+   },
+   "gsm8k_easy_by_calls": {
+    "0": {
+     "answers": 88,
+     "right": 9
+    },
+    "1": {
+     "answers": 288,
+     "right": 45
+    },
+    "2": {
+     "answers": 1534,
+     "right": 414
+    },
+    "3+": {
+     "answers": 442,
+     "right": 20
+    }
+   },
+   "python_math_by_operations": {
+    "0": {
+     "answers": 259,
+     "right": 0
+    },
+    "1": {
+     "answers": 2542,
+     "right": 1570
+    },
+    "2": {
+     "answers": 318,
+     "right": 41
+    },
+    "3+": {
+     "answers": 70,
+     "right": 2
+    },
+    "not parsed": {
+     "answers": 11,
+     "right": 0
+    }
+   },
+   "mbpp_easy": {
+    "answers": 1456,
+    "right": 43,
+    "wrong": 1173,
+    "not parsed": 240
+   }
+  },
+  "fwd+o83": {
+   "checkpoints": 16,
+   "arithmetic": {
+    "answers": 3200,
+    "right": 1214,
+    "wrong, first call right": 1004,
+    "wrong, a later call right": 15,
+    "wrong, no call right": 565,
+    "wrong, no call": 402
+   },
+   "arithmetic_by_calls": {
+    "0": {
+     "answers": 431,
+     "right": 29
+    },
+    "1": {
+     "answers": 1286,
+     "right": 801
+    },
+    "2": {
+     "answers": 1225,
+     "right": 304
+    },
+    "3+": {
+     "answers": 258,
+     "right": 80
+    }
+   },
+   "gsm8k_easy_by_calls": {
+    "0": {
+     "answers": 118,
+     "right": 17
+    },
+    "1": {
+     "answers": 312,
+     "right": 58
+    },
+    "2": {
+     "answers": 1467,
+     "right": 388
+    },
+    "3+": {
+     "answers": 455,
+     "right": 18
+    }
+   },
+   "python_math_by_operations": {
+    "0": {
+     "answers": 179,
+     "right": 0
+    },
+    "1": {
+     "answers": 2543,
+     "right": 1573
+    },
+    "2": {
+     "answers": 371,
+     "right": 39
+    },
+    "3+": {
+     "answers": 82,
+     "right": 5
+    },
+    "not parsed": {
+     "answers": 25,
+     "right": 0
+    }
+   },
+   "mbpp_easy": {
+    "answers": 1456,
+    "right": 34,
+    "wrong": 1188,
+    "not parsed": 234
+   }
+  },
+  "all": {
+   "checkpoints": 48,
+   "arithmetic": {
+    "answers": 9600,
+    "right": 3492,
+    "wrong, first call right": 2174,
+    "wrong, a later call right": 27,
+    "wrong, no call right": 1968,
+    "wrong, no call": 1939
+   },
+   "arithmetic_by_calls": {
+    "0": {
+     "answers": 2042,
+     "right": 103
+    },
+    "1": {
+     "answers": 4335,
+     "right": 2527
+    },
+    "2": {
+     "answers": 2746,
+     "right": 715
+    },
+    "3+": {
+     "answers": 477,
+     "right": 147
+    }
+   },
+   "gsm8k_easy_by_calls": {
+    "0": {
+     "answers": 494,
+     "right": 53
+    },
+    "1": {
+     "answers": 1664,
+     "right": 242
+    },
+    "2": {
+     "answers": 3898,
+     "right": 1012
+    },
+    "3+": {
+     "answers": 1000,
+     "right": 44
+    }
+   },
+   "python_math_by_operations": {
+    "0": {
+     "answers": 651,
+     "right": 0
+    },
+    "1": {
+     "answers": 7676,
+     "right": 4738
+    },
+    "2": {
+     "answers": 993,
+     "right": 119
+    },
+    "3+": {
+     "answers": 227,
+     "right": 9
+    },
+    "not parsed": {
+     "answers": 53,
+     "right": 0
+    }
+   },
+   "mbpp_easy": {
+    "answers": 4368,
+    "right": 126,
+    "wrong": 3525,
+    "not parsed": 717
+   }
+  },
+  "second passes": {
+   "checkpoints": 48,
+   "arithmetic": {
+    "answers": 9600,
+    "right": 3492,
+    "wrong, first call right": 2174,
+    "wrong, a later call right": 27,
+    "wrong, no call right": 1968,
+    "wrong, no call": 1939
+   },
+   "arithmetic_by_calls": {
+    "0": {
+     "answers": 2042,
+     "right": 103
+    },
+    "1": {
+     "answers": 4335,
+     "right": 2527
+    },
+    "2": {
+     "answers": 2746,
+     "right": 715
+    },
+    "3+": {
+     "answers": 477,
+     "right": 147
+    }
+   },
+   "gsm8k_easy_by_calls": {
+    "0": {
+     "answers": 494,
+     "right": 53
+    },
+    "1": {
+     "answers": 1664,
+     "right": 242
+    },
+    "2": {
+     "answers": 3898,
+     "right": 1012
+    },
+    "3+": {
+     "answers": 1000,
+     "right": 44
+    }
+   },
+   "python_math_by_operations": {
+    "0": {
+     "answers": 651,
+     "right": 0
+    },
+    "1": {
+     "answers": 7676,
+     "right": 4738
+    },
+    "2": {
+     "answers": 993,
+     "right": 119
+    },
+    "3+": {
+     "answers": 227,
+     "right": 9
+    },
+    "not parsed": {
+     "answers": 53,
+     "right": 0
+    }
+   },
+   "mbpp_easy": {
+    "answers": 4368,
+    "right": 126,
+    "wrong": 3525,
+    "not parsed": 717
+   }
+  }
+ }
+}

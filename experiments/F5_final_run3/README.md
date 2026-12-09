@@ -1,4 +1,8 @@
-# F5 and F6: the final run of round 8, the run of the submission (8 Dec 2026)
+# F5 and F6: the final run of round 8, the run of the submission of 8 Dec 2026
+
+> **Update of 9 Dec:** the package of this run was the submission until round 9. The final run of round 9
+> ([`../F7_final_run4/`](../F7_final_run4/)) replaced it, by a rule written before that run, and this run now counts
+> as exploration. The text below is the one of 8 Dec.
 
 - **Question**, set before the run in [`PLAN.md`](../PLAN.md): the script of the branch, with the new SFT settings,
   is run once from scratch on an empty folder. Its package replaces the submission of 2 Dec if (a) the run ends

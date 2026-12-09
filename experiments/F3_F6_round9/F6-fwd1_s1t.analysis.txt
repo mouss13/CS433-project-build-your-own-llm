@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:22:56,972 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:22:56,974 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd1_s1t with step 31
+2026-12-08 21:22:57,379 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd1_s1t.raw_math.jsonl; same verdict as the official run on 339/347) ===
+arithmetic: n=200 | correct 31.5% | calculator 93.5% (correct when used 33.2%) | '####' 94.5% | no answer 0.5% | copied from question 22.5% | hit 512 tokens 3.0% | looping 4.0% | mean 73 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 50
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times the 90 times 37 equals the sum of all the numbers 90*x+37*x = 90*x+37*x.\nThus, 90x+37*x = 90*x+37*x.\nTherefore, 90x = 630.\nDividing both sides by 90 gives x = <|python_start|>50<|python_end|><|output_start|>50<|output_end|>50.\n#### 50'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number of dollars is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\n126 plus 390 is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+gsm8k_easy: n=147 | correct 19.7% | calculator 98.0% (correct when used 20.1%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.0% | looping 0.7% | mean 89 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 420
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Her bank account held $200 at the start and $420 at the end, for a total of $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThis week, Sally received $300 - $620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>-320\nThe weekly wage, $420, was withheld from Sally's wage, for a total of $420\n#### 420"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 23
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet store, Bob had 2 * 3 = <|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 orange fish.\nThus, he bought 6 + 17 = <|python_start|>6+17<|python_end|><|output_start|>23<|output_end|>23 white fish.\n#### 23'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 86.8% | defines the required function 97.8% | mean 159 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.split('\\s*', text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        result.append(list1[i])\n    return result'
+python_math: n=200 | correct 57.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    strawberrys = 230\n    friends = 6\n    \n    result = strawberrys // friends\n\n    return result'
+  --- wrong [python_math/WiugDz5NcHjAHgaG] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeonard invest 4 bags of pear . how many pear in each bag? If total 80 pear Leonard  invest.'
+      program: 'def solution() -> int:\n    """\n    Leonard invest 4 bags of pear . how many pear in each bag?\n    If total 80 pear Leonard  invest.\n    """\n    bags = 80\n    pear_per_bag = 0\n    \n    for i in range(bags):\n        pear_per_bag = int(pears_per_bag)\n        \n    result = pear_per_bag\n\n    return result'

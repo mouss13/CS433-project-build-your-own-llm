@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 02:55:43,769 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 02:55:43,771 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F3_fwd2_o83 with step 35
+2026-12-09 02:55:44,178 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F3_fwd2_o83.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 44.5% | calculator 87.0% (correct when used 48.9%) | '####' 77.5% | no answer 0.0% | copied from question 21.0% | hit 512 tokens 2.0% | looping 2.0% | mean 55 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-787\n298-787<|python_end|> divided by 2 is <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-787\n#### 489'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 85
+      Q: 'What is 709 minus 312?'
+      A: 'The second number is 709-312=<|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397.\nThe third number is 397-312=<|python_start|>397-312<|python_end|><|output_start|>85<|output_end|>85.\n#### 85'
+gsm8k_easy: n=147 | correct 21.8% | calculator 93.9% (correct when used 21.7%) | '####' 98.6% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 2.0% | looping 2.0% | mean 98 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 124809
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 0.03 × $0.03 = $<|python_start|>0.03*0.03<|python_end|><|output_start|>0.0009<|output_end|>0.00\nThe total cost is $0.0009 + $12.48 = $<|python_start|>0.0009+12.48<|python_end|><|output_start|>12.4809<|output_end|>12.4809\n#### 124809'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 428
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally received $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 from her bank account this week.\nThe weekly wage should be $300 / 7 = $<|python_start|>300/7<|python_end|><|output_start|>42.857142857142854<|output_end|>428.\n#### 428'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 89.0% | defines the required function 97.8% | mean 153 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n    for c in re.findall('\\b\\w+\\b',S):\n        if c:\n            return c"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(lists1,nested_lists):\n    result = []\n    for i in range(len(lists1) - 1):\n        if not lists1[i] == lists1[i + 1]:\n            result.append(lists1[i])\n    return result'
+python_math: n=200 | correct 48.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 299 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_amount = 80\n    \n    amount_taken = 18\n    \n    amount_remaining = initial_amount - amount_taken\n    \n    result = amount_remaining\n\n    return result'

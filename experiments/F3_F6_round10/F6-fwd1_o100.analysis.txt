@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:08:58,259 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:08:58,261 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd1_o100 with step 35
+2026-12-09 03:08:58,666 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F6_fwd1_o100.raw_math.jsonl; same verdict as the official run on 335/347) ===
+arithmetic: n=200 | correct 28.0% | calculator 75.0% (correct when used 36.7%) | '####' 91.0% | no answer 0.0% | copied from question 26.0% | hit 512 tokens 0.0% | looping 0.5% | mean 58 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 90 is 90*37.\nThe expression simplifies to 90x37.\nAnd the value of xy is 37x37.\nAnd the value of xy is 37x37.\nThe value of xy is 90x37.\nTherefore, xy = 90x37 = 37x.\n#### 37'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 1085
+      Q: 'What is 298 minus 787?'
+      A: 'First find the total number of pages is 298 + 787 = <|python_start|>298+787<|python_end|><|output_start|>1085<|output_end|>10857.\nThen subtract the number of pages found so far from the total number of pages find the combined total number of pages.\n#### 1085'
+gsm8k_easy: n=147 | correct 16.3% | calculator 89.8% (correct when used 16.7%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 0.7% | looping 1.4% | mean 86 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 48
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of each bolt is $0.03, so the total cost of the bolts is $0.03 x 16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48.\nDavid has $12 left after paying for the bolts, $12 - $12 = $<|python_start|>12-12<|python_end|><|output_start|>0<|output_end|>0.48 left.\n#### 48'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 570
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 at the start, and her weekly wage should be $420, so her weekly wage before the bank account was $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nSince Sally has already received $620 from her bank account, her weekly wage should be $620 - $50 = $<|python_start|>620-50<|python_end|><|output_start|>570<|output_end|>570.\n#### 570"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 82.4% | defines the required function 96.7% | mean 195 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.split(r'\\([A-Z]\\)', text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for l in list1: \n        result.append([x for x in list1 if l[0] == x])\n    for a in list2: \n        result.append([x for x in list2 if l[0] == a])\n    return result'
+python_math: n=200 | correct 53.5% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 311 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_start = 211\n    cherry_end = 65\n    \n    result = cherry_end - cherry_start\n\n    return result'
+  --- wrong [python_math/6R1P2sOy778rC6TQ] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nDiane had 165 Chocolate. Wm took 55 from him. Now How many Chocolate Diane have difference?'
+      program: 'def solution() -> int:\n    """\n    Diane had 165 Chocolate.\n    Wm took 55 from him.\n    Now How many Chocolate Diane have difference?\n    """\n    chocolate_diane_chocolate = 165\n    chocolate_diane_chocolate -= 55\n    difference = chocolate_diane_chocolate - chocolate_diane_chocolate\n    result = difference\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:11:14,700 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:11:14,702 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd4_st with step 31
+2026-12-08 21:11:15,123 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F4_fwd4_st.raw_math.jsonl; same verdict as the official run on 328/347) ===
+arithmetic: n=200 | correct 36.0% | calculator 87.5% (correct when used 39.4%) | '####' 93.0% | no answer 0.0% | copied from question 16.5% | hit 512 tokens 4.5% | looping 4.5% | mean 77 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 396000
+      Q: 'What is 90 times 37?'
+      A: '7 times 90 equals <|python_start|>7*90<|python_end|><|output_start|>630<|output_end|>630.\nThus, you have to multiply 630 by 37 to get 90 times 630 = <|python_start|>630*630<|python_end|><|output_start|>396900<|output_end|>396,000.\n#### 396,000'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: 'First find the age of the leaves on the minus sign: 298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-787\nThen subtract the age of the minus sign: 298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-787\n#### 489'
+gsm8k_easy: n=147 | correct 21.8% | calculator 97.3% (correct when used 22.4%) | '####' 98.6% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 1.4% | looping 2.0% | mean 93 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account held $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 dollars.\nHer weekly wage is $300, so Sally’s wage is $300 - $620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>320 dollars.\n#### 320'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 20
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet shop, Bob had 7 fish + 3 orange fish = <|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 orange fish.\nAt the store, he found that he now had twice as many orange fish as white fish, a total of 10 fish x 2 = <|python_start|>10*2<|python_end|><|output_start|>20<|output_end|>20 white fish.\n#### 20'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 90.1% | defines the required function 97.8% | mean 164 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n  text = re.search(r"\\b\\w{4,}\\b", text)\n  if text:\n    return text.strip()\n  else:\n    return None'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'from itertools import combinations \ndef intersection_nested_lists(nums):\n    result = []\n    for i in range(len(nums)):\n        if all(nums[i] == nums[i + 1] for i in range(len(nums))):\n            result.append(i)\n    return result'
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 287 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_cherry_now = 65\n    \n    result = cherry_cherry_now - cherry_cherry_cherry_now\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen. James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen_James = 34\n    Pen_Bethany = 41\n    Pen_Bethany = Pen_Bethany - Pen_James\n    result = Pen_Bethany\n\n    return result'

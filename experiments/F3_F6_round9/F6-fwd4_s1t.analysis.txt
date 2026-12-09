@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:27:46,697 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:27:46,700 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd4_s1t with step 31
+2026-12-08 21:27:47,125 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd4_s1t.raw_math.jsonl; same verdict as the official run on 333/347) ===
+arithmetic: n=200 | correct 38.0% | calculator 94.5% (correct when used 39.7%) | '####' 95.0% | no answer 0.0% | copied from question 20.0% | hit 512 tokens 1.5% | looping 1.0% | mean 58 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: 'First find the total number of pages we have by adding the number of rows and the number of columns: 298 + 787 = <|python_start|>298+787<|python_end|><|output_start|>1085<|output_end|>1085\nThen subtract the number of pages we have by finding the combined number of pages: 1085 - 787 = <|python_start|>1085-787<|python_end|><|output_start|>298<|output_end|>298\n#### 298'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 229
+      Q: 'What is 5 plus 34?'
+      A: 'The number is 5 + 34 = <|python_start|>5+34<|python_end|><|output_start|>39<|output_end|>39.\nThe number is 39 × 5 + 34 = <|python_start|>39*5+34<|python_end|><|output_start|>229<|output_end|>229.\n#### 229'
+gsm8k_easy: n=147 | correct 17.7% | calculator 99.3% (correct when used 17.8%) | '####' 98.6% | no answer 0.7% | copied from question 8.2% | hit 512 tokens 0.7% | looping 0.7% | mean 87 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 280
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received $300 - $200 = $<|python_start|>300-200<|python_end|><|output_start|>100<|output_end|>100.\nThe bank account held $100 x 7 = $<|python_start|>100*7<|python_end|><|output_start|>700<|output_end|>700.\nThe total amount withheld is $700 - $420 = $<|python_start|>700-420<|python_end|><|output_start|>280<|output_end|>280.\n#### 280'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 14
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet store, Bob had 3 orange fish + 4 white fish = <|python_start|>3+4<|python_end|><|output_start|>7<|output_end|>7 fish.\nSince he had twice as many orange fish as white fish, he bought 7 fish * 2 = <|python_start|>7*2<|python_end|><|output_start|>14<|output_end|>14 white fish.\n#### 14'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 73.6% | defines the required function 97.8% | mean 213 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n  return re.split('\\s+', S))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in range(len(list1) - 1):\n        if list1[i] == list2[i]:\n            result.append(list1[i])\n        elif list1[i] == list2[i]:\n            result.append(list2[i])\n    return result'
+python_math: n=200 | correct 53.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    raspberry_taken = 18\n    raspberry_Bonnie = initial_raspberry - raspberry_taken\n    result = raspberry_Bonnie\n\n    return result'
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    total_strawberries = 230\n    num_friends = 6\n    \n    result = total_strawberries // num_friends\n\n    return result'

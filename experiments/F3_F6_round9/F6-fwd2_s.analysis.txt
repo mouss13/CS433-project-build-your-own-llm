@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:24:59,585 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:24:59,588 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd2_s with step 33
+2026-12-08 21:25:00,006 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd2_s.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 27.0% | calculator 91.5% (correct when used 29.5%) | '####' 83.0% | no answer 0.0% | copied from question 20.0% | hit 512 tokens 3.0% | looping 3.0% | mean 76 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe number is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 0
+      Q: 'What is 298 minus 787?'
+      A: "First find the total number of pages we have by adding the number of rows of the first two numbers: 298 + 787 = <|python_start|>298+787<|python_end|><|output_start|>1085<|output_end|>1085\nThen subtract the number of pages of the second two numbers from the total number of pages to find the number of smaller numbers: 1085 - 1085 = <|python_start|>1085-1085<|python_end|><|output_start|>0<|output_end|>0\nThen multiply that number by the length of one smaller number to find the larger number's page count: 0"
+gsm8k_easy: n=147 | correct 21.1% | calculator 95.2% (correct when used 22.1%) | '####' 100.0% | no answer 0.0% | copied from question 6.1% | hit 512 tokens 0.0% | looping 1.4% | mean 87 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "To find out how much Sally's wage was, we need to find out how much her current weekly wage is.\nThe total amount of money Sally received from her bank account is $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nSince Sally received no other money into her bank account this week, thus, her wage is $300 - $620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>-320.\n#### 320"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 1
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: "Let's say the number of white fish Bob bought at the store is W.\nSince he had twice as many orange fish as white fish, he bought 2W orange fish.\nWhen he added 17 fish from the pet store, he found that he now had 2W + 17 fish in his pond.\nHe also bought W/2 white fish.\nThe total number of fish he had in his pond is 2W + 17 = 3W/2.\nWe know that he had twice as many orange fish as white fish, so 3W = 2W.\nHe bought 2W/2 white fish, which is equal to 2W/2 = 1 white fish.\nTherefore, Bob bought 1 white fish at the store.\n#### 1\nThe answer is: 1"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 93.4% | defines the required function 97.8% | mean 156 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for a, b in zip(list1, list2, list3):\n        if (list1[a] == list2[b] and list2[b] == list3[a]):\n            result.append(a)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'import math\ndef first_Digit(n) : \n    fact = 1\n    for i in range(2,n + 1) : \n        fact = fact * i \n        while (fact % 10 == 0) : \n            fact = int(fact / 10) \n    while (fact >= 10) : \n        fact = int(fact / 10) \n    return math.floor(fact) '
+python_math: n=200 | correct 55.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 299 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_now = 65\n    \n    result = cherry_now - cherry_cherry\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    raspberry_from_Vanessa = 18\n    raspberry_from_Bonnie = 18\n    \n    total_raspberry = initial_raspberry + raspberry_from_Vanessa + raspberry_from_Bonnie\n    \n    result = total_raspberry\n\n    return result'

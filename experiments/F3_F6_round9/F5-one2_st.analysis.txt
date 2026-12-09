@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:22:28,513 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:22:28,515 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_one2_st with step 31
+2026-12-08 21:22:28,922 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F5_one2_st.raw_math.jsonl; same verdict as the official run on 343/347) ===
+arithmetic: n=200 | correct 28.5% | calculator 76.0% (correct when used 36.8%) | '####' 95.0% | no answer 2.5% | copied from question 9.0% | hit 512 tokens 3.5% | looping 3.5% | mean 67 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 486
+      Q: 'What is 126 plus 390?'
+      A: '6Sixteen is 6*16=<|python_start|>6*16<|python_end|><|output_start|>96<|output_end|>96.\n96+390 is <|python_start|>96+390<|python_end|><|output_start|>486<|output_end|>486.\n#### 486'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 205
+      Q: 'What is 298 minus 787?'
+      A: 'The number is 298 minus 787, which is equal to 205.\nSo, 298 minus 787 is equal to 205.\n#### 205\nThe answer is: 205'
+gsm8k_easy: n=147 | correct 19.7% | calculator 94.6% (correct when used 20.1%) | '####' 96.6% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.0% | looping 2.0% | mean 95 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 410
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Let's say Sally had received x dollars from her bank account.\nThe total amount of money in her bank account now is x + $200.\nThis week, Sally received no money into her bank account, so we have the equation x + 0.5x = 420.\nWe can therefore set up an equation by multiplying 0.5x by 0.5: x + 0.5x = 420.\nCombining like terms, we get 2x = 420.\nDividing both sides by 2, we find that x = 210.\nThis means that Sally had received $210 per week from her bank account.\nSince she received no other money, we have to take out the $200 from her bank account.\nTherefore, Sally had a total of 210 + 200 = <|python_start|>210+200<|python_end|><|output_start|>410<|output_end|>410 dollars.\n#### 410"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 7
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'He had 7 fish and he was charged $17 for a mixed tank of both white and orange fish so he had 7+17 = <|python_start|>7+17<|python_end|><|output_start|>24<|output_end|>24 fish\nHe was charged $17 for his orange fish and he was charged $24 for his white fish so he bought 24-17 = <|python_start|>24-17<|python_end|><|output_start|>7<|output_end|>7 white fish\n#### 7'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 173 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n string = re.sub('[\\w-zA-Z0-9]', '', string) \\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      "
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1):\n    result = []\n    for l in list1:\n        result.append(l)\n    return result'
+python_math: n=200 | correct 57.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    total_strawberries = 230\n    friends = 6\n    \n    result = total_strawberries // friends\n    \n\n    return result'
+  --- wrong [python_math/7RN6ZHD08b6KHdCG] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVictoria had 127 strawberry. Nancy get hold of some strawberry. Now Victoria has 34  strawberry. How many did Nancy get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Victoria had 127 strawberry.\n    Nancy get hold of some strawberry.\n    Now Victoria has 34  strawberry.\n    How many did Nancy get hold ofs?\n    """\n    Victoria_strawberry = 127\n    Nancy_strawberry = 34\n    \n    Nancy_strawberry = Nancy_strawberry - Victoria_strawberry\n    \n    result = Nancy_strawberry\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 01:44:38,935 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 01:44:38,938 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final5/chatsft_checkpoints/d12_final_b1_sft3_st with step 31
+2026-12-09 01:44:39,348 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final5/b1_sft3_st.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 26.0% | calculator 92.0% (correct when used 28.3%) | '####' 90.5% | no answer 0.5% | copied from question 14.0% | hit 512 tokens 3.0% | looping 3.0% | mean 79 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 270
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 37 is multiplied by itself three times.\nSo, 37 * x = 90 * 3.\nThis simplifies to 630 = 90x.\nAnd therefore, the number of times 630 is multiplied by itself three times is 90 * 3 = <|python_start|>90*3<|python_end|><|output_start|>270<|output_end|>270.\n#### 270'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: 'Find the number of bacteria by multiplying the number of letters by the number of bacteria per letter: 298 *  bacteria = <|python_start|>298* bacteria<|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|py'
+gsm8k_easy: n=147 | correct 22.4% | calculator 98.0% (correct when used 22.2%) | '####' 100.0% | no answer 0.0% | copied from question 6.1% | hit 512 tokens 0.7% | looping 0.7% | mean 86 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account currently holds $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThus, Sally has only $620 - $300 = $<|python_start|>620-300<|python_end|><|output_start|>320<|output_end|>320 that is withheld from her wage.\n#### 320"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 38
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: '3 orange fish were sold out of the mixed tank, so 3 x 17 = <|python_start|>3*17<|python_end|><|output_start|>51<|output_end|>51 fish were sold.\n4 white fish were added out of the mixed tank, so 4 + 51 = <|python_start|>4+51<|python_end|><|output_start|>55<|output_end|>55 fish were added.\nBob bought 55 - 17 = <|python_start|>55-17<|python_end|><|output_start|>38<|output_end|>38 white fish.\n#### 38'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 81.3% | defines the required function 96.7% | mean 147 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('\\S', '',text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list(map(list1.__add__, list2)) \n    return result'
+python_math: n=200 | correct 56.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 289 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_start = 211\n    cherry_end = 65\n    \n    cherry_end = cherry_end - cherry_start\n    \n    result = cherry_end\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    initial_raspberry = initial_raspberry - 18\n    \n    result = initial_raspberry\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 02:59:33,835 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 02:59:33,837 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd1_o83 with step 35
+2026-12-09 02:59:34,239 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F4_fwd1_o83.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 34.0% | calculator 86.0% (correct when used 37.8%) | '####' 94.0% | no answer 0.0% | copied from question 16.0% | hit 512 tokens 3.5% | looping 4.5% | mean 82 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: '\n#### 390'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '� we know that 298 minus 787 is � we can subtract 787 from 298 to get the number of other numbers.\nSo, 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489 is the number of other numbers.\n#### 489'
+gsm8k_easy: n=147 | correct 17.0% | calculator 93.9% (correct when used 18.1%) | '####' 97.3% | no answer 0.0% | copied from question 13.6% | hit 512 tokens 2.7% | looping 2.7% | mean 100 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she received no other money into her bank account this week, so her weekly wage is $300 + $200 = $<|python_start|>300+200<|python_end|><|output_start|>500<|output_end|>500.\nHer bank account has $500 and she has $200 left, so there is $500 - $200 = $<|python_start|>500-200<|python_end|><|output_start|>300<|output_end|>300 that Sally has withheld from her wage.\n#### 300"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 68
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet store, there were 17 fish that were orange, so there were 2 * 17 = <|python_start|>2*17<|python_end|><|output_start|>34<|output_end|>34 orange fish.\nAs the sales assistant at the pet shop dip out 17 fish, there were twice as many orange fish as white fish, so 34 * 2 = <|python_start|>34*2<|python_end|><|output_start|>68<|output_end|>68 white fish.\n#### 68'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 0.0% | empty 0.0% | valid Python 78.0% | defines the required function 97.8% | mean 177 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  string = re.sub('[a-zA-z0-9]', r'\\\\', string)\n  return string.lower()"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = []\n    for i in list1:\n        result.append(list2[i])\n    return result'
+python_math: n=200 | correct 47.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    \n    george = 65\n    \n    result = george\n\n    return result'
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.\n    If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberry_per_friend = 14\n    \n    total_strawberry_per_friend = num_strawberry_per_friend * num_friends\n    \n    num_john_strawberry_john = total_strawberry_per_friend * num_john_strawberry_per_friend\n    \n    result = num_john_strawberry_john\n\n    return result'

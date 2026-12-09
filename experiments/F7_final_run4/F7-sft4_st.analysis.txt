@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 01:46:06,270 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 01:46:06,271 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final5/chatsft_checkpoints/d12_final_b1_sft4_st with step 31
+2026-12-09 01:46:06,681 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final5/b1_sft4_st.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 35.0% | calculator 90.5% (correct when used 37.6%) | '####' 75.0% | no answer 0.0% | copied from question 19.5% | hit 512 tokens 1.0% | looping 1.0% | mean 60 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: 'To find the value of the subtraction expression, we can use the operator of parentheses. This expression simplifies to 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\nThe value of the expression simplifies to -489 / -787 = -$<|python_start|>-489/-787<|python_end|><|output_start|>0.6213468869123253<|output_end|>0.6213468869123253.\n#### 298'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 170
+      Q: 'What is 5 plus 34?'
+      A: 'The number of bacteria in the aquarium is 5*34=<|python_start|>5*34<|python_end|><|output_start|>170<|output_end|>170\nSo the equation is 5+34=170\n#### 170'
+gsm8k_easy: n=147 | correct 21.8% | calculator 97.3% (correct when used 21.7%) | '####' 99.3% | no answer 0.0% | copied from question 12.9% | hit 512 tokens 0.7% | looping 0.7% | mean 92 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 220
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "If Sally's bank account held $200 at the start of the week, and her weekly wage is $300, there were $200 - $420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220 withheld from her wage.\n#### 220"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 24
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: '3 orange fish were sold out, so now there are 3 orange fish + 4 white fish = <|python_start|>3+4<|python_end|><|output_start|>7<|output_end|>7 fish in the pond.\nAs we know that he added 17 fish to the pond, this means he bought 7 fish + 17 fish = <|python_start|>7+17<|python_end|><|output_start|>24<|output_end|>24 white fish.\n#### 24'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 83.5% | defines the required function 97.8% | mean 157 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n    result = re.sub(r"\\s+(\\w+)", string)\n    return result'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list(map(list,list1)) \n    return result'
+python_math: n=200 | correct 59.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Richard_flower = 292\n    Erica_flower = 40\n    \n    result = Erica_flower - Richard_flower\n    \n\n    return result'
+  --- wrong [python_math/6T8MqYRD468BfeRP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeslie had 160 Bread. Katharine clutched some Bread. Now Leslie has 19  Bread. How many did Katharine clutcheds?'
+      program: 'def solution() -> int:\n    """\n    Leslie had 160 Bread.\n    Katharine clutched some Bread.\n    Now Leslie has 19  Bread.\n    How many did Katharine clutcheds?\n    """\n    Leslie_bread = 160\n    Katharine_bread = 19\n    \n    result = Katharine_bread - Leslie_bread\n    \n\n    return result'

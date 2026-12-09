@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:23:23,974 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:23:23,976 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd1_s with step 33
+2026-12-08 21:23:24,399 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd1_s.raw_math.jsonl; same verdict as the official run on 330/347) ===
+arithmetic: n=200 | correct 32.0% | calculator 97.0% (correct when used 33.0%) | '####' 94.5% | no answer 0.0% | copied from question 19.5% | hit 512 tokens 0.5% | looping 1.5% | mean 62 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 787
+      Q: 'What is 298 minus 787?'
+      A: 'First find the total number of pages we have by adding the number of pages we find in both groups: 298 + 787 = <|python_start|>298+787<|python_end|><|output_start|>1085<|output_end|>1085 pages\nThen subtract the number of pages of the smaller group from the number of pages of the larger group to find the overall number of pages: 1085 - 298 = <|python_start|>1085-298<|python_end|><|output_start|>787<|output_end|>787 pages\n#### 787'
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 150
+      Q: 'What is 30 times 15?'
+      A: 'The number is 30 × 15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450.\nThus, 450/3 = <|python_start|>450/3<|python_end|><|output_start|>150.0<|output_end|>150.0.\n#### 150'
+gsm8k_easy: n=147 | correct 22.4% | calculator 95.2% (correct when used 22.9%) | '####' 99.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.7% | looping 2.0% | mean 88 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 4.4928
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: "The bolts cost $0.03 a bolt and he has $12.48 so that's 0.03*12.48 = $<|python_start|>0.03*12.48<|python_end|><|output_start|>0.3744<|output_end|>0.3744\nThe bolts cost $0.03 a bolt and he has $12.48 so that's 0.03*12.48 = $<|python_start|>0.03*12.48<|python_end|><|output_start|>0.3744<|output_end|>0.3744\nThe bolts cost $0.03 a bolt and he has $12.48 so that's 0.03*12.48 = $<|python_start|>0.03*12.48<|python_end|><|output_start|>0.3744<|output_end|>0.3744\nThe price of the bolts is $0.3744 and he has $12.48 so that's 0.3744*12 = $<|python_start|>0.3744*12<|python_end|><|output_start|>4.4928<|output_end|>4.4928\n#### 4.4928"
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 1820
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Her bank account held $200 at the start of the week, and each week has 7 days, so her weekly wage before receiving a wage is $200 * 7 = $<|python_start|>200*7<|python_end|><|output_start|>1400<|output_end|>1400.\nThe bank account now holds $420, and she received a wage of $1400 to have $420, so her wage was $1400 + $420 = $<|python_start|>1400+420<|python_end|><|output_start|>1820<|output_end|>1820.\n#### 1820'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 172 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub(r'[\\.]', '\\\\', text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for l in list1, list2, list3 in zip(list1, list2, list3):\n        if l not in result:\n            result.append(l)\n    return result'
+python_math: n=200 | correct 59.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 295 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_cherry = 65\n    \n    result = cherry_cherry - cherry_cherry\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    raspberry_from_Vanessa = 18\n    \n    raspberry_from_Bonnie = initial_raspberry - raspberry_from_Vanessa\n    \n    result = raspberry_from_Bonnie\n\n    return result'

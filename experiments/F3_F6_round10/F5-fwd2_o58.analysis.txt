@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:05:51,075 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:05:51,078 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_fwd2_o58 with step 34
+2026-12-09 03:05:51,485 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F5_fwd2_o58.raw_math.jsonl; same verdict as the official run on 337/347) ===
+arithmetic: n=200 | correct 32.5% | calculator 90.5% (correct when used 35.9%) | '####' 93.5% | no answer 0.0% | copied from question 11.0% | hit 512 tokens 1.5% | looping 2.5% | mean 63 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 0
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of items added: 126 items + 390 items = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516 items\nThen subtract the number of items added from the total number of items to find the number of items covered in 516 items: 516 items - 516 items = <|python_start|>516-516<|python_end|><|output_start|>0<|output_end|>0 items\n#### 0'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 191
+      Q: 'What is 298 minus 787?'
+      A: 'The number of these two numbers is 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\n subtracting 489 from both numbers gives 298 - 489 = <|python_start|>298-489<|python_end|><|output_start|>-191<|output_end|>-191.\n#### 191'
+gsm8k_easy: n=147 | correct 23.1% | calculator 98.0% (correct when used 23.6%) | '####' 98.0% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 0.7% | looping 0.7% | mean 91 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 25900
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally has received a wage of $300 x 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nThis week, Sally has received a wage of $200 x 7 = $<|python_start|>200*7<|python_end|><|output_start|>1400<|output_end|>1400.\nThe total wage of Sally’s wage is $2100 + $1400 = $<|python_start|>2100+1400<|python_end|><|output_start|>3500<|output_end|>3500.\nThis week, Sally has received a wage of $3500 x 7 = $<|python_start|>3500*7<|python_end|><|output_start|>24500<|output_end|>24500.\nThe total wage of Sally’s wage is $24500 + $1400 = $<|python_start|>24500+1400<|python_end|><|output_start|>25900<|output_end|>25900.\n#### 25900'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 11.5
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond, which he had 3 orange juice boxes sold to. He decided he wanted to get some more, so he went to the pet store and bought twice as many orange juice boxes as white fish. He had 2 * 3 = <|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 orange juice boxes of white fish.\nThe total number of orange juice boxes he bought is 6 orange juice boxes + 17 fish boxes = <|python_start|>6+17<|python_end|><|output_start|>23<|output_end|>23 orange juice boxes\nThe number of white fish he bought is 23 orange juice boxes / 2 orange juice boxes sold to white fish = <|python_start|>23/2<|python_end|><|output_start|>11.5<|output_end|>11.5 white fish\n#### '
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 81.3% | defines the required function 97.8% | mean 179 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) for el in pair]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 0; \n    i = 2;  \n    while (i <= n) : \n        return n % 10 + i; \n        i = i + 2;  \n    return i; '
+python_math: n=200 | correct 47.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 284 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    result = cherry_george - cherry_curtis\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_boby = 80\n    initial_vanessa = 18\n    initial_boby = initial_boby - initial_vanessa\n    result = initial_boby\n\n    return result'

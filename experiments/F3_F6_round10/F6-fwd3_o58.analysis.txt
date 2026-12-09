@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:11:51,774 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:11:51,776 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd3_o58 with step 34
+2026-12-09 03:11:52,189 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F6_fwd3_o58.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 44.5% | calculator 91.0% (correct when used 48.9%) | '####' 90.0% | no answer 0.0% | copied from question 19.5% | hit 512 tokens 3.5% | looping 4.0% | mean 72 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 3
+      Q: 'What is 126 plus 390?'
+      A: '```python\ndef is_sum == 0\n    """\n    126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\n    """\n    number = 516 / 3\n    result = number\n\n    return result\n```'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 8.15
+      Q: 'What is 298 minus 787?'
+      A: 'First, we find out what is the number of times we need to subtract 787 from the number of times we need: 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\nThen, we divide the number of times we need by the number of minutes per hour: 489 / 60 = <|python_start|>489/60<|python_end|><|output_start|>8.15<|output_end|>8.15.\n#### 8.15'
+gsm8k_easy: n=147 | correct 22.4% | calculator 98.6% (correct when used 21.4%) | '####' 100.0% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 0.7% | looping 1.4% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 7.68
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: "The bolts cost $0.03 a bolt and he wants to buy 16 bolts so that's 0.03*16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48\nThe bolts cost $0.48 and he wants to buy 16 bolts so that's 0.48*16 = $<|python_start|>0.48*16<|python_end|><|output_start|>7.68<|output_end|>7.68\n#### 7.68"
+  --- wrong [gsm8k_easy/963] expected 147 | extracted 5.5
+      Q: 'Alex, Stan, and Adelwolfe are trying to catch them all, Pokemon that is.  Together they have caught 339 Pokemon.  Alex has caught 5 more than Stan, and Stan has caught 13 less than 4 times as many as Adelwolfe has caught. How many Pokemon h'
+      A: 'Let M be the number of Pokemon caught by Alex.\nStan has caught M-5 stamps.\nStan has caught (M-5)+13=4M-13=9 stamps.\nSo, 4M=9+13=<|python_start|>9+13<|python_end|><|output_start|>22<|output_end|>22.\nStan has caught M=22/4=<|python_start|>22/4<|python_end|><|output_start|>5.5<|output_end|>5.5 Pokemon.\n#### 5.5'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 89.0% | defines the required function 96.7% | mean 155 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n  result = re.sub('[\\W_]+', '', S) return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):  \n    result = []\n    for a in list1: \n        result.append(a)\n    for b in list2: \n        result.append(b)\n    for c in list3: \n        if len(result) == 2: \n            result.append(result[0]) \n    return result '
+python_math: n=200 | correct 55.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 298 chars
+  --- wrong [python_math/GNlwwsqJ3dC2zKOD] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nStephen wants to split 230 strawberrys among 6 friends. How many would each friend come by?'
+      program: 'def solution() -> int:\n    """\n    Stephen wants to split 230 strawberrys among 6 friends.\n    How many would each friend come by?\n    """\n    strawberrys = 230\n    friends = 6\n    \n    each_friend = strawberrys // friends\n    \n    result = each_friend\n\n    return result'
+  --- wrong [python_math/7RN6ZHD08b6KHdCG] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVictoria had 127 strawberry. Nancy get hold of some strawberry. Now Victoria has 34  strawberry. How many did Nancy get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Victoria had 127 strawberry.\n    Nancy get hold of some strawberry.\n    Now Victoria has 34  strawberry.\n    How many did Nancy get hold ofs?\n    """\n    strawberry = 127\n    nancy = 34\n    \n    result = nancy\n\n    return result'

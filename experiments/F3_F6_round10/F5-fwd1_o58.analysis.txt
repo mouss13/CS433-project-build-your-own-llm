@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:04:37,809 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:04:37,811 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_fwd1_o58 with step 34
+2026-12-09 03:04:38,219 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F5_fwd1_o58.raw_math.jsonl; same verdict as the official run on 336/347) ===
+arithmetic: n=200 | correct 40.0% | calculator 86.5% (correct when used 45.1%) | '####' 90.0% | no answer 0.0% | copied from question 12.0% | hit 512 tokens 2.0% | looping 4.0% | mean 65 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 11100
+      Q: 'What is 90 times 37?'
+      A: '90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThus, 90 times 3330 equals <|python_start|>3330*3330<|python_end|><|output_start|>11088900<|output_end|>11,100.\n#### 11,100'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of items added: 126 items + 390 items = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516 items\nThen subtract the number of items added from the total number of items to find the number of items after finding: 516 items - 126 items = <|python_start|>516-126<|python_end|><|output_start|>390<|output_end|>390 items\n#### 390'
+gsm8k_easy: n=147 | correct 15.6% | calculator 96.6% (correct when used 15.5%) | '####' 99.3% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 0.7% | looping 0.7% | mean 91 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 1320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received $200 x 7 = $<|python_start|>200*7<|python_end|><|output_start|>1400<|output_end|>1400.\nThus, she had $420 - $200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220 left her bank account.\nHer wage, which was $300, was $220 x 7 = $<|python_start|>220*7<|python_end|><|output_start|>1540<|output_end|>1540.\nThus, withheld $1540 - $220 = $<|python_start|>1540-220<|python_end|><|output_start|>1320<|output_end|>1320 was withheld from Sally’s wage.\n#### 1320'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 37
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had a total of 7 fish in his pond.\nHe then added 3 orange fish to the same amount, so he had a total of 7 + 3 = <|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 fish.\nAfter adding the 17 fish that he had left, he found that he now had twice as many orange fish as white fish, meaning he had 10 x 2 = <|python_start|>10*2<|python_end|><|output_start|>20<|output_end|>20 orange fish.\nThe total number of orange fish he bought is 20 orange fish + 17 fish = <|python_start|>20+17<|python_end|><|output_start|>37<|output_end|>37 fish\n#### 37'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 86.8% | defines the required function 97.8% | mean 242 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n    # Remove alphanumeric characters from the string\n    return text.replace('\\n', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').replace('\\t', '').r"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for i in list1:\n        if list1[i] == list2[i]:\n            result.append(i)\n    return result'
+python_math: n=200 | correct 47.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_bobbie = 80\n    initial_bobbie -= 18\n    initial_bobbie += 18\n    result = initial_bobbie\n\n    return result'

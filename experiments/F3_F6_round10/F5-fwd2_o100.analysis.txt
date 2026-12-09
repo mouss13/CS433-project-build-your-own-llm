@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:05:26,397 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:05:26,399 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F5_fwd2_o100 with step 35
+2026-12-09 03:05:26,881 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F5_fwd2_o100.raw_math.jsonl; same verdict as the official run on 334/347) ===
+arithmetic: n=200 | correct 19.5% | calculator 62.0% (correct when used 29.0%) | '####' 91.0% | no answer 2.0% | copied from question 17.5% | hit 512 tokens 1.0% | looping 3.0% | mean 70 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'Let x be the number of times 90 is 90.\nThe expression simplifies to 9x.\nAnd therefore, the value of x= 90.\nSo, the number of times 37 is 9x= 37.\nAnd therefore, the value of x= <|python_start|>37<|python_end|><|output_start|>37<|output_end|>37.\n#### 37'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 390
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of items added: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 390Subtracting 390 from 126: 126 plus 3'
+gsm8k_easy: n=147 | correct 13.6% | calculator 91.2% (correct when used 14.2%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 0.7% | looping 0.7% | mean 85 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "This week has 7 days, so Sally's wage is now $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620This week\nIf her weekly wage is $300, after 7 days, she had $300 - $620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>-320 left her bank account this week.\n#### 320"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 41
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'If he had twice as many orange fish as white fish, he found a total of 2*17 = <|python_start|>2*17<|python_end|><|output_start|>34<|output_end|>34 orange fish.\nIf he had 7 fish in his tank at the pet store, he found 34+7 = <|python_start|>34+7<|python_end|><|output_start|>41<|output_end|>41 white fish.\n#### 41'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 5.5% | empty 0.0% | valid Python 86.8% | defines the required function 96.7% | mean 161 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def flatten(list1, list2):\n    result = [yield from flatten(list1) for y in list1]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 0;\n    elif (n <= 2) : \n        return 1; \n    else : \n        return n % 10 + first_Digit(n) '
+python_math: n=200 | correct 48.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    result = cherry_george - cherry_curtis\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 0\n    initial_raspberry = 80\n    initial_raspberry = initial_raspberry - 18\n    result = initial_raspberry\n\n    return result'

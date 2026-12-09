@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 01:40:15,721 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 01:40:15,725 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final5/chatsft_checkpoints/d12_final_b1_sft1 with step 174
+2026-12-09 01:40:16,265 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final5/b1_sft1.raw_math.jsonl; same verdict as the official run on 342/347) ===
+arithmetic: n=200 | correct 6.5% | calculator 11.5% (correct when used 17.4%) | '####' 84.0% | no answer 3.0% | copied from question 13.0% | hit 512 tokens 14.0% | looping 14.0% | mean 156 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 9450
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to divide 90 by 10.\n90 divided by 10 is 9.\nSo, 90 times 37 is 9 x 37 = 630.\nTherefore, 630 times 37 is 630.\nTo find 630 times 37, we can multiply 630 by 37.\n630 x 37 = 18900.\nSo, 18900 times 37 is 18900.\nTo find 18900 times 37, we can divide 18900 by 37.\n18900 x 37 = 18900.\nSo, 18900 times 37 is 18900.\nTo find 18900 times 37, we can multiply 18900 by 37.\n18900 x 37 = 9450.\nSo, 9450 times 37 is 9450.\nTo find 9450 times 37, we can multiply 9450 by 37.\n9450 x 37 = 10950.\nSo, 10950 times 37 is 10950.\nTo find 10950 times 37, we can multiply 10950 by 37.\n10950 x 37 = 12925.\nSo, 12925 times 37 is 12925.\nTo find 12925 times 37, we can multiply 12925 by 37.\n12925 x 37 = 1'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 456
+      Q: 'What is 126 plus 390?'
+      A: 'To find the value of one number in the sequence, we need to add 390 to the number.\nThe number is 126 + 390 = 426.\nTo find the value of one number in the sequence, we need to add 426 to the number.\nThe number is 126 + 390 = 456.\nTherefore, 126 + 390 = 456.\n#### 456\nThe answer is: 456'
+gsm8k_easy: n=147 | correct 17.7% | calculator 5.4% (correct when used 12.5%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 1.4% | looping 1.4% | mean 116 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.40\nDavid started with $12.48, so he has $12.48 - $4.40 = $11 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 40
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account currently holds $200, and she has received no other money into her bank account this week.\nHer weekly wage should be $300, so her current wage is $300.\nTo find out how many dollars were withheld, we need to subtract her current wage from her desired wage.\nHer desired wage is $420, so her current wage is $420 - $200 = $220.\nHer weekly wage should be $300, so her current wage is $300 - $220 = $40.\nTo find out how many dollars were withheld, we need to subtract her current wage from her desired wage.\nHer current wage is $40, so her desired wage is $40.\nTo find out how many dollars were withheld, we need to subtract her current wage from her desired wage.\nHer current wage is"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 91.2% | defines the required function 97.8% | mean 162 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n    alphanumeric_string = re.sub(r'[\\W_]+', '', string)    \n    return string.lower().replace(' ','')"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list1.intersection(set(list1)) + list2.intersection(set(list2))  \n    return result'
+python_math: n=200 | correct 57.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Bonnie had 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    initial_raspberry = initial_raspberry - 18\n    \n    result = initial_raspberry\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    pen_initial = 41\n    pen_taken = 34\n    pen_taken_now = pen_initial - pen_taken\n    pen_taken_now = pen_taken_now - pen_taken_now\n    result = pen_taken_now\n\n    return result'

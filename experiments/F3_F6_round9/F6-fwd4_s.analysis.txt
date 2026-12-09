@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:28:23,748 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:28:23,751 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F6_fwd4_s with step 33
+2026-12-08 21:28:24,163 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F6_fwd4_s.raw_math.jsonl; same verdict as the official run on 338/347) ===
+arithmetic: n=200 | correct 36.5% | calculator 93.0% (correct when used 38.7%) | '####' 85.5% | no answer 0.5% | copied from question 12.0% | hit 512 tokens 3.0% | looping 3.5% | mean 71 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: '126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThen, 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: "First find the number of tens in 298: 298 tens - 787 tens = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489 tens\nThen subtract the number of tens she's already in to find the number of tens in the next <|python_start|>298<|python_end|><|output_start|>298<|output_end|>298 tens\n#### 298"
+gsm8k_easy: n=147 | correct 16.3% | calculator 93.9% (correct when used 15.2%) | '####' 100.0% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 0.0% | looping 0.7% | mean 88 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 0
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bolts cost $0.03 each and David has $12.48 - $0.03 = $<|python_start|>12.48-0.03<|python_end|><|output_start|>12.450000000000001<|output_end|>1\nThe left price of each bolt is $12.48/16 = $<|python_start|>12.48/16<|python_end|><|output_start|>0.78<|output_end|>0.78\n#### 0'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'To find the number of dollars withheld, we need to find the amount of money withheld every week.\nSince Sally has already received $300, and her bank account held $200, this means there was $200 - $300 = $<|python_start|>200-300<|python_end|><|output_start|>-100<|output_end|>-100 withheld every week.\nSince$420 is less than $100, then there was $420 - $100 = $<|python_start|>420-100<|python_end|><|output_start|>320<|output_end|>320 withheld every week.\n#### 320'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 81.3% | defines the required function 97.8% | mean 173 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('[\\.]', '', text))"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,list3):\n    result = []\n    for l in list1, l in list2, l in list3:\n        if len(l) > len(list1):\n            result.append(l)\n    return result'
+python_math: n=200 | correct 59.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 306 chars
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    total_flowers = 292\n    \n    total_clasped = 40\n    \n    result = total_clasped - total_flowers\n\n    return result'
+  --- wrong [python_math/rMuNuE3aSgxEAOyx] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBernard has 152 Marbles. George gave him 192 more. How many Marbles does Bernard have to sum?'
+      program: 'def solution() -> int:\n    """\n    Bernard has 152 Marbles.\n    George gave him 192 more.\n    How many Marbles does Bernard have to sum?\n    """\n    total_marbles = 152\n    \n    george_gave = 192\n    \n    total_marbles = total_marbles - george_gave\n    \n    result = total_marbles\n\n    return result'

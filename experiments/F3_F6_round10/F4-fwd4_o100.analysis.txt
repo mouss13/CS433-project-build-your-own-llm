@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:02:47,586 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:02:47,588 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd4_o100 with step 35
+2026-12-09 03:02:47,996 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F4_fwd4_o100.raw_math.jsonl; same verdict as the official run on 332/347) ===
+arithmetic: n=200 | correct 41.0% | calculator 67.5% (correct when used 59.3%) | '####' 94.0% | no answer 0.0% | copied from question 21.0% | hit 512 tokens 4.5% | looping 4.5% | mean 76 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 298
+      Q: 'What is 298 minus 787?'
+      A: '��298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>489 is the number of parts in the equation.\nThus, the expression simplifies to 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>489.\nTherefore, the value of the expression is 298 minus 787.\n#### 298'
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 12
+      Q: 'What is 30 times 15?'
+      A: 'Let x be the number of times 30 is 15.\nThus 30 = 15 * x.\nTherefore, 30 = 30x.\nSo, 15x = 30 + 30 = 60.\nx = <|python_start|>12<|python_end|><|output_start|>12<|output_end|>12.\n#### 12'
+gsm8k_easy: n=147 | correct 19.0% | calculator 86.4% (correct when used 19.7%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.0% | looping 2.0% | mean 91 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 199
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The amount of money that David has is $12.48 × 16 = $<|python_start|>12.48*16<|python_end|><|output_start|>199.68<|output_end|>199.68.\nHe needs 16 bolts × $0.03/ bolt = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48.\nHe has $199.68 − $0.48 = $199 left.\n#### 199'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 1050
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Let W be the amount of money that Sally earned this week.\nSally earned $300 this week, so her weekly wage is $300/week * 7 weeks = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nSally's weekly wage is $2100 - $200 = $1050 this week.\n#### 1050"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 86.8% | defines the required function 96.7% | mean 155 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1, left, right):\n    result = []\n    for i in list1:\n        current = list1[i]\n        for j in list1:\n            if current <= list1[j]:\n                result.append(current)\n            else:\n                result.append(current)\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) :  \n    str = n + 7\n    digit = str % 7\n    first_digit = int(digit) + 6\n    return (first_digit) '
+python_math: n=200 | correct 50.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    george = 65\n    \n    result = george - cherry\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Pen = 41\n    Pen = Pen - 34\n    result = Pen\n\n    return result'

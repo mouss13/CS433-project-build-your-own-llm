@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 20:59:50,099 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 20:59:50,102 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F3_fwd1_s with step 33
+2026-12-08 20:59:50,512 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F3_fwd1_s.raw_math.jsonl; same verdict as the official run on 341/347) ===
+arithmetic: n=200 | correct 54.5% | calculator 84.5% (correct when used 63.9%) | '####' 83.5% | no answer 0.0% | copied from question 15.0% | hit 512 tokens 1.5% | looping 1.5% | mean 48 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 34
+      Q: 'What is 5 plus 34?'
+      A: 'The sum is 5 + 34 = <|python_start|>5+34<|python_end|><|output_start|>39<|output_end|>39.\nTherefore, 39 is 39 – 5 = <|python_start|>39-5<|python_end|><|output_start|>34<|output_end|>34.\n#### 34'
+gsm8k_easy: n=147 | correct 21.8% | calculator 94.6% (correct when used 23.0%) | '####' 98.0% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 2.7% | looping 3.4% | mean 97 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 420
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $300, and she received no other money into her bank account this week, so her weekly wage is $300 - $200 = $100.\nIf her weekly wage is $100, and she received no other money into her bank account this week, then her weekly wage is $100 - $420 = $50.\nSince her weekly wage is $50, and she received no other money into her bank account this week, then her weekly wage is $50 - $420 = $10.\nIf her weekly wage is $100, and she received no other money into her bank account this week, then her weekly wage is $100 - $420 = $140.\nSince her weekly wage is $140, and she received no other money into her bank account this week, then her weekly wage is $140 - $420 = $70.\nSince her weekl"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 51
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'As he added them to the pond, there were 2 * 17 = <|python_start|>2*17<|python_end|><|output_start|>34<|output_end|>34 orange fish.\nHe found that when he got them home, he found 34 + 17 = <|python_start|>34+17<|python_end|><|output_start|>51<|output_end|>51 orange fish.\n#### 51'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 85.7% | defines the required function 98.9% | mean 195 chars
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) for el in pair]\n    return result'
+  --- wrong [mbpp_easy/479] entry point 'first_Digit'
+      Q: 'Write a python function to find the first digit of a given number.\nYour code should pass this test:\nassert first_Digit(123) == 1'
+      program: 'def first_Digit(n) : \n    if (n == 0) : \n        return 1\n    elif (n <= 2) : \n        return 4\n    else : \n        return 0'
+python_math: n=200 | correct 47.5% | empty 0.0% | valid Python 97.0% | defines the required function 100.0% | mean 305 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity - cherry_cherry\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    initial_raspberry = 80\n    \n    Bonnie_raspberry = initial_raspberry - 18\n    \n    result = Bonnie_raspberry\n\n    return result'

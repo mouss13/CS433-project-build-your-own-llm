@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-08 21:02:42,042 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-08 21:02:42,044 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F3_fwd3_st with step 31
+2026-12-08 21:02:42,475 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_sft/F3_fwd3_st.raw_math.jsonl; same verdict as the official run on 339/347) ===
+arithmetic: n=200 | correct 39.0% | calculator 68.0% (correct when used 55.9%) | '####' 64.5% | no answer 4.0% | copied from question 24.0% | hit 512 tokens 2.0% | looping 2.5% | mean 59 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'The number of times 37 equals <|python_start|>37*coinl`: 37'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 53
+      Q: 'What is 298 minus 787?'
+      A: ' take the number of students in each grade level and subtract the number of students in the previous grade level from the number in each grade level to find the difference.\n298 - 787 = -53\n-53 = -298\n298 - 787 = -53\n-53 = -298\nThe answer is 53 degrees.\n#### 53\nThe answer is: 53'
+gsm8k_easy: n=147 | correct 15.6% | calculator 97.3% (correct when used 16.1%) | '####' 95.9% | no answer 0.7% | copied from question 14.3% | hit 512 tokens 2.7% | looping 2.7% | mean 94 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 0.03 * 16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48.\nSo, David has 12 - 0.48 = $<|python_start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52 left.\n#### 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 420
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nSince she had $200 to start with, withheld $620 - $200 = $<|python_start|>620-200<|python_end|><|output_start|>420<|output_end|>420 was withheld from her wage.\n#### 420'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 91.2% | defines the required function 98.9% | mean 143 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n string = string.replace(' ','')\n return string"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = [el for pair in zip(list1, list2) for el in pair]\n    return result'
+python_math: n=200 | correct 48.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 288 chars
+  --- wrong [python_math/0UyZ8UNGN2diyrQh] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nGrace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?'
+      program: 'def solution() -> int:\n    """\n    Grace wants to share some strawberry among 21 friends.If each friend get 14 strawberry, then how many strawberry john would have?\n    """\n    num_friends = 21\n    num_strawberries = 14\n    \n    num_john = num_strawberries / num_friends\n    \n    result = num_john\n\n    return result'
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    initial_flowers = 292\n    initial_clasped = 40\n    \n    result = initial_clasped - initial_flowers\n    \n\n    return result'

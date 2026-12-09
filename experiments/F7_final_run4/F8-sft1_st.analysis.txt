@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 01:47:21,413 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 01:47:21,415 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final5/chatsft_checkpoints/d12_final_b2_sft1_st with step 31
+2026-12-09 01:47:21,820 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final5/b2_sft1_st.raw_math.jsonl; same verdict as the official run on 331/347) ===
+arithmetic: n=200 | correct 36.0% | calculator 89.0% (correct when used 40.4%) | '####' 90.0% | no answer 0.5% | copied from question 11.5% | hit 512 tokens 1.5% | looping 1.5% | mean 71 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 630
+      Q: 'What is 90 times 37?'
+      A: 'Since 90 is 37, we can set up a proportion to find the answer.\nThe proportion is 90/37 = x/  \nCross multiplying, we get 90x = 37 * 0. \nSimplifying, we get 90x = 37 \nDividing both sides by 90, we get x = 7. \nTherefore, 90 times 37 is 90 x 7 = 630. \n#### 630\nThe answer is: 630'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted -312
+      Q: 'What is 709 minus 312?'
+      A: 'The number of degrees is 709 - 312 = <|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397 degrees\nThe number of degrees is 397 - 709 = <|python_start|>397-709<|python_end|><|output_start|>-312<|output_end|>-312 degrees\n#### -312'
+gsm8k_easy: n=147 | correct 22.4% | calculator 94.6% (correct when used 23.7%) | '####' 98.6% | no answer 1.4% | copied from question 13.6% | hit 512 tokens 0.7% | looping 1.4% | mean 93 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 1048
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bin is $12.48 and David wants to buy 16 bolts, so he needs to pay 12.48*16 = $<|python_start|>12.48*16<|python_end|><|output_start|>199.68<|output_end|>199.68.\nHe has $199.48-$12.48 = $<|python_start|>199.48-1248<|python_end|><|output_start|>-1048.52<|output_end|>-1048.52 left.\n#### 1048'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 0
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Since Sally received no other money into her bank account, her weekly wage is $300 + $420 = $<|python_start|>300+420<|python_end|><|output_start|>720<|output_end|>720.\nIf her weekly wage should be $300, then $720 is 300-300 = $<|python_start|>300-300<|python_end|><|output_start|>0<|output_end|>0 withheld from Sally's wage.\n#### 0"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 158 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n  result = re.sub('[\\W-]+', '', S))\n  return result"
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2):\n    result = list(map(list1.__add__, list2.__subclasses__, 2)) \n    return result'
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/MwDeO6MxzYHzcCfc] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nRichard had 292 Flower. Erica clasped some Flower. Now Richard has 40  Flower. How many did Erica claspeds?'
+      program: 'def solution() -> int:\n    """\n    Richard had 292 Flower.\n    Erica clasped some Flower.\n    Now Richard has 40  Flower.\n    How many did Erica claspeds?\n    """\n    Flower = 292\n    Flower_clasped = 40\n    \n    result = Flower_clasped - Flower\n    \n\n    return result'
+  --- wrong [python_math/6T8MqYRD468BfeRP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeslie had 160 Bread. Katharine clutched some Bread. Now Leslie has 19  Bread. How many did Katharine clutcheds?'
+      program: 'def solution() -> int:\n    """\n    Leslie had 160 Bread.\n    Katharine clutched some Bread.\n    Now Leslie has 19  Bread.\n    How many did Katharine clutcheds?\n    """\n    bread_bread = 160\n    bread_clutched = 19\n    \n    result = bread_clutched - bread_bread\n    \n\n    return result'

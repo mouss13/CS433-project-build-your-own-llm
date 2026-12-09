@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-09 03:01:27,494 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-09 03:01:27,495 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round9/chatsft_checkpoints/F4_fwd3_o100 with step 35
+2026-12-09 03:01:27,901 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/short_one/F4_fwd3_o100.raw_math.jsonl; same verdict as the official run on 327/347) ===
+arithmetic: n=200 | correct 41.0% | calculator 71.0% (correct when used 54.2%) | '####' 92.0% | no answer 0.5% | copied from question 16.5% | hit 512 tokens 4.5% | looping 5.0% | mean 78 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'There are 90 days in a week, so 90 days x 37 days = <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330 days\nThe answer is: 90'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '��298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>489\n#### 489'
+gsm8k_easy: n=147 | correct 25.2% | calculator 89.1% (correct when used 23.7%) | '####' 100.0% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 0.0% | looping 0.0% | mean 82 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Let the number of weeks be x\nSally's weekly wage is $300 / 7 days = $<|python_start|>300/7<|python_end|><|output_start|>42.857142857142854<|output_end|>42.857142857142854 nights\nSally's weekly wage is $420 / 7 days = $<|python_start|>420/7<|python_end|><|output_start|>60.0<|output_end|>60.0\n#### 60"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 12
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'At the pet store, Bob had 7 fish + 3 orange fish = <|python_start|>7+3<|python_end|><|output_start|>10<|output_end|>10 white fish.\nWhen he added 2 orange fish to the pond, he found that he now had 10 + 2 = 12 orange fish.\n#### 12'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 82.4% | defines the required function 97.8% | mean 156 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n  li = re.sub(\'[\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\"\\'
+  --- wrong [mbpp_easy/298] entry point 'intersection_nested_lists'
+      Q: 'Write a function to find the nested list elements which are present in another list.\nYour code should pass this test:\nassert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]'
+      program: 'def intersection_nested_lists(list1,list2,n):\n    result = []\n    for i in list1:\n        current = list1[i]\n        for j in list2:\n            if current <= list1[j] and current == list2[j]:\n                result.append(current)\n    return result'
+python_math: n=200 | correct 48.0% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 289 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    \n    george = 65\n    \n    result = george - cherry\n\n    return result'
+  --- wrong [python_math/6y5kTOBCfLiM5H5P] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBethany had some Pen. James took 34 from him. Now Bethany has 41 Pen. How many Pen Bethany had in the beginning?'
+      program: 'def solution() -> int:\n    """\n    Bethany had some Pen.\n    James took 34 from him.\n    Now Bethany has 41 Pen.\n    How many Pen Bethany had in the beginning?\n    """\n    Penalys_Pen = 34\n    Penalys_Pen = Penalys_Pen + 41\n    Penalys_Pen = Penalys_Pen + 41\n    Penalys_Pen = Penalys_Pen + 41\n    result = Penalys_Pen\n\n    return result'
