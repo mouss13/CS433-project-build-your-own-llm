@@ -1,0 +1,25 @@
+% Written by report/make_assets.py from the result files. Do not edit.
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Models and stage & Arith. & GSM8K & Py. math & MBPP & Final & Calc. & Right & Loop \\
+\midrule
+F3 to F6: filtered first pass & 11.7 & 21.6 & 50.7 & 2.1 & 21.52 & 23.6 & 39.1 & 9.4 \\
+\quad + all GSM8K problems, 12 times (\texttt{g12}) & 38.4 & 18.2 & 49.0 & 2.6 & 27.04 & 84.6 & 44.6 & 2.4 \\
+\quad + short solutions (\texttt{s}) & 41.2 & 20.5 & 52.2 & 3.6 & 29.40 & 90.1 & 46.0 & 3.1 \\
+\quad + short solutions, one-operation programs (\texttt{st}) & 37.2 & 20.0 & 53.8 & 2.5 & 28.35 & 89.3 & 41.0 & 2.7 \\
+\quad + \texttt{st} with 58\% of one-call problems (\texttt{s1t}) & 41.6 & 20.3 & 50.5 & 3.0 & 28.83 & 88.3 & 47.0 & 2.2 \\
+\quad + \texttt{s} with 58\% of one-call problems (\texttt{o58}) & 44.4 & 21.3 & 50.4 & 3.0 & 29.76 & 86.2 & 50.7 & 1.8 \\
+\quad + \texttt{s} with 83\% of one-call problems (\texttt{o83}) & 37.6 & 20.3 & 50.5 & 2.3 & 27.69 & 86.6 & 43.0 & 2.5 \\
+\quad + \texttt{s} with 100\% of one-call problems (\texttt{o100}) & 27.1 & 16.1 & 51.1 & 3.4 & 24.41 & 64.1 & 39.0 & 3.2 \\
+F3 to F6: first pass on one-operation programs (\texttt{one}) & 16.0 & 19.0 & 54.0 & 2.3 & 22.85 & 27.9 & 41.3 & 9.4 \\
+\quad + \texttt{st} & 34.4 & 19.0 & 55.4 & 2.3 & 27.78 & 81.5 & 41.4 & 3.8 \\
+\midrule
+F7: filtered first pass & 7.6 & 19.7 & 53.0 & 2.5 & 20.71 & 14.0 & 26.2 & 12.8 \\
+\quad + \texttt{s} & 31.6 & 22.1 & 57.2 & 1.9 & 28.23 & 86.8 & 36.2 & 3.4 \\
+\quad + \texttt{st} & 31.8 & 23.5 & 57.0 & 2.2 & 28.60 & 90.0 & 35.2 & 2.4 \\
+\midrule
+F8: filtered first pass & 8.1 & 19.2 & 47.6 & 3.0 & 19.50 & 15.5 & 36.1 & 13.1 \\
+\quad + \texttt{s} & 57.1 & 22.1 & 49.4 & 3.8 & 33.11 & 83.6 & 66.9 & 3.9 \\
+\quad + \texttt{st} & 40.8 & 20.7 & 53.5 & 3.3 & 29.57 & 86.9 & 44.8 & 2.0 \\
+\bottomrule
+\end{tabular}

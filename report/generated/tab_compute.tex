@@ -5,16 +5,16 @@ Stage & FLOPs ($10^{18}$) & \% of $B$ \\
 \midrule
 $C_\text{pretrain}$ (d12, 1.32B tokens) & $1.022$ & 34.08 \\
 $C_\text{SFT}$, first pass (174 steps) & $0.071$ & 2.35 \\
-$C_\text{SFT}$, second pass, GSM8K $\times$12 (41 steps) & $0.017$ & 0.55 \\
-$C_\text{SFT}$, second pass, GSM8K $\times$16 (51 steps) & $0.021$ & 0.69 \\
+$C_\text{SFT}$, second pass on short solutions (33 steps) & $0.013$ & 0.45 \\
+$C_\text{SFT}$, the same with one-operation programs (31 steps) & $0.013$ & 0.42 \\
 $C_\text{RL}$ (no RL tokens) & $0$ & 0.00 \\
 \midrule
 $C_\text{total}$, after a first pass & $1.093$ & 36.43 \\
-$C_\text{total}$, after GSM8K $\times$12 (submission) & $1.110$ & 36.99 \\
-$C_\text{total}$, after GSM8K $\times$16 & $1.114$ & 37.12 \\
-$C_\text{data}$ (one string filter, no model) & $0$ & -- \\
+$C_\text{total}$, after the pass on short solutions (submission) & $1.106$ & 36.88 \\
+$C_\text{total}$, after the pass with one-operation programs & $1.106$ & 36.85 \\
+$C_\text{data}$ (selection filters without a model) & $0$ & -- \\
 \midrule
-Whole script (2 pretraining runs, 24 checkpoints) & $2.908$ & 96.94 \\
-Exploration, all runs & $25.071$ & 835.69 \\
+Whole script (2 pretraining runs, 24 checkpoints) & $2.817$ & 93.91 \\
+Exploration, all runs & $29.913$ & 997.11 \\
 \bottomrule
 \end{tabular}
