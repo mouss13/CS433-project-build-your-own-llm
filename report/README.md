@@ -54,9 +54,8 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
   Appendix A, and three paragraphs of Sections 2 to 4 were shortened; their numbers are in the appendix.
 - **All results are in.** The report covers sixteen pretrained models: four d12 on FineWeb, ten on the mixture
   with math and code (eight of them from the four runs of the final script), two d14. No number waits for a result.
-- **One thing is not in the repository:** the runs of the d12 that was pretrained on another machine to try the
-  SFT settings of round 8. Appendix B says so, and its exploration total leaves them out. If their result files
-  are added, count them in `experiments/LOG.md` and in `exploration()` of `make_assets.py`.
+- **Georgi's local runs (G1) are in the repository since 10 Dec** (`experiments/G1_local_sft/`): Appendix B
+  counts them in the exploration total and gives their result, and Appendix A points to their table.
 - **The statements of the text that depend on the results are asserted in `make_assets.py`:** if a result file
   changes and breaks one, the script stops and the sentence has to be rewritten.
 - **To check:** the `wei2024magicoder` entry of `references.bib`, the only one that is not in the handout.

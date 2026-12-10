@@ -35,6 +35,7 @@ F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"   # the first
 F5D, R8D = "experiments/F5_final_run3", "experiments/F3_F4_round8"    # round 8: its third run and the paired test of its SFT settings
 F7D = "experiments/F7_final_run4"                                     # round 9: its fourth run, the run of the submission
 R9D, R10D = "experiments/F3_F6_round9", "experiments/F3_F6_round10"   # the paired tests of the second passes on short solutions
+G1D = "experiments/G1_local_sft"                                      # Georgi's runs on one local GPU, before round 8
 PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}",
        "C3": R2 + "/C3-{}.{}", "C4": R2 + "/C4-{}.{}", "B6": R7 + "/B6-{}-*.{}", "C5": R7 + "/C5-{}-*.{}",
        "F1": F1D + "/F1-{}.{}", "F2": F1D + "/F2-{}.{}", "F3": F3D + "/F3-{}.{}", "F4": F3D + "/F4-{}.{}"}
@@ -462,7 +463,15 @@ for m, label in (("arith", "Arith"), ("pymath", "Py")):
     num("Pair" + label + "Old", f1(both8(REF8, m)))
     num("Pair" + label + "New", f1(both8(("fwd", 12), m)))
 assert both8(("fwd", 12), "arith") - both8(REF8, "arith") > 15 and both8(("fwd", 12), "pymath") - both8(REF8, "pymath") < -4
-assert 0.25 < d12 / 8.1 < 0.4 and 0.25 < d16 / 8.1 < 0.4               # "a third" of the 8.1 points (30.5 against 22.4) of the other machine
+G1 = {os.path.basename(p)[:-5]: load_json(p) for p in glob.glob(f"{G1D}/*.json")}
+assert len(G1) == 63
+g1_score = lambda k: 100 * G1[k]["summary"]["final_score"]
+g1_old = g1_score("L1_sft1_lr04")                                       # the settings of 2 Dec: all of MetaMathQA, then gsm8k:4 at half the rate
+g1_new = st.mean(g1_score(k) for k in ("L6_g12_lr04", "L2b_g12_lr04", "L2c_g12_lr04", "L2d_g12_lr04"))   # filter + gsm8k:12, 4 first passes
+g1_gain = g1_new - g1_old
+num("GOneOld", f1(g1_old)), num("GOneNew", f1(g1_new)), num("GOneGain", f1(g1_gain)), num("GOneRuns", str(len(G1)))
+assert f1(g1_old) == "22.4" and f1(g1_new) == "30.4" and f1(g1_gain) == "8.1"
+assert 0.25 < d12 / g1_gain < 0.4 and 0.25 < d16 / g1_gain < 0.4       # "about a third" of the gain on the other machine
 num("PairCalcOld", f"{rate8(REF8, 'calculator_rate'):.0f}\\%")
 num("PairCalcNew", f"{rate8(('fwd', 12), 'calculator_rate'):.0f}\\%")
 right_all = [rate8(c, "accuracy_when_calculator") for c in CELLS8]
@@ -733,6 +742,28 @@ assert c1_first["total_flops"] > 10 * proxy_budget["total_flops"] and sft_first 
 assert all(abs(run(b, LIN[b][0][0])["budget"]["pretrain_flops"] - pre) < 1e-6 * pre for b in MIX)
 
 
+def g1_cost():
+    """G1 (experiments/G1_local_sft/): its pretraining once, its 8 first passes, its 52 second passes by their own steps
+    (SFT FLOPs minus those of the first pass); the 3 weight averages of a first and a second pass train nothing."""
+    sft = {k: v["budget"]["sft_flops"] for k, v in G1.items()}
+    firsts = ["L1_sft1", "L2_fwd", "L2b_fwd", "L2c_fwd", "L2d_fwd", "L5_nosv", "L5b_nosv", "L5_exact"]
+    def parent(n):
+        if n.startswith("L1_"):
+            return "L1_sft1"
+        for q in ("L2b", "L2c", "L2d"):
+            if n.startswith(q + "_"):
+                return q + "_fwd"
+        for q in ("L5b_nosv", "L5_nosv", "L5_exact"):
+            if n.startswith(q + "_"):
+                return q
+        return "L2_fwd"
+    seconds = [k for k in sft if k not in firsts and "blend" not in k]
+    assert len(seconds) == 52 and all(sft[k] > sft[parent(k)] for k in seconds)
+    pre = {v["budget"]["pretrain_flops"] for v in G1.values()}
+    assert len(pre) == 1
+    return pre.pop() + sum(sft[k] for k in firsts) + sum(sft[k] - sft[parent(k)] for k in seconds)
+
+
 def exploration():
     """Total exploration compute, as in experiments/LOG.md: every training stage that was run, counted once."""
     e = {os.path.basename(p).split("-")[0]: load_json(p)["budget"] for p in glob.glob(f"{AD}/A*.json") if not p.endswith(".analysis.json")}
@@ -771,13 +802,14 @@ def exploration():
         "third run of the final script (F5, F6)": pipeline_third,
         "second passes on short solutions on F3 to F6 (64 runs)": short_cost,
         "shares of one-call problems in that pass (48 runs)": dose_cost,
+        f"one d12 on a local GPU and its SFT runs (G1, {len(G1)} runs)": g1_cost(),
     }
     return parts
 
 
 EXPL = exploration()
 expl_total = sum(EXPL.values())
-assert f"{expl_total:.3e}" == "2.991e+19", expl_total                   # the total of experiments/LOG.md
+assert f"{expl_total:.3e}" == "3.227e+19", expl_total                   # the total of experiments/LOG.md
 assert abs(EXPL["first run of the final script (F1, F2)"] - pipeline) < 1e-6 * pipeline
 assert abs(EXPL["second run of the final script (F3, F4)"] - pipeline) < 1e-6 * pipeline
 assert f"{short_cost:.3e}" == "1.259e+18" and f"{dose_cost:.3e}" == "6.751e+17" and f"{pipeline_new:.3e}" == "2.817e+18"   # as in LOG.md
@@ -1101,8 +1133,8 @@ def tab_log():
 
 
 LOG_ROWS = tab_log()
-assert LOG_ROWS.count("\\\\\n") + n_variants == 445                     # the evaluated runs of experiments/LOG.md
-num("NumRuns", str(LOG_ROWS.count("\\\\\n") + n_variants))
+assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 508         # the evaluated runs of experiments/LOG.md
+num("NumRuns", str(LOG_ROWS.count("\\\\\n") + n_variants + len(G1)))
 # The appendix table runs over several pages: a whole longtable, whose header is repeated on every page.
 LOG_TABLE = ("\\begin{longtable}{llrrrrrr}\n\\toprule\n"
              + row(["Run", "What it is", "Arith.", "GSM8K", "Py. math", "MBPP", "Final", "$C_\\text{total}$"])

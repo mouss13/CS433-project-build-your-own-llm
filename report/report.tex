@@ -394,7 +394,8 @@ of its fourth run. In the runs of the paired test of round 8, \texttt{fwd} is a 
 questions of MetaMathQA and \texttt{g4}, \texttt{g12} and \texttt{g16} are second passes with that many passes
 over GSM8K. The second passes on short solutions are \texttt{s}, \texttt{st}, \texttt{s1t}, \texttt{o58},
 \texttt{o83} and \texttt{o100} (Table~\ref{tab:short} and below), and \texttt{one} is a first pass on
-one-operation TinyGSM programs. The hypothesis, the date and
+one-operation TinyGSM programs. The \GOneRuns{} runs on the local d12 G1 (Appendix~\ref{app:exploration}) are in
+\texttt{experiments/G1\_local\_sft/runs.tsv}. The hypothesis, the date and
 the notes of every run are in \texttt{experiments/LOG.md}, and the findings of each round in the folders of
 \texttt{experiments/}. Results that the main text only names: the four d12 on FineWeb end their pretraining at a validation loss of
 1.0065 to 1.0066 bits per byte; the five first passes on E2 (A10, A21, A25,
@@ -490,11 +491,11 @@ answers with that many calculator calls. GSM8K 3+ calls and 2 calls: the same fo
 
 Training FLOPs of every stage that was run, each counted once (a pretrained model shared by many SFT runs is
 counted once). Evaluations cost no training FLOPs. The first three runs of the final script, whose packages were
-set aside and replaced, are counted here. The fourth run, which trains the submission, is not. One d12 that was
-pretrained and fine-tuned on another machine, to try the SFT settings of Section~\ref{sec:final} before the
-paired test of round 8, is not in this table: its logs are not in the repository. On that model the new settings
-had scored 8.1 points above the earlier ones (30.5 against 22.4), about three times the difference of the paired
-test.
+set aside and replaced, are counted here. The fourth run, which trains the submission, is not. G1 is one d12
+pretrained with the command of the script on one local GPU, and \GOneRuns{} SFT runs on it that tried the settings
+of Section~\ref{sec:final} before the paired test of round 8 (\texttt{experiments/G1\_local\_sft/}, not in the
+table of Appendix~\ref{app:log}). On that model the new settings scored \GOneGain{} points above the earlier ones
+(\GOneNew{} against \GOneOld{}, one model), about three times the difference of the paired test.
 
 \begin{center}
 \begin{small}
