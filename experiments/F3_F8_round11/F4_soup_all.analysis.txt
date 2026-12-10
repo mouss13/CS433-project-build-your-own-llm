@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:11:10,460 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:11:10,462 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F4_soup_all with step 0
+2026-12-10 20:11:10,856 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F4_soup_all.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 49.0% | calculator 90.0% (correct when used 53.9%) | '####' 96.5% | no answer 1.5% | copied from question 14.5% | hit 512 tokens 16.5% | looping 16.5% | mean 128 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '�298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-487\n##### 489'
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 30
+      Q: 'What is 30 times 15?'
+      A: 'The number of times 30 is multiplied by 15 equals 45.\n30 times 15 equals 450.\nThus, 450 divided by 15 equals <|python_start|>450/15<|python_end|><|output_start|>30.0<|output_end|>30.0.\n#####30'
+gsm8k_easy: n=147 | correct 21.8% | calculator 96.6% (correct when used 22.5%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 2.0% | looping 2.0% | mean 94 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The number of bolts is 16 and each bolt costs $0.03, so the total cost is 16 * $0.03 = $4.00\nDavid has $12.48 and each bolt costs $4.00, so he has $12.48 - $4.00 = $<|python_start|>12.48-4<|python_end|><|output_start|>8.48<|output_end|>8.48 left\n#### 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 1480
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally’s bank account holds $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 dollars.\nHer weekly wage is $300 x 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nHer bank account has $620 - $2100 = $<|python_start|>620-2100<|python_end|><|output_start|>-1480<|output_end|>-1480 left.\n#### 1480'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 63.7% | defines the required function 96.7% | mean 240 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n, i): \n    if (i % 2 == 0): \n       return i; \n    mid = (n // 2) * (i + 1) \n    if (mid == 0): \n       return i; \n    if (n == 0): \n       return 0; \n    if (n == 1): \n       return 1; \n    if (mid == 2): \n       return ((mid + 1) // 2) * 2; \n    if (n == 3): \n       return ((n + 1) // 2) * 3; \n    if (mid == 4): \n       return ((mid + 1) // 2) * 4; \n    if (n == 5): \n       return ((n + 1) // 2) * 5; \n    if (mid == 6): \n       return ((mid + 1) // 2) * 6; \n    if (n == 7): \n       return ((n + 1) // 2) * 7; \n    if (mid == 8): \n       return ((mid + 1) // 2) * 8; \n    if ('
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'def remove_splchar(string):\n    for char in string:\n        if char.isalnum():\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           '
+python_math: n=200 | correct 54.0% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 287 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    \n    cherry_now = 65\n    \n    result = cherry_now - cherry\n    \n\n    return result'
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua  get hold of.\n    """\n    total_press = 33\n    num_bags = 4\n    \n    result = total_press // num_bags\n\n    return result'

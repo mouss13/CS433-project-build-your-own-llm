@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:13:24,067 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:13:24,069 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F5_soup_s with step 0
+2026-12-10 20:13:24,474 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F5_soup_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 37.5% | calculator 93.5% (correct when used 39.6%) | '####' 88.0% | no answer 0.0% | copied from question 13.0% | hit 512 tokens 10.5% | looping 10.5% | mean 100 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 123210
+      Q: 'What is 90 times 37?'
+      A: '90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThus, 3330 times 37 equals <|python_start|>3330*37<|python_end|><|output_start|>123210<|output_end|>123210.\n#### 123210'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 700
+      Q: 'What is 298 minus 787?'
+      A: '298-787 is: <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\n787-87<|python_start|>787-87<|python_end|><|output_start|>700<|output_end|>700.\n#### 700'
+gsm8k_easy: n=147 | correct 22.4% | calculator 95.2% (correct when used 22.9%) | '####' 100.0% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 43.5% | looping 43.5% | mean 268 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 297.93333333333334
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "This week, Sally received a wage of $300.\nThis week, Sally earned $420 + $200 = $<|python_start|>420+200<|python_end|><|output_start|>620<|output_end|>620.\nThe wage of her paycheck decreased to $620 / $300 = $<|python_start|>620/300<|python_end|><|output_start|>2.066666666666667<|output_end|>2.066666666666667 per week.\nHence, Sally's wage was $300 - $2.066666666666667 = $<|python_start|>300-2.066666666666667<|python_end|><|output_start|>297.93333333333334<|output_end|>297.93333333333334 weekly.\n########################################################################################################################################################################################################"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 41
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe then had 3 orange fish, 4 white fish, and 17 fish in total.\nSo he had 3 + 4 + 17 = <|python_start|>3+4+17<|python_end|><|output_start|>24<|output_end|>24 fish.\nHe decided to add some more, so he had 24 + 17 = <|python_start|>24+17<|python_end|><|output_start|>41<|output_end|>41 white fish.\n#### 41'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 7.7% | empty 0.0% | valid Python 94.5% | defines the required function 96.7% | mean 153 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,midi) : \n    if (midi <=high_frequency) : \n        return (midi) \n    if (midi % 2 == 0) : \n        return (mid + 1) \n    if (mid == 0) : \n        return (1,0) \n    \n    if (mid <= 10) : \n        return (int(mid / 2) + 1) \n    \n    return ((10 - 1) % (mid + 1)) '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n    for char in text:\n        if char.isalpha():\n            return ''.join(char)\n    return ''.join(' '.join(char))"
+python_math: n=200 | correct 52.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices    How many Book slices did Ora make?\n    """\n    total_slices = 17\n    slices_per_book = 17\n    \n    total_slices_minced = total_slices / slices_per_book\n    \n    result = total_slices_minced\n\n    return result'
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity - cherry_total\n\n    return result'

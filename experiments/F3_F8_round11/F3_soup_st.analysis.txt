@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:10:41,922 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:10:41,924 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F3_soup_st with step 0
+2026-12-10 20:10:42,329 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F3_soup_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 49.5% | calculator 84.0% (correct when used 58.3%) | '####' 77.0% | no answer 0.0% | copied from question 19.5% | hit 512 tokens 2.5% | looping 3.0% | mean 54 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 73
+      Q: 'What is 5 plus 34?'
+      A: "The first number is 5, so it's 5 + 34 = <|python_start|>5+34<|python_end|><|output_start|>39<|output_end|>39.\n5 plus 39 is 39 + 34 = <|python_start|>39+34<|python_end|><|output_start|>73<|output_end|>73.\n#### 73"
+gsm8k_easy: n=147 | correct 21.1% | calculator 94.6% (correct when used 22.3%) | '####' 96.6% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 4.1% | looping 4.8% | mean 103 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 120
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The cost of the bolts is 0.03 * 16 = $<|python_start|>0.03*16<|python_end|><|output_start|>0.48<|output_end|>0.48.\nSo, David has 12.48 - 0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0 left.\n#### 120'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's weekly wage is $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nSince she has received $300 less than her weekly wage, she has only $620 - $300 = $<|python_start|>620-300<|python_end|><|output_start|>320<|output_end|>320 withheld from her wage.\n#### 320"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 91.2% | defines the required function 97.8% | mean 141 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,I) : \n    if (n %I == 0) : \n        return I \n    elif (n %I == 1) : \n        return I \n    else : \n        return n '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n for i in range(len(string)):\n    string = string.replace(' ','')\n    return string"
+python_math: n=200 | correct 50.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity\n\n    return result'
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua  get hold of.\n    """\n    total_press_held = 33\n    num_bags = 4\n    \n    result = total_press_held // num_bags\n\n    return result'

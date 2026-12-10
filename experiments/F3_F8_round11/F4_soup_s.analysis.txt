@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:11:43,421 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:11:43,423 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F4_soup_s with step 0
+2026-12-10 20:11:43,829 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F4_soup_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 44.5% | calculator 88.5% (correct when used 48.0%) | '####' 93.5% | no answer 0.5% | copied from question 16.5% | hit 512 tokens 15.0% | looping 15.0% | mean 124 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: 'The number is 90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThus, you have to multiply 3330 by 37 to get 90 times 37.\n##### ################################################################################################################################################################################################################################################################################################################################################################################################################################################################################'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted -487
+      Q: 'What is 298 minus 787?'
+      A: '�298 minus 787 equals <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-487.\nThus, you have to subtract 298-787 to find the other number.\n298 minus 787 equals -489, so it is <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-487.\n###########################################################################################################################################################################################################################################################################################################################################################################################################################################'
+gsm8k_easy: n=147 | correct 21.1% | calculator 92.5% (correct when used 21.3%) | '####' 99.3% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 0.7% | looping 0.7% | mean 90 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 187
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the bolts is 16 bolts * $0.03/bolfer = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48\nThe total cost of the nuts is $12.48 * 16 bolts = $<|python_start|>12.48*16<|python_end|><|output_start|>199.68<|output_end|>199.68\n david has $12.48 - $199.68 = $<|python_start|>12.48-199.68<|python_end|><|output_start|>-187.20000000000002<|output_end|>-187.20000000000002 left\n##### 187'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 840
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Let her wage be x.\nAfter receiving no other money into her bank account, Sally's wage is x+$200.\nHer bank account now holds $420, so she has $200 + $420 = $<|python_start|>420+420<|python_end|><|output_start|>840<|output_end|>840 dollars.\nSince she received no other money into her bank account this week, her wage is $300.\nThe number of dollars withheld from Sally's wage is x-$840 = $300.\n#### 840"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 63.7% | defines the required function 97.8% | mean 252 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n, i): \n    if (i % 2 == 0): \n       return i; \n    mid = (n // 2) * (i + 1) \n    if (mid == 0): \n       return find_Divisor(mid - 1, i) \n    if (mid == 1): \n       return find_Divisor(mid + 1, i) \n    if (n == 0): \n       return find_Divisor(n, i) \n    if (n == 1): \n       return find_Divisor(n, i) \n    if (i == 2): \n       return find_Divisor(n, i) \n    if (n == 3): \n       return find_Divisor(n, i) \n    if (i == 4): \n       return find_Divisor(n, i) \n    if (n == 5): \n       return find_Divisor(n, i) \n    if (i == 6): \n       return find_Divisor(n, i) \n    if (n == 7): \n   '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n   for char in string:\n     if char.isalnum():\n         string = string.replace(' ','')\n    return string"
+python_math: n=200 | correct 49.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 283 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    \n    cherry_now = 65\n    \n    result = cherry_now - cherry\n    \n\n    return result'
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua  get hold of.\n    """\n    total_press = 33\n    num_bags = 4\n    \n    result = total_press // num_bags\n\n    return result'

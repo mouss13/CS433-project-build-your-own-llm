@@ -1,0 +1,5 @@
+  sft:F7_l1_st: /scratch/oghali/round11/chatsft_checkpoints/F7_l1_st step 31, 1.1056e+18 training FLOPs
+  sft:F7_l2_st: /scratch/oghali/round11/chatsft_checkpoints/F7_l2_st step 31, 1.1056e+18 training FLOPs
+  sft:F7_l3_st: /scratch/oghali/round11/chatsft_checkpoints/F7_l3_st step 31, 1.1056e+18 training FLOPs
+  sft:F7_l4_st: /scratch/oghali/round11/chatsft_checkpoints/F7_l4_st step 31, 1.1056e+18 training FLOPs
+soup of 4 checkpoints -> /scratch/oghali/round11/chatsft_checkpoints/F7_soup_st: 9 ledger stages, 1.3551e+18 training FLOPs

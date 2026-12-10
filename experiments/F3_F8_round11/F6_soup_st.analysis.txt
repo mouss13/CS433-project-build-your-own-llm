@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:15:34,504 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:15:34,506 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F6_soup_st with step 0
+2026-12-10 20:15:34,927 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F6_soup_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 25.5% | calculator 97.0% (correct when used 26.3%) | '####' 95.5% | no answer 0.0% | copied from question 22.5% | hit 512 tokens 1.0% | looping 2.5% | mean 67 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: "Let's represent the number of times we are calling it as x.\nThe number of times we have to build is 90x.\nThe number of times we have to build is 37(90x) = <|python_start|>37*90<|python_end|><|output_start|>3330<|output_end|>3330.\nWe can write the equation 3330 = 37x.\nTo find x, we divide both sides of the equation by 37: x = 3330/37 = <|python_start|>3330/37<|python_end|><|output_start|>90.0<|output_end|>90.0.\n#### 90"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe number is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+gsm8k_easy: n=147 | correct 21.8% | calculator 93.2% (correct when used 21.9%) | '####' 100.0% | no answer 0.0% | copied from question 12.9% | hit 512 tokens 0.7% | looping 0.7% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11.48
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The bolts cost $0.03 and David has $12.48 - $0.03 = $<|python_start|>12.48-0.03<|python_end|><|output_start|>12.450000000000001<|output_end|>1 dollar left after buying bolts.\nThe left after buying bolts is $12.48 - $1 = $<|python_start|>12.48-1<|python_end|><|output_start|>11.48<|output_end|>11.48.\n#### 11.48'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Her bank account held $200 at the start of the week, and each week that goes by, $420 becomes $200+$420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThus, the weekly wage should be $300, and there were $620 receiving money, so the weekly wage withheld is $300-$620 = $<|python_start|>300-620<|python_end|><|output_start|>-320<|output_end|>-320.\n#### 320'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 1.1% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 169 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n,d): \n    if (n % 2 == 0): \n        return 2; \n    i = 3;  \n    while (i*i <= n): \n        mid = (i+1) \n        if (mid <= i): \n            return i; \n        i += 2; \n    return find_Divisor(n,d); '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.split('\\s+', text))"
+python_math: n=200 | correct 58.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_cherry\n\n    return result'
+  --- wrong [python_math/x1qr8QkpO9POXqvP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nJoshua get hold of 4 bags of Press . how many Press in each bag? If total 33 Press Joshua  get hold of.'
+      program: 'def solution() -> int:\n    """\n    Joshua get hold of 4 bags of Press . how many Press in each bag?\n    If total 33 Press Joshua  get hold of.\n    """\n    total_press = 33\n    num_bags = 4\n    \n    result = total_press // num_bags\n    \n\n    return result'

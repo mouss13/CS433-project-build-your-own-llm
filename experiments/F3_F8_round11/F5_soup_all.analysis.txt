@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:12:45,188 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:12:45,190 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F5_soup_all with step 0
+2026-12-10 20:12:45,584 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F5_soup_all.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 38.5% | calculator 95.5% (correct when used 40.3%) | '####' 93.0% | no answer 0.0% | copied from question 12.0% | hit 512 tokens 11.0% | looping 11.0% | mean 99 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 299700
+      Q: 'What is 90 times 37?'
+      A: '90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.\nThus, 3330 times 90 equals <|python_start|>3330*90<|python_end|><|output_start|>299700<|output_end|>299700.\n#### 299700'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 65016
+      Q: 'What is 126 plus 390?'
+      A: 'First, we add 126 to 390 to find 126+390=<|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nThen we take the square root of 516 which is 126 so 516*126= <|python_start|>516*126<|python_end|><|output_start|>65016<|output_end|>65016\n######################################################################################################################################################################################################################################################################################################################################################################################################################################################'
+gsm8k_easy: n=147 | correct 21.8% | calculator 95.9% (correct when used 22.7%) | '####' 99.3% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 42.2% | looping 42.2% | mean 262 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 520
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally received a wage of $300 per week.\nThe bank account held $200 at the start of the week, so now there is $200 - $420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220 left.\nThus, Sally had $220 + $300 = $<|python_start|>220+300<|python_end|><|output_start|>520<|output_end|>520 withheld from her wage.\n##################################################################################################################################################################################################################################################################################################################################################################'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 31
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had twice as many orange fish as white fish, who knows how many he got from his sales assistant. Half of his 7 fish, he bought 7/2 = <|python_start|>7/2<|python_end|><|output_start|>3.5<|output_end|>3.5 white fish.\n3.5*4<|python_start|>3.5*4<|python_end|><|output_start|>14.0<|output_end|>14.0 orange fish\nHe bought 14+17 = <|python_start|>14+17<|python_end|><|output_start|>31<|output_end|>31 white fish.\n#### 31'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 92.3% | defines the required function 96.7% | mean 125 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,midi) : \n    if (midi <= 0) : \n        return (midi) \n    i = n \n    if (midi % 2 == 0) : \n        return (midi) \n    return (i) '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n  result = ''\n  for char in string:\n    if char.isalpha():\n      result += char.lower()\n  return result"
+python_math: n=200 | correct 59.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices    How many Book slices did Ora make?\n    """\n    total_slices = 17\n    slices_per_book = 17\n    \n    total_slices_minced = total_slices / slices_per_book\n    \n    result = total_slices_minced\n\n    return result'
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_total = 211\n    cherry_capacity = 65\n    \n    result = cherry_capacity - cherry_total\n\n    return result'

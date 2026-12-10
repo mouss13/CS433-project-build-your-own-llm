@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-10 20:18:01,114 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 20:18:01,116 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/F8_soup_s with step 0
+2026-12-10 20:18:01,518 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_soup/F8_soup_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 58.5% | calculator 86.5% (correct when used 66.5%) | '####' 87.5% | no answer 2.0% | copied from question 14.5% | hit 512 tokens 2.5% | looping 3.0% | mean 59 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 267300
+      Q: 'What is 90 times 37?'
+      A: 'Since 90 times 37 equals <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330, when multiplied by 90 equals <|python_start|>90*33<|python_end|><|output_start|>2970<|output_end|>2970, we get 90 times * 2970 equals <|python_start|>90*2970<|python_end|><|output_start|>267300<|output_end|>267300.\n#### 267300'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 378
+      Q: 'What is 126 plus 390?'
+      A: 'First find the total number of pairs of shoes: 126 shoes * 2 socks/pair = <|python_start|>126*2<|python_end|><|output_start|>252<|output_end|>252 socks\nThen add the number of pairs of shoes to the number of pairs of socks to find the total number of pairs of shoes: 252 socks + 126 shoes = <|python_start|>252+126<|python_end|><|output_start|>378<|output_end|>378 socks\n#### 378'
+gsm8k_easy: n=147 | correct 25.2% | calculator 91.8% (correct when used 26.7%) | '####' 98.0% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 2.0% | looping 2.0% | mean 96 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 58
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: "The bin is $12.48 and he wants to buy 16 bolts so that's 12.48*16 = $<|python_start|>12.48*16<|python_end|><|output_start|>199.68<|output_end|>199.68\nEach bolt costs $0.03 and he has $19.48 so that's $0.03*1948 = $<|python_start|>0.03*1948<|python_end|><|output_start|>58.44<|output_end|>58.44\n#### 58"
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 100
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Since Sally received no other money into her bank account this week, her bank account and the $200 she received from the bank are equal.\nSo, there are 300 - 200 = <|python_start|>300-200<|python_end|><|output_start|>100<|output_end|>100 dollars withheld from Sally’s wage.\n#### 100'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 87.9% | defines the required function 97.8% | mean 140 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,d): \n    if (n % d == 0): \n        return 0\n    if (n // d == 0): \n        return n // d \n    i = 3\n    while (i * i <= n): \n        if (n % i == 0): \n            return i \n        i += 2 \n    return n '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'import re\ndef remove_splchar(string):\n for char in string:\n    if char.isalnum():\n        return\n    else:\n        return string.split()'
+python_math: n=200 | correct 47.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 299 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    cherry_now = 65\n    \n    result = cherry_now - cherry_cherry\n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    kiwi_clifford = 163\n    kiwi_joshua = 24\n    \n    kiwi_joshua = kiwi_joshua - kiwi_clifford\n    \n    result = kiwi_joshua\n\n    return result'
