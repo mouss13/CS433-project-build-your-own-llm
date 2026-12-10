@@ -31,8 +31,8 @@ the settings of 2 December; arithmetic goes from 24% to 44%. Most of the gain is
 alone, and after it 4, 12 and 16 passes are not separated ([`experiments/F3_F4_round8/`](experiments/F3_F4_round8/)). One run of
 the new script from scratch then gave a package at 27.78, which replaced the one of 2 December by a rule written
 before the runs ([`experiments/PLAN.md`](experiments/PLAN.md), round 8). The settings were first tried on a d12
-pretrained on another machine (22.4 with the old settings, 30.5 with the new ones); those runs are not in this
-repository.
+pretrained on another machine (22.4 with the old settings, 30.4 with the new ones; all its runs are in
+[`experiments/G1_local_sft/`](experiments/G1_local_sft/)).
 
 ### The second passes of 9 December: short solutions
 
@@ -88,7 +88,7 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
 | Path | What it holds |
 |---|---|
 | [`experiments/PLAN.md`](experiments/PLAN.md) | The hypothesis of every round and the rule of every decision, written before the runs. |
-| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 445 evaluated runs, 2.991e19 FLOPs of exploration (10.0 times B). |
+| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 508 evaluated runs, 3.227e19 FLOPs of exploration (10.8 times B). |
 | `experiments/<round>/` | The result files, error analyses and findings of each round. [`F7_final_run4/`](experiments/F7_final_run4/) is the run of the submission, with the data card and the data manifest of the package. |
 | [`analysis/`](analysis/) | Error analysis, the exact tests of the report, the comparison of two data builds and the replay of the pipeline's temporary file. |
 | [`runs/`](runs/), [`slurm/`](slurm/) | The scripts of every round and the jobs that ran them on the cluster. |
