@@ -43,7 +43,6 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
   GPUs, with the energy reported by the cluster's scheduler (160.7 GPU-hours, 145 kWh). Two references were added
   (model soups, the energy of NLP). The fifth run of the script, with the averages, is pending: by the rule of the
   round its package replaces the submission only if it scores above 35.31 on one GPU.
-- **The appendix on the use of AI tools** (Appendix F) is written, in the short form the team chose.
 - **What changed since the seventh draft.** The submission is the package of the fourth run of the final script
   (rounds 9 and 10, `experiments/F7_final_run4/`): 35.35 selected, 35.31 on one GPU, against 29.04 and 27.78 for
   the third run. Section 5 now tells the answer template in one paragraph (its table moved to Appendix A) and adds
