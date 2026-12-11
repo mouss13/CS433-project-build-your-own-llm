@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:04:59,214 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:04:59,218 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_l1 with step 175
+2026-12-11 14:04:59,795 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_l1.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 7.0% | calculator 8.5% (correct when used 29.4%) | '####' 92.5% | no answer 0.5% | copied from question 9.0% | hit 512 tokens 7.0% | looping 7.5% | mean 119 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 32130
+      Q: 'What is 90 times 37?'
+      A: '90 times 37 is equal to 2790.\nTo find 90 times 37, we can multiply 2790 by 90.\n2790 * 90 = 32,130.\nTherefore, 90 times 37 is equal to 32,130.\n#### 32130\nThe answer is: 32130'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 537
+      Q: 'What is 298 minus 787?'
+      A: 'To find 298 minus 787, we can use the subtraction operator.\nThe subtraction operator is 298 - 787 = 537.\nTo find 298 minus 787, we can use the first operand, which is 537.\nSo, 298 minus 787 is 298 - 787 = 537.\n#### 537\nThe answer is: 537'
+gsm8k_easy: n=147 | correct 24.5% | calculator 8.2% (correct when used 33.3%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.0% | looping 0.7% | mean 108 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 46
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 x 16 = $208 on bolts.\nEach bolt costs $0.03, so David will spend 208 x $0.03 = $192 on bolts.\nAfter paying for the bolts, David will have $12.48 - $192 = $46 left.\n#### 46\nThe answer is: 46'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 at the start of the week.\nHer bank account now holds $420.\nHer weekly wage is $300.\nTo find out how much was withheld from Sally's wage, we need to subtract the amount she received from her bank account.\nSo, $200 - $420 = $60.\nTherefore, Sally had $60 withheld from her wage.\n#### 60\nThe answer is: 60"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 90.1% | defines the required function 97.8% | mean 195 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(interval, num): \n\tdivisor = 0\n\tfor i in range(num): \n\t\tif (interval - i) % num == 0: \n\t\t\tdivisor += 1\n\treturn divisor \ndef find_Divisor(interval, num): \n\tdivisor = 0\n\tfor i in range(num): \n\t\tif (interval - i) % num == 0: \n\t\t\tdivisor += 1\n\treturn divisor \ndef find_Divisor(interval, num): \n\tdivisor = 0\n\tfor i in range(num): \n\t\tif (interval - i) % num == 0: \n\t\t\tdivisor += 1\n\treturn divisor \ndef find_Divisor(interval, num): \n\tdivisor = 0\n\tfor i in range(num): \n\t\tif (interval - i) % num == 0: \n\t\t\tdivisor += 1\n\treturn divisor \ndef find_Divisor(interval, num): \n\tdivisor '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('[^a-zA-Z0-9]', '_',text))"
+python_math: n=200 | correct 51.0% | empty 0.0% | valid Python 96.5% | defines the required function 100.0% | mean 308 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    cherry_george = cherry_george - cherry_curtis\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    Clifford_kiwi = 163\n    Joshua_kiwi = 24\n    \n    Clifford_kiwi = Clifford_kiwi - 24\n    \n    Joshua_kiwi = Joshua_kiwi + 24\n    \n    result = Joshua_kiwi\n\n    return result'

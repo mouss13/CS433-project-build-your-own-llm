@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:40:56,733 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:40:56,737 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/W_l1 with step 175
+2026-12-11 14:40:57,360 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_wide/W_l1.raw_math.jsonl; same verdict as the official run on 346/347) ===
+arithmetic: n=200 | correct 11.0% | calculator 14.5% (correct when used 27.6%) | '####' 89.0% | no answer 0.0% | copied from question 15.0% | hit 512 tokens 3.0% | looping 5.0% | mean 97 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 18
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 90 by 1 (since 90 times 1 equals 90).\n90 times 1 equals 90.\nSo, 90 times 37 equals 0.9 times 37.\nTo find 0.9 times 37, we multiply 0.9 by 37.\n0.9 times 37 equals 0.9 * 37 = 63.\nTherefore, 90 times 37 equals 0.9 times 37.\nTo find 0.9 times 37, we multiply 0.9 by 37.\n0.9 times 37 equals 0.9 * 37 = 72.\nSo, 0.9 times 72 equals 0.72 times 37.\nTo find 0.72 times 37, we multiply 0.72 by 37.\n0.72 times 37 equals 0.72 * 37 = 18.\nTherefore, 0.72 times 37 equals 18.\n#### 18\nThe answer is: 18'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 322
+      Q: 'What is 298 minus 787?'
+      A: 'First, we subtract the number of dollars we are going through from the number of dollars we are going through to find the difference in the number of dollars.\n298 - 787 = 135\nThen, we subtract the number of dollars we are going through from the number of dollars we are going through to find the difference in the number of dollars.\n135 - 787 = 48\nFinally, we add the number of dollars we are going through to find the difference in the number of dollars.\n48 + 298 = 322\n#### 322\nThe answer is: 322'
+gsm8k_easy: n=147 | correct 25.9% | calculator 3.4% (correct when used 40.0%) | '####' 99.3% | no answer 0.0% | copied from question 10.9% | hit 512 tokens 0.7% | looping 0.7% | mean 110 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.8.\nDavid has $12.48, so he has $12.48 - $4.8 = $8.00 left after paying for the bolts.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 280
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received $200 + $420 = $620 in her bank account this week.\nHer bank account now holds $420, so there is $620 - $420 = $280 withheld from her wage.\n#### 280\nThe answer is: 280'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 90.1% | defines the required function 97.8% | mean 177 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n, p): \n    if (n != p): \n        return n \n    if (n != 0): \n        return 0\n    if (n != p): \n        return (p - 1) \n    if (n != 0): \n        return 1\n    if (n != 2): \n        return 2\n    if (n != 4): \n        return 4\n    if (n != 6): \n        return 6\n    if (n != 8): \n        return 8\n    if (n != 10): \n        return 10\n    if (n != 12): \n        return 12\n    if (n != 14): \n        return 14\n    if (n != 16): \n        return 16\n    if (n != 2): \n        return 2\n    if (n != 4): \n        return 4\n    if (n != 6): \n        return 6\n    if (n != 8): \n        return 8'
+  --- wrong [mbpp_easy/37] entry point 'sort_mixed_list'
+      Q: "Write a function to sort a given mixed list of integers and strings.\nYour code should pass this test:\nassert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+      program: 'def sort_mixed_list(list1):\n    min_len=len(list1)\n    max_len=len(list1[0])\n    for i in list1:\n        if (i<min_len and i>max_len):\n            min_len=i\n    return list1[min_len-1:max_len]'
+python_math: n=200 | correct 56.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/B2V1yMqmfhizRerP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMelissa wants to share some Book among 11 friends.If each friend get 19 Book, then how many Book john would have?'
+      program: 'def solution() -> int:\n    """\n    Melissa wants to share some Book among 11 friends.\n   .If each friend get 19 Book, then how many Book john would have?\n    """\n    num_friends = 11\n    num_books = 19\n    \n    result = num_books // num_friends\n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    Clifford_kiwi = 163\n    Clifford_kiwi = 24\n    \n    result = Clifford_kiwi - Clifford_kiwi\n\n    return result'

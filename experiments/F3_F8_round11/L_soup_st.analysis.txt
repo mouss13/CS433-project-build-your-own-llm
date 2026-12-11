@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:11:38,117 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:11:38,119 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_soup_st with step 0
+2026-12-11 14:11:38,541 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_soup_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 28.5% | calculator 79.0% (correct when used 35.4%) | '####' 86.0% | no answer 0.0% | copied from question 20.5% | hit 512 tokens 4.0% | looping 4.5% | mean 87 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: '```python\ndef 90_times_37(num):\n        num = int(num)\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 '
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 1
+      Q: 'What is 30 times 15?'
+      A: 'Multiplying 15 by 30 gives 15 x 30 = <|python_start|>15*30<|python_end|><|output_start|>450<|output_end|>450.\nThe times 450 equals 450, so 450/450 = <|python_start|>450/450<|python_end|><|output_start|>1.0<|output_end|>1.0.\n#### 1'
+gsm8k_easy: n=147 | correct 24.5% | calculator 95.9% (correct when used 25.5%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.0% | looping 0.7% | mean 86 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 100
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "We know that Sally's bank account held $200 at the start of the week, and her bank account now holds $420, so the total amount of money in her bank account is $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nIf Sally's weekly wage should be $300, and she received no other money into her bank account this week, then the amount of money withheld is $300 - $200 = $<|python_start|>300-200<|python_end|><|output_start|>100<|output_end|>100.\n#### 100"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 12
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Blacker: 7/2=<|python_start|>7/2<|python_end|><|output_start|>3.5<|output_end|>3.5\nOrange:3(2)=6\nScrubs:6(2)=12\nOrange bought 12 white fish.\n#### 12'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 83.5% | defines the required function 97.8% | mean 134 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n,a): \n    if (a == 0): \n        return 1; \n    elif (a <= n): \n        return n; \n    for i in range(1,a + 1): \n        if ((n % i == 0) and (n / i == i)): \n            return i; \n    return n; '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub(r'[^a-zA-z0-9]', '',text))"
+python_math: n=200 | correct 42.5% | empty 0.0% | valid Python 62.0% | defines the required function 100.0% | mean 313 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     '
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n   George get hold of some cherry.\n   Now Curtis has 65  cherry.\n   How many did George get hold ofs?\n   """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    cherry_george = cherry_george - cherry_curtis\n    \n    result = cherry_george\n\n   return result'

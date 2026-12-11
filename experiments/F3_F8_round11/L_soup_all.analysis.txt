@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:10:44,990 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:10:44,991 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_soup_all with step 0
+2026-12-11 14:10:45,398 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_soup_all.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 34.5% | calculator 83.5% (correct when used 40.7%) | '####' 87.0% | no answer 0.0% | copied from question 14.0% | hit 512 tokens 4.0% | looping 5.5% | mean 94 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: '```python\ndef 90_times_37(num):\n    result = 90 * num\n    return result\n```'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 607
+      Q: 'What is 709 minus 312?'
+      A: 'The number of 312 is 312-210=<|python_start|>312-210<|python_end|><|output_start|>102<|output_end|>102.\nSo, 709 minus 102 is <|python_start|>709-102<|python_end|><|output_start|>607<|output_end|>607.\n#### 607'
+gsm8k_easy: n=147 | correct 27.9% | calculator 95.2% (correct when used 29.3%) | '####' 99.3% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 0.0% | looping 0.0% | mean 88 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted -980
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally had a $200 x 7 = $<|python_start|>200*7<|python_end|><|output_start|>1400<|output_end|>1400 balance.\nHence, she hadheld $420 - $1400 = $<|python_start|>420-1400<|python_end|><|output_start|>-980<|output_end|> -980 dollars.\n#### -980'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 82
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Blacker: 7, Holter: 7, Column: 2, Ounces: 17\nTotal: 7+17+17=<|python_start|>7+17+17<|python_end|><|output_start|>41<|output_end|>41\nAs he added them to the pond, he now had twice as many orange fish as white fish, or 2*41=<|python_start|>2*41<|python_end|><|output_start|>82<|output_end|>82 fish\n#### 82'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 86.8% | defines the required function 97.8% | mean 148 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n,a): \n    if (a >= n): \n        return n; \n    if (a <= n): \n        return 2; \n    x = ((n + 1) % a) == 0; \n    y = ((n + 2) % a) == 0; \n    for i in range(3,n + 1): \n        if ((i + 1) % a == 0): \n            x = ((i + 2) % a) \n            y = ((i + 3) % a) \n    return x,y; '
+  --- wrong [mbpp_easy/127] entry point 'multiply_int'
+      Q: 'Write a function to multiply two integers.\nYour code should pass this test:\nassert multiply_int(10,20)==200'
+      program: 'def multiply_int(n, m):\n    if (n < m):\n        return n \n    if (m < n):\n        return m * n \n    result = 200\n    for i in range(m):\n        result = 1000 + (i * n)\n   return result'
+python_math: n=200 | correct 46.0% | empty 0.0% | valid Python 74.0% | defines the required function 100.0% | mean 316 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     '
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n   George get hold of some cherry.\n   Now Curtis has 65  cherry.\n   How many did George get hold ofs?\n   """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    cherry_george = cherry_george - cherry_curtis\n    \n    result = cherry_george\n\n   return result'

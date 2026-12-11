@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:10:19,159 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:10:19,160 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_l4_st with step 31
+2026-12-11 14:10:19,579 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_l4_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 22.0% | calculator 80.5% (correct when used 26.7%) | '####' 84.0% | no answer 0.5% | copied from question 18.0% | hit 512 tokens 6.0% | looping 7.5% | mean 102 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 3420
+      Q: 'What is 90 times 37?'
+      A: 'Multiplying 37 by 90 gives 37*90=<|python_start|>37*90<|python_end|><|output_start|>3330<|output_end|>3330.\nAdding the 90 from the previous number gives 3330+90=<|python_start|>3330+90<|python_end|><|output_start|>3420<|output_end|>3420.\n#### 3420'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1.323076923076923
+      Q: 'What is 126 plus 390?'
+      A: 'First, we add 390 to 126: 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516\nThen, we divide 516 by 390 to find the number: 516 / 390 = <|python_start|>516/390<|python_end|><|output_start|>1.323076923076923<|output_end|>1.323076923076923\n#### 1.323076923076923'
+gsm8k_easy: n=147 | correct 27.2% | calculator 94.6% (correct when used 28.8%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.0% | looping 0.0% | mean 86 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 320
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Her bank account held $200, and she received $420, so she had $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 before receiving the payment.\nThus, she had $620 - $300 = $<|python_start|>620-300<|python_end|><|output_start|>320<|output_end|>320 that were withheld from her wage.\n#### 320'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 12
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'An orange has 3 sales assistants so 3*2 = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6 orange fish\nWhen he added 17 fish to the pond, he bought 6*2 = <|python_start|>6*2<|python_end|><|output_start|>12<|output_end|>12 white fish\n#### 12'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 92.3% | defines the required function 97.8% | mean 138 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('[^a-z]', '', text))"
+  --- wrong [mbpp_easy/127] entry point 'multiply_int'
+      Q: 'Write a function to multiply two integers.\nYour code should pass this test:\nassert multiply_int(10,20)==200'
+      program: 'def multiply_int(num1,num2):\n    tot = 1\n    for i in range(1,num1):\n        if (num1 % i) == 0:\n            tot *= i\n    return tot'
+python_math: n=200 | correct 60.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 294 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    cherry_george = cherry_george - cherry_curtis\n    \n    result = cherry_george\n\n    return result'
+  --- wrong [python_math/x02HlXY83X1uOjmY] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBeverly had 118 banana. Barbara clasped some banana. Now Beverly has 20  banana. How many did Barbara claspeds?'
+      program: 'def solution() -> int:\n    """\n    Beverly had 118 banana.\n    Barbara clasped some banana.\n    Now Beverly has 20  banana.\n    How many did Barbara claspeds?\n    """\n    total_banana = 118\n    total_clasped = 20\n    \n    result = total_clasped - total_banana\n    \n\n    return result'

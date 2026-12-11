@@ -61,6 +61,8 @@ nothing better ([`experiments/F3_F6_round10/`](experiments/F3_F6_round10/)).
 NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $NANOCHAT_BASE_DIR
 ```
 
+- **Dependencies:** `uv sync --extra gpu` (§2), or `pip install -r requirements.txt`, the same packages exported
+  from `uv.lock` (PyTorch 2.9.1 for CUDA 12.8).
 - **What the script does.** It builds the eleven data sources and checks them, trains the tokenizer, and pretrains
   the d12 twice with the same command. From each pretrained model it trains four SFT lineages: a first pass, then
   two second passes from its checkpoint (`s` and `st`, both at half the default learning rate). It evaluates the
@@ -88,7 +90,7 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
 | Path | What it holds |
 |---|---|
 | [`experiments/PLAN.md`](experiments/PLAN.md) | The hypothesis of every round and the rule of every decision, written before the runs. |
-| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 508 evaluated runs, 3.227e19 FLOPs of exploration (10.8 times B). |
+| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 556 evaluated runs, 3.773e19 FLOPs of exploration (12.6 times B). |
 | `experiments/<round>/` | The result files, error analyses and findings of each round. [`F7_final_run4/`](experiments/F7_final_run4/) is the run of the submission, with the data card and the data manifest of the package. |
 | [`analysis/`](analysis/) | Error analysis, the exact tests of the report, the comparison of two data builds and the replay of the pipeline's temporary file. |
 | [`runs/`](runs/), [`slurm/`](slurm/) | The scripts of every round and the jobs that ran them on the cluster. |
@@ -105,9 +107,9 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
 - **`make_submission` printed no data warning**, and every source of the data card has its `how_used` note.
 - **The runner rebuilt the model from scratch**, at full scale: this version once, and its earlier versions three times.
 - **No fixed file of §7 is changed.** Apart from this section of the README, the repository only adds files to
-  the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, two scripts (`scripts/check_data.py`,
-  `scripts/select_checkpoint.py`), our runners in `runs/`, our configs in `configs/` and the
-  selection filters of `my_filters.py`.
+  the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, three scripts (`scripts/check_data.py`,
+  `scripts/select_checkpoint.py`, `scripts/soup.py`), our runners in `runs/`, our configs in `configs/`, the
+  selection filters of `my_filters.py` and `requirements.txt`.
 
 ---
 

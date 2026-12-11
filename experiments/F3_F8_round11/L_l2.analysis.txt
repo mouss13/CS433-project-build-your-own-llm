@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:06:31,027 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:06:31,028 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_l2 with step 175
+2026-12-11 14:06:31,440 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_l2.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 6.5% | calculator 14.5% (correct when used 27.6%) | '####' 95.5% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 3.5% | looping 3.5% | mean 103 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 126
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 37 by 90.\n90 times 37 is equal to 630.\nSo, 630 is 90 times of 37.\nTo find 630, we divide 630 by 90.\n630 / 90 = 7.\nTherefore, 90 times 37 is equal to 7 x 37 = 126.\n#### 126\nThe answer is: 126'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 450
+      Q: 'What is 126 plus 390?'
+      A: 'To find 126 plus 390, we need to add 390 to 126.\nWe can start by adding 390 to 126, which gives us 126 + 390 = 450.\nTherefore, 126 plus 390 is equal to 450.\n#### 450\nThe answer is: 450'
+gsm8k_easy: n=147 | correct 28.6% | calculator 4.1% (correct when used 16.7%) | '####' 99.3% | no answer 0.0% | copied from question 8.8% | hit 512 tokens 0.7% | looping 0.7% | mean 110 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 72
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 * 16 = $208 on bolts.\nEach bolt costs $0.03, so David will spend 208 * $0.03 = $192 on bolts.\nAfter paying for the bolts, David will have $12.48 - $192 = $72 left.\n#### 72\nThe answer is: 72'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 60
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 at the start of the week.\nHer bank account now holds $420.\nHer weekly wage is $300.\nTo find out how much money was withheld, we need to subtract the amount she received from her bank account.\nSo, $200 - $420 = $60.\nTherefore, Sally had $60 withheld from her bank account.\n#### 60\nThe answer is: 60"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 82.4% | defines the required function 96.7% | mean 219 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(interval,low,high): \n    if (high < low): \n        return 1\n    if (high == low): \n        return 2\n    mid = (high + low) // 2 \n    if (mid < high and valor == low and math.ceil(mid * math.log(mid + 1, valor) / math.log(mid, valor))): \n        return valor \n    if (mid > low and valor == low and math.ceil(mid / valor)): \n        return mid - 1\n    if (mid > low and valor == low and math.ceil(mid / valor)): \n        return mid - 1\n    if (mid > low and valor == low and math.ceil(mid / valor)): \n        return mid - 1\n    if (mid > low and valor == low and math.cei'
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  return (re.sub('\\+', '',text))"
+python_math: n=200 | correct 53.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 304 chars
+  --- wrong [python_math/B2V1yMqmfhizRerP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMelissa wants to share some Book among 11 friends.If each friend get 19 Book, then how many Book john would have?'
+      program: 'def solution() -> int:\n    """\n    Melissa wants to share some Book among 11 friends.\n   .If each friend get 19 Book, then how many Book john would have?\n    """\n    total_friends = 11\n    total_books = 19\n    \n    total_books_with_john = total_books - total_friends\n    \n    result = total_books_with_john\n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    Clifford_kiwi = 163\n    Joshua_kiwi = 24\n    \n    Clifford_kiwi = Clifford_kiwi - Joshua_kiwi\n    \n    result = Joshua_kiwi\n\n    return result'

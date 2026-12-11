@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:44:02,847 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:44:02,849 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/W_l3 with step 175
+2026-12-11 14:44:03,383 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_wide/W_l3.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 13.0% | calculator 16.0% (correct when used 25.0%) | '####' 88.0% | no answer 0.0% | copied from question 17.0% | hit 512 tokens 6.5% | looping 7.5% | mean 119 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 9
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 90 by 1/10 of 37.\n90 times 1/10 of 37 is (90 * 1/10) = 9\nSo, 90 times 37 is 9 times 37.\n#### 9\nThe answer is: 9'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 6
+      Q: 'What is 126 plus 390?'
+      A: 'First, we need to find the number of sets of 390 by 126.\nSince 126 is a multiple of 390, we can divide 390 by 126 to find the number of sets.\n390 divided by 126 is 390/126 = 5.\nSo, 5 sets of 390 is 5.\nNext, we need to add 126 to the number of sets.\n126 plus 390 is 156.\nTherefore, 126 plus 390 is 156.\nFinally, we can subtract 126 from 156 to find the number of sets.\n156 - 126 = 6.\nSo, 6 sets of 390 is 6.\n#### 6\nThe answer is: 6'
+gsm8k_easy: n=147 | correct 28.6% | calculator 4.8% (correct when used 14.3%) | '####' 99.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.7% | looping 0.7% | mean 112 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.8.\nDavid has $12.48, so he has $12.48 - $4.8 = $8.00 left after paying for the bolts.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 840
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received $0 in her bank account this week, so her total wage is $200 + $420 = $620.\nIf her weekly wage is $300, then her total wage is $620 + $300 = $1160.\nTherefore, Sally has $200 + $420 - $1160 = $840 withheld from her wage.\n#### 840\nThe answer is: 840'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 86.8% | defines the required function 96.7% | mean 161 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n, x): \n    if (n == 0): \n        return 0\n    elif (n == 1): \n        return x  \n    else: \n        return math.sqrt(2 * math.pow(2, n)) '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(S):\n    alan = re.sub('[A-Z]', '', S)\n    return alan"
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 292 chars
+  --- wrong [python_math/B2V1yMqmfhizRerP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMelissa wants to share some Book among 11 friends.If each friend get 19 Book, then how many Book john would have?'
+      program: 'def solution() -> int:\n    """\n    Melissa wants to share some Book among 11 friends.\n   .If each friend get 19 Book, then how many Book john would have?\n    """\n    num_friends = 11\n    num_books = 19\n    \n    result = num_books // num_friends\n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    Clifford_kiwi = 163\n    Clifford_kiwi = 24\n    \n    result = Clifford_kiwi - Clifford_kiwi\n\n    return result'

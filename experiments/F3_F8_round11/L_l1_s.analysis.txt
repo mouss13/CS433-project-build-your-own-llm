@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:05:37,859 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:05:37,860 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_l1_s with step 34
+2026-12-11 14:05:38,259 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_l1_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 37.5% | calculator 89.5% (correct when used 40.8%) | '####' 93.0% | no answer 0.0% | copied from question 11.0% | hit 512 tokens 5.5% | looping 6.0% | mean 98 tokens
+  --- wrong [arithmetic/2dm-1227] expected 450 | extracted 405
+      Q: 'What is 30 times 15?'
+      A: 'Multiplying 30 by 15 gives 30 * 15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450.\nSubtracting 450 from 45 gives 450 - 45 = <|python_start|>450-45<|python_end|><|output_start|>405<|output_end|>405.\n#### 405'
+  --- wrong [arithmetic/2da-1637] expected 39 | extracted 12
+      Q: 'What is 5 plus 34?'
+      A: 'Let x be the number of notebooks.\n5 + x + 34 = 2022\n5 + x = 2022 - 34 = 112\nx = 112 / 5 = <|python_start|>112/5<|python_end|><|output_start|>22.4<|output_end|>22.4 notebooks\n5 + 34 = 22.4 notebooks\n5 + 34 = 22.4 notebooks\n5 + 22.4 = 22.4 notebooks\nx = 22.4 / 5 = <|python_start|>22.4/5<|python_end|><|output_start|>4.4799999999999995<|output_end|>4.479999999999999 notebooks\n5 + 34 = 22 notebooks\n5 + 34 = 22 notebooks\n5 + 22 = 11 notebooks\n5 + 11 = 12 notebooks\n5 = 12 notebooks\n#### 12'
+gsm8k_easy: n=147 | correct 27.2% | calculator 95.2% (correct when used 28.6%) | '####' 98.6% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 0.0% | looping 0.0% | mean 92 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally had a bank account which held $200, and her weekly wage was $300, so together with her $420, she had $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620.\nThus, withheld money, Sally had $620 – $420 = $<|python_start|>620-420<|python_end|><|output_start|>200<|output_end|>200.\n#### 200'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 2.5
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'He bought 17 fish / 2 = <|python_start|>17/2<|python_end|><|output_start|>8.5<|output_end|>8.5 white fish.\nThe number of orange fish he bought is 3 fish * 2 orange/water = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6 fish.\nOrange and white fish make up 2 + 6 = <|python_start|>2+6<|python_end|><|output_start|>8<|output_end|>8 of the total fish in the pond.\nTherefore, Bob bought 8.5 fish - 6 fish = <|python_start|>8.5-6<|python_end|><|output_start|>2.5<|output_end|>2.5 white fish.\n#### 2.5'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 6.6% | empty 0.0% | valid Python 91.2% | defines the required function 97.8% | mean 151 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(I,V):\n    if (I < V):\n        return I; \n    elif (I >= V):\n        return V; \n    else:\n        return find_Divisor(I,V)'
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n  return (re.sub('+',' ',text))"
+python_math: n=200 | correct 46.0% | empty 0.0% | valid Python 92.0% | defines the required function 100.0% | mean 324 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            '
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    cherry_george = cherry_george - 65\n    \n    result = cherry_george\n\n    return result'

@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:06:57,429 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:06:57,430 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/L_l2_s with step 34
+2026-12-11 14:06:57,845 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_long/L_l2_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 34.5% | calculator 85.5% (correct when used 40.4%) | '####' 86.0% | no answer 0.0% | copied from question 15.5% | hit 512 tokens 3.5% | looping 5.5% | mean 102 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 37
+      Q: 'What is 90 times 37?'
+      A: '```python\ndef 90_times_37:\n    """\n    What is 90 times 37?\n    """\n    num_times_37 = 37 * 90\n    result = num_times_37\n\n    return result\n```'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 181.60327198364007
+      Q: 'What is 298 minus 787?'
+      A: 'The number of subtractors in 298 is 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\nThe number of multiples in 298 is 298/489 = <|python_start|>298/489<|python_end|><|output_start|>0.6094069529652352<|output_end|>0.6094069529652352.\nThe number of subtractors further is 0.6094069529652352 x 298 = <|python_start|>0.6094069529652352*298<|python_end|><|output_start|>181.60327198364007<|output_end|>181.60327198364007.\n#### 181.60327198364007'
+gsm8k_easy: n=147 | correct 22.4% | calculator 97.3% (correct when used 23.1%) | '####' 98.0% | no answer 0.0% | copied from question 7.5% | hit 512 tokens 1.4% | looping 2.0% | mean 97 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 12.48
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'He has $12.48 and wants to buy 16 bolts which will cost $0.03 each so 12.48/16 = $<|python_start|>12.48/16<|python_end|><|output_start|>0.78<|output_end|>0.78 per bolt\nEach bolt costs $0.03 and he has $0.78 left over so he paid $0.78*16 = $<|python_start|>0.78*16<|python_end|><|output_start|>12.48<|output_end|>12.48 for the bolts\n#### 12.48'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 20
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'This week, Sally has received $420, which means she had 420-200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220 dollars in bonuses.\nHer total earnings for the week were $300, so withheld $220 – $200 = $<|python_start|>220-200<|python_end|><|output_start|>20<|output_end|>20.\n#### 20'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 5.5% | empty 0.0% | valid Python 84.6% | defines the required function 95.6% | mean 171 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n,a): \n    if (n <= a): \n        return n; \n    if (n % a == 0): \n        return 2; \n    x = ((n + math.sqrt(n * math.pow(2, -1))) \n                                                                                                                                                                                                                                                                                                                                                                                                                               '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(text):\n  return (' '.join(re.split(' ')))"
+python_math: n=200 | correct 59.0% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    Clifford_kiwis = 163\n    Joshua_kiwis = 24\n    \n    Clifford_kiwis = Clifford_kiwis - 24\n    Joshua_kiwis = Joshua_kiwis + 24\n    \n    result = Joshua_kiwis\n\n    return result'
+  --- wrong [python_math/x02HlXY83X1uOjmY] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBeverly had 118 banana. Barbara clasped some banana. Now Beverly has 20  banana. How many did Barbara claspeds?'
+      program: 'def solution() -> int:\n    """\n    Beverly had 118 banana.\n    Barbara clasped some banana.\n    Now Beverly has 20  banana.\n    How many did Barbara claspeds?\n    """\n    total_bananas = 118\n    total_clasped = 20\n    \n    result = total_clasped - total_bananas\n\n    return result'

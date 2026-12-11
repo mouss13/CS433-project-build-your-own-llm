@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-11 14:42:27,910 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-11 14:42:27,911 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/round11/chatsft_checkpoints/W_l2 with step 175
+2026-12-11 14:42:28,446 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 14, 'n_head': 7, 'n_kv_head': 7, 'n_embd': 896, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/r11_wide/W_l2.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 17.0% | calculator 18.0% (correct when used 55.6%) | '####' 88.5% | no answer 0.5% | copied from question 13.0% | hit 512 tokens 3.5% | looping 4.0% | mean 100 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 53
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to find the number of times 37 goes into 90.\nIf 37 goes into 90, then 90 goes into 37.\nTo find the number of times 37 goes into 90, we can subtract the number of times 37 goes into 90 from 90.\nSo, 90 - 37 = 53.\nTherefore, 90 times 37 goes into 90.\n#### 53\nThe answer is: 53'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 12
+      Q: 'What is 126 plus 390?'
+      A: 'First, we need to find the common denominator of 126 and 390.\nThe common denominator of 126 and 390 is 126.\nSo, we can add 390/126 to both numbers.\nThen, we can subtract 390/126 from both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally, we can add 390/126 to both numbers.\nFinally,'
+gsm8k_easy: n=147 | correct 26.5% | calculator 4.8% (correct when used 0.0%) | '####' 98.6% | no answer 0.0% | copied from question 5.4% | hit 512 tokens 1.4% | looping 0.7% | mean 115 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 112
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $4.8\nHe started with $12.48 and spent $4.8, so he has $12.48 - $4.8 = $11.2 left.\nHe then needs to pay for 16 bolts, so he has $11.2 left.\n#### 112\nThe answer is: 112'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 480
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received $200 in her bank account this week.\nHer bank account now holds $420.\nHer weekly wage should be $300.\nSo, her weekly wage is $300 + $420 = $720.\nHer bank account now holds $200.\nTherefore, Sally has $720 - $200 = $480 withheld from her wage.\n#### 480\nThe answer is: 480'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 7.7% | empty 0.0% | valid Python 87.9% | defines the required function 96.7% | mean 178 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(string):\n  if re.search('[\\W_]+', string):\n    return re.search('[\\W_]+', string, re.DOTALL)\n  else:\n    return re.search('[\\W_]+', string)"
+  --- wrong [mbpp_easy/37] entry point 'sort_mixed_list'
+      Q: "Write a function to sort a given mixed list of integers and strings.\nYour code should pass this test:\nassert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+      program: 'def sort_mixed_list(list1):\n    min_len = len(list1)\n    max_len = len(list1[0])\n    for x in list1:\n        if x > min_len:\n            min_len = x\n        else:\n            max_len = x\n    return (min_len, max_len)'
+python_math: n=200 | correct 58.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 295 chars
+  --- wrong [python_math/FQAROK4eDjACnu2K] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVincent had 39 toy. Christopher presented him some more. Now Vincent has 139 toy. How many did Christopher present him?'
+      program: 'def solution() -> int:\n    """\n    Vincent had 39 toy.\n    Christopher presented him some more.\n    Now Vincent has 139 toy.\n    How many did Christopher present him?\n    """\n    toy_vincent = 39\n    toy_Christopher = 139\n    \n    toy_Christopher_present = toy_vincent - toy_Christopher\n    \n    result = toy_Christopher_present\n\n    return result'
+  --- wrong [python_math/G9VT3QxYYjKNmEpt] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBonnie had some raspberry. Vanessa took 18 from him. Now Bonnie has 80 raspberry. How many raspberry Bonnie had initially?'
+      program: 'def solution() -> int:\n    """\n    Bonnie had some raspberry.\n    Vanessa took 18 from him.\n    Now Bonnie has 80 raspberry.\n    How many raspberry Bonnie had initially?\n    """\n    raspberry_taken = 18\n    raspberry_taken = raspberry_taken - 18\n    raspberry_taken = raspberry_taken + 80\n    result = raspberry_taken\n\n    return result'
