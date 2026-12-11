@@ -9,6 +9,7 @@
 #             from that checkpoint, two short second passes at half the learning rate, on short solutions:
 #               GSM8K problems of one or two steps (1.3e16)                      ->  evaluation on the validation suite
 #               the same, with one-operation TinyGSM programs (1.3e16)           ->  evaluation on the validation suite
+#       ->  the average of the weights of the 2 x LINEAGES second-pass checkpoints (no training)  ->  evaluation
 #   ->  the checkpoint with the best validation score is packaged as the submission
 #
 # Why this pretraining mixture: after the first SFT pass, the two d12 we pretrained on it score above each of the
@@ -32,9 +33,15 @@
 # problem, which this script ran before (experiments/F3_F6_round9/, round 9 of experiments/PLAN.md).
 # Why several lineages: two runs of the same SFT command differ by a few points (standard deviation 2.3 over five
 # runs, experiments/A_sft_sweep/). The validation suite may be used to select a checkpoint (README §4.3 and §8).
+# Why the weight average: the lineages of a base model start from the same weights, and on six pretrained d12 the
+# uniform average of their eight second-pass checkpoints scored 2.2 points above the mean of the eight, above it on
+# all six (experiments/F3_F8_round11/, round 11 of experiments/PLAN.md). On the longer d12 and the d14 of the same
+# round it was 1.09 below that mean and level with it: one more candidate, not a sure gain. Averaging trains nothing;
+# the ledger of the average holds the stages of every checkpoint averaged, each once (scripts/soup.py), so its
+# C_total counts the pretraining and every SFT run that went into it.
 #
 # Compute: the budget counts the lineage of the submitted checkpoint. Its ledger holds 36.4% of B if it comes from a
-# first pass and 36.9% from a second pass. The whole script trains
+# first pass, 36.9% from a second pass and 47.0% from the average (with the default LINEAGES). The whole script trains
 # BASES x (34.1% + LINEAGES x 3.2%) of B: 93.9% with the defaults, so everything it trains fits in B as well.
 # On 4 L40S: one pretraining 41 min, one lineage about 10 min, about 2 h 45 min in all.
 #
@@ -47,7 +54,8 @@ export OMP_NUM_THREADS=1
 export NANOCHAT_BASE_DIR="${NANOCHAT_BASE_DIR:-$HOME/.cache/nanochat}"
 NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
-TAG="${TAG:-d12_final}"                  # base checkpoints: ${TAG}_b<b>; SFT checkpoints: ${TAG}_b<b>_sft<i>, ..._sft<i>_s and ..._sft<i>_st
+TAG="${TAG:-d12_final}"                  # base checkpoints: ${TAG}_b<b>; SFT checkpoints: ${TAG}_b<b>_sft<i>, ..._sft<i>_s,
+                                         # ..._sft<i>_st and the average ${TAG}_b<b>_soup
 BASES="${BASES:-2}"                      # pretraining runs of the same command
 LINEAGES="${LINEAGES:-4}"                # SFT lineages trained from each base checkpoint
 OUT="${OUT:-results/experiment}"         # evaluation results and the record of the selection
@@ -132,10 +140,19 @@ for b in $(seq 1 "$BASES"); do
     # the optimizer states are not read again (1.2 GB per checkpoint)
     rm -f "$NANOCHAT_BASE_DIR/chatsft_checkpoints/$FIRST"/optim_*
   done
+
+  # ---------------------------------------------------------------------------
+  # Step 5b: the uniform average of the weights of the 2 x LINEAGES second-pass checkpoints of this base model.
+  SOUP="${BASE}_soup"; COMPONENTS=()
+  for i in $(seq 1 "$LINEAGES"); do COMPONENTS+=("sft:${BASE}_sft${i}_s" "sft:${BASE}_sft${i}_st"); done
+  python -m scripts.soup --models "${COMPONENTS[@]}" --output-tag "$SOUP"
+  $LAUNCH scripts.evaluate $SEP --model "sft:$SOUP" --output "$OUT/b${b}_soup.json" --save-outputs "$OUT/b${b}_soup.outputs.jsonl"
+  RESULTS+=("$OUT/b${b}_soup.json")
 done
 
 # -----------------------------------------------------------------------------
-# Step 6: checkpoint selection on the validation suite: the best final score among the 3 x BASES x LINEAGES checkpoints
+# Step 6: checkpoint selection on the validation suite: the best final score among the (3 x LINEAGES + 1) x BASES
+# checkpoints
 BEST=$(python -m scripts.select_checkpoint "${RESULTS[@]}" --summary "$OUT/selection.json")
 echo "Selected checkpoint: $BEST"
 

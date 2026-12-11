@@ -47,7 +47,7 @@ def second(m, i, p):
 
 
 def bpb(name):
-    path = os.path.join(R11, f"{name}.pretrain.log")
+    path = os.path.join(R11, f"{name}.pretrain.txt")
     if not os.path.exists(path):
         return None
     found = re.findall(r"Minimum validation bpb: ([0-9.]+)", open(path, encoding="utf-8", errors="replace").read())
