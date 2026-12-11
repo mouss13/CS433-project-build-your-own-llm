@@ -19,7 +19,7 @@ strip_comments = lambda text: re.sub(r"(?<!\\)%.*", "", text)
 KNOWN = set("""documentclass usepackage input newcommand textcolor texttt begin end title author IEEEauthorblockN
 IEEEauthorblockA maketitle section label ref cite textbf emph item centering caption small includegraphics columnwidth
 bibliographystyle bibliography clearpage onecolumn appendices times pm text toprule midrule bottomrule endhead quad
-ensuremath dagger cdot pending pymath hypersetup textwidth""".split())
+ensuremath dagger cdot leq pending pymath hypersetup textwidth""".split())
 
 
 def main():

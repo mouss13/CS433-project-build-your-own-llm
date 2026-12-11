@@ -11,21 +11,29 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
 | `generated/tab_*.tex` | The tables. |
 | `figures/*.pdf` | The figures. |
 
-## Status: ninth draft, 12 Dec 2026
+## Status: tenth draft, 12 Dec 2026
 
-- **Compiled once, on Overleaf, on 11 Dec: 4.5 pages.** This draft cuts the main text from about 3,150 to about
-  2,750 words and drops the three rows of round 10 from Table 4 (the detail table of Appendix A keeps them). It
-  has not been compiled since. `check.py` verifies what can be verified without a LaTeX engine: every command,
-  citation, label and file used by `report.tex` exists, and braces and environments are balanced.
+- **Base: the team's revision.** The team compiles a revision of the fifth draft (the wording of a teammate, 4.5
+  pages on Overleaf on 11 Dec, with the numbers of 2 Dec). The tenth draft keeps its structure and wording and
+  brings it up to date: the submission of 9 Dec (fourth run), rounds 8 to 11 in Section 5, the current appendix,
+  and the ethics section. The main text has about 2,560 words (the revision had about 2,840 and one more figure in
+  the main text: `fig_recipe` is now in Appendix A). It has not been compiled since. `check.py` verifies what can
+  be verified without a LaTeX engine.
+- **Compile it with the whole archive**, not with the `generated/` files of 2 Dec: the revision used three numbers
+  that no longer exist (`\SubKind`, `\SubFirstMean`, `\SubHalfMean`), and every number of the submission changed.
 - **What to cut next if it still runs over**, in this order. Each item is also in the appendix or in
   `experiments/`:
-  1. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
-  2. The paragraph "Two runs with the first settings" of Section 5 (the rules are in Appendix D).
-  3. The last sentence of "Short solutions" (round 10).
-  4. In "Round 11", the sentence on calculator calls of the d14, and the comparison of size and data at the end
-     of "A larger model".
-  5. Last, Table 3 (compute) to Appendix B. The handout asks for the compute table in the report, so keep it in the
+  1. Figure 2 (`fig_pass`) to Appendix A: Table 2 has the same values.
+  2. The paragraph "Small proxy models" of Section 4 (the four runs are in the table of Appendix A).
+  3. The last sentence of "Short solutions" (round 10) and the sentence on calculator calls of the d14 in
+     "Round 11".
+  4. Last, Table 3 (compute) to Appendix B. The handout asks for the compute table in the report, so keep it in the
      main text if there is any other way.
+- **Pending:** the fifth run of the script, with the weight averages: by the rule of round 11 its package replaces
+  the submission only if it scores above 35.31 on one GPU; the last sentence of "Round 11" waits for it.
+- **Not written yet: the appendix on the use of AI tools**, which the course requires.
+- **What changed since the ninth draft.** The ninth draft cut the eighth (about 3,150 words) to about 2,770 and
+  added round 11; the tenth starts again from the team's revision instead, with the same content.
 - **What changed since the eighth draft.** Round 11 (`experiments/F3_F8_round11/`): the weight averages of the
   second-pass checkpoints (`scripts/soup.py`), which qualified, and one larger pretraining run instead of two (a
   d12 trained 2.2 times longer, a d14, both on the mixture), which did not. Section 5 has one paragraph on it, the
