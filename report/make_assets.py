@@ -18,6 +18,7 @@ import glob
 import itertools
 import json
 import os
+import re
 import statistics as st
 import sys
 
@@ -35,6 +36,7 @@ F1D, F3D = "experiments/F1_final_run", "experiments/F3_final_run2"   # the first
 F5D, R8D = "experiments/F5_final_run3", "experiments/F3_F4_round8"    # round 8: its third run and the paired test of its SFT settings
 F7D = "experiments/F7_final_run4"                                     # round 9: its fourth run, the run of the submission
 R9D, R10D = "experiments/F3_F6_round9", "experiments/F3_F6_round10"   # the paired tests of the second passes on short solutions
+R11D = "experiments/F3_F8_round11"                                    # round 11: weight averages, and L and W
 G1D = "experiments/G1_local_sft"                                      # Georgi's runs on one local GPU, before round 8
 PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}",
        "C3": R2 + "/C3-{}.{}", "C4": R2 + "/C4-{}.{}", "B6": R7 + "/B6-{}-*.{}", "C5": R7 + "/C5-{}-*.{}",
@@ -378,7 +380,7 @@ assert chosen2["final_score"] - chosen1["final_score"] > 3 and halves2 - halves1
 # learning rate (0: no second pass). ("all", 4) is the pass lr04 of the second run. The paired test ran on the two
 # models of the second run (F3, F4); the third run of the final script pretrained F5 and F6.
 PAIRB, NEWB = ["F3", "F4"], ["F5", "F6"]
-WORDS.update({13: "thirteen", 14: "fourteen", 16: "sixteen"})
+WORDS.update({13: "thirteen", 14: "fourteen", 16: "sixteen", 18: "eighteen"})
 REF8, CELLS8 = ("all", 4), [("all", 4), ("all", 12), ("fwd", 4), ("fwd", 12), ("fwd", 16)]
 
 
@@ -681,7 +683,48 @@ selected = load_json(stem9("F8", 3, "s") + ".analysis.json")["math"]["arithmetic
 num("SubCalc", pc0(100 * selected["calculator_rate"])), num("SubRight", pc0(100 * selected["accuracy_when_calculator"]))
 num("SubArith", f1(scores(package4)["arith"])), num("SubGsm", f1(scores(package4)["gsm8k"]))
 num("SubPy", f1(scores(package4)["pymath"])), num("SubMbpp", f1(scores(package4)["mbpp"]))
-num("TotalRuns", WORDS[len(BASES) + len(NEWB) + len(LASTB)])
+# Round 11. (a) The weight averages of the six d12 that have the passes "s" and "st".
+R11 = lambda n: load_json(f"{R11D}/{n}.json")
+SIX = TESTB + LASTB
+soup_diff, soup_best = {k: [] for k in ("s", "st", "all")}, 0
+for b in SIX:
+    for k, passes in (("s", ["s"]), ("st", ["st"]), ("all", ["s", "st"])):
+        comps = [x for q in passes for x in R9[(b, q, "final")]]
+        v = scores(R11(f"{b}_soup_{k}"))["final"]
+        soup_diff[k].append(v - st.mean(comps))
+        soup_best += k == "all" and v > max(comps)
+soup_ok = lambda k: sum(d > 0 for d in soup_diff[k]) >= 5 and st.mean(soup_diff[k]) >= 1
+assert soup_ok("all") and not soup_ok("s") and not soup_ok("st") and min(soup_diff["all"]) > 0   # rule (a): "all", on all six
+soup_share = R11("F7_soup_all")["budget"]["fraction_of_budget"]
+assert all(abs(R11(f"{b}_soup_all")["budget"]["fraction_of_budget"] - soup_share) < 1e-9 for b in SIX)
+assert max(scores(R11(f"{b}_soup_all"))["final"] for b in SIX) < chosen4["final_score"]     # every average is below the submission
+num("SoupGain", f2(st.mean(soup_diff["all"]))), num("SoupBest", WORDS[soup_best]), num("SoupShare", f"{100 * soup_share:.1f}\\%")
+# (b) L (a d12 pretrained 5,540 steps) and W (a d14), each at 74.9% of B, with four lineages of the script.
+bpb_of = lambda f: float(re.search(r"Minimum validation bpb: ([0-9.]+)", open(f, encoding="utf-8").read()).group(1))
+LW = {}
+for m in ("L", "W"):
+    f, s, t2 = ([scores(R11(f"{m}_l{i}{q}")) for i in range(1, 5)] for q in ("", "_s", "_st"))
+    LW[m] = dict(first=st.mean(x["final"] for x in f), s=st.mean(x["final"] for x in s), st=st.mean(x["final"] for x in t2),
+                 arith=st.mean(x["arith"] for x in s), first_arith=st.mean(x["arith"] for x in f), bpb=bpb_of(f"{R11D}/{m}.pretrain.txt"),
+                 soup=scores(R11(f"{m}_soup_all"))["final"] - st.mean(x["final"] for x in s + t2),
+                 calc=[100 * load_json(f"{R11D}/{m}_l{i}_s.analysis.json")["math"]["arithmetic"]["calculator_rate"] for i in range(1, 5)])
+    assert abs(R11(f"{m}_l1")["budget"]["pretrain_flops"] / B - 0.749) < 0.001
+bar = st.mean(max(m9(a, "s"), m9(b, "s")) for a, b in (("F3", "F4"), ("F5", "F6"), ("F7", "F8"))) + 1
+assert f"{bar:.2f}" == "32.17" and all(round(LW[m]["s"], 2) < 32.17 for m in LW)   # rule (b): neither qualifies
+first_six = [st.mean(R9[(b, None, "final")]) for b in SIX]
+d12_bpb = [bpb_of(f"{F7D}/{n}.pretrain.txt") for n in ("F7-d12_final_b1", "F8-d12_final_b2")]
+six_calc = [100 * load_json(stem9(b, i, "s") + ".analysis.json")["math"]["arithmetic"]["calculator_rate"] for b in SIX for i in range(1, 5)]
+assert LW["W"]["first"] > max(first_six) > LW["L"]["first"]              # "the d14 is our best model after the first pass"
+assert all(LW[m]["bpb"] < min(d12_bpb) for m in LW) and all(LW[m]["s"] < st.mean(six_short) for m in LW)
+assert max(LW["W"]["calc"]) < min(six_calc) and LW["L"]["arith"] > LW["W"]["arith"] + 10 and LW["W"]["first_arith"] > LW["L"]["first_arith"]
+assert LW["L"]["soup"] < 0 < LW["W"]["soup"] < 0.1                     # out of sample: below, and level
+num("LongBpb", f"{LW['L']['bpb']:.3f}"), num("WideBpb", f"{LW['W']['bpb']:.3f}"), num("DtwelveBpb", f"{min(d12_bpb):.3f}")
+num("LongFirst", f2(LW["L"]["first"])), num("WideFirst", f2(LW["W"]["first"])), num("SixFirstMax", f2(max(first_six)))
+num("LongShort", f2(LW["L"]["s"])), num("WideShort", f2(LW["W"]["s"])), num("ShortBar", f"{bar:.2f}")
+num("WideCalc", rng0(LW["W"]["calc"])), num("SixCalc", rng0(six_calc))
+num("LongSoup", signed(LW["L"]["soup"])), num("WideSoup", signed(LW["W"]["soup"]))
+num("LongArith", f1(LW["L"]["arith"])), num("WideArith", f1(LW["W"]["arith"]))
+num("TotalRuns", WORDS[len(BASES) + len(NEWB) + len(LASTB) + 2])
 
 # Compute of the passes of rounds 9 and 10, and of their two tests (exploration).
 b9 = lambda b, p: r9(b, 1, p)["budget"]["sft_flops"]
@@ -764,6 +807,15 @@ def g1_cost():
     return pre.pop() + sum(sft[k] for k in firsts) + sum(sft[k] - sft[parent(k)] for k in seconds)
 
 
+def r11_cost(m):
+    """L or W of round 11: the pretraining once, four first passes, eight second passes by their own steps."""
+    b = lambda n: load_json(f"{R11D}/{n}.json")["budget"]
+    first = [b(f"{m}_l{i}")["sft_flops"] for i in range(1, 5)]
+    second = [b(f"{m}_l{i}_{p}")["sft_flops"] - first[i - 1] for i in range(1, 5) for p in ("s", "st")]
+    assert all(x > 0 for x in second) and len({b(f"{m}_l{i}")["pretrain_flops"] for i in range(1, 5)}) == 1
+    return b(f"{m}_l1")["pretrain_flops"] + sum(first) + sum(second)
+
+
 def exploration():
     """Total exploration compute, as in experiments/LOG.md: every training stage that was run, counted once."""
     e = {os.path.basename(p).split("-")[0]: load_json(p)["budget"] for p in glob.glob(f"{AD}/A*.json") if not p.endswith(".analysis.json")}
@@ -803,13 +855,14 @@ def exploration():
         "second passes on short solutions on F3 to F6 (64 runs)": short_cost,
         "shares of one-call problems in that pass (48 runs)": dose_cost,
         f"one d12 on a local GPU and its SFT runs (G1, {len(G1)} runs)": g1_cost(),
+        "a longer d12 and a d14 on the mixture, with their lineages (L, W)": r11_cost("L") + r11_cost("W"),
     }
     return parts
 
 
 EXPL = exploration()
 expl_total = sum(EXPL.values())
-assert f"{expl_total:.3e}" == "3.227e+19", expl_total                   # the total of experiments/LOG.md
+assert f"{expl_total:.3e}" == "3.773e+19", expl_total                   # the total of experiments/LOG.md
 assert abs(EXPL["first run of the final script (F1, F2)"] - pipeline) < 1e-6 * pipeline
 assert abs(EXPL["second run of the final script (F3, F4)"] - pipeline) < 1e-6 * pipeline
 assert f"{short_cost:.3e}" == "1.259e+18" and f"{dose_cost:.3e}" == "6.751e+17" and f"{pipeline_new:.3e}" == "2.817e+18"   # as in LOG.md
@@ -924,7 +977,7 @@ def tab_variants():
 
 def tab_short():
     """Table 4: the second passes on short solutions, over the 16 first-pass checkpoints of four models (F3 to F6).
-    Change and p: paired, against the pass of the third run in the first group and against "s" in the second."""
+    Change and p: paired, against the pass of the third run. Round 10 (the shares of one-call problems) is in the text."""
     ptab = lambda p: "$<$0.001" if p < 0.001 else pval(p)
 
     def line(label, p, ref):
@@ -934,10 +987,6 @@ def tab_short():
     out = line("All problems, 12 times (third run)", "g12", None)
     out += line("Short solutions, 35 times", "s", "g12")
     out += line("\\quad with one-operation TinyGSM", "st", "g12")
-    out += "\\midrule\n"
-    out += line("Short solutions, 58\\% with one call", "o58", "s")
-    out += line("\\quad 83\\% with one call", "o83", "s")
-    out += line("\\quad 100\\% with one call", "o100", "s")
     return wrap("lrrrrrr", ["GSM8K rows of the second pass", "Arith.", "GSM8K", "Py. math", "Final", "Change", "$p$"], out)
 
 
@@ -1129,11 +1178,27 @@ def tab_log():
                              ("st", f"short solutions, one-operation programs on {b}-sft{i}")):
                 r = r9(b, i, p)
                 out += line(rid9(b, i, p), "fourth run of the final script; " + label, r, r["budget"])
+    out += "\\midrule\n"
+    kinds = (("all", "the eight second passes"), ("s", "the four \\texttt{s}"), ("st", "the four \\texttt{st}"))
+    for b in SIX:
+        for k, label in kinds:
+            r = R11(f"{b}_soup_{k}")
+            out += line(f"{b}-soup\\_{k}", f"weight average of {label} of {b}", scores(r), r["budget"])
+    for m, what in (("L", "d12 pretrained 5,540 steps"), ("W", "d14 on the mixture")):
+        out += "\\midrule\n"
+        for i in range(1, 5):
+            for q, label in (("", "first pass"), ("_s", f"short solutions on {m}-l{i}"),
+                             ("_st", f"short solutions, one-operation programs on {m}-l{i}")):
+                r = R11(f"{m}_l{i}{q}")
+                out += line(f"{m}-l{i}{q}".replace("_", "\\_"), f"{what}; {label}", scores(r), r["budget"])
+        for k, label in kinds:
+            r = R11(f"{m}_soup_{k}")
+            out += line(f"{m}-soup\\_{k}", f"weight average of {label} of {m}", scores(r), r["budget"])
     return out
 
 
 LOG_ROWS = tab_log()
-assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 508         # the evaluated runs of experiments/LOG.md
+assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 556         # the evaluated runs of experiments/LOG.md
 num("NumRuns", str(LOG_ROWS.count("\\\\\n") + n_variants + len(G1)))
 # The appendix table runs over several pages: a whole longtable, whose header is repeated on every page.
 LOG_TABLE = ("\\begin{longtable}{llrrrrrr}\n\\toprule\n"

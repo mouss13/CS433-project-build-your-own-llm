@@ -5,33 +5,37 @@ The report of the project: at most 4 pages, plus an appendix, in the course's te
 | File | What it is |
 |---|---|
 | `report.tex` | The text. |
-| `references.bib` | The references. All but one are those of the project handout. |
+| `references.bib` | The references. All but three are those of the project handout. |
 | `make_assets.py` | Writes `generated/` and `figures/` from the result files in `experiments/`. |
 | `generated/numbers.tex` | The numbers quoted in the text, as LaTeX commands (`\EtwoPassMean`, ...). |
 | `generated/tab_*.tex` | The tables. |
 | `figures/*.pdf` | The figures. |
 
-## Status: eighth draft, for the submission of 9 Dec 2026
+## Status: ninth draft, 12 Dec 2026
 
-- **Not compiled yet.** No LaTeX engine was available where the draft was written. `check.py` verifies what can be
-  verified without one: every command, citation, label and file used by `report.tex` exists, and braces and
-  environments are balanced. **The page count is not known.** The main text has about 3,150 words and 155 generated
-  numbers, two wide tables (twelve rows each), two narrow tables and one figure. It may run over four pages, so
-  expect to cut at the first compilation.
-- **What to cut first if it runs over**, in this order. Each item is also in the appendix or in `experiments/`, so
-  nothing is lost:
+- **Compiled once, on Overleaf, on 11 Dec: 4.5 pages.** This draft cuts the main text from about 3,150 to about
+  2,750 words and drops the three rows of round 10 from Table 4 (the detail table of Appendix A keeps them). It
+  has not been compiled since. `check.py` verifies what can be verified without a LaTeX engine: every command,
+  citation, label and file used by `report.tex` exists, and braces and environments are balanced.
+- **What to cut next if it still runs over**, in this order. Each item is also in the appendix or in
+  `experiments/`:
   1. The paragraph "Small proxies" of Section 4 (the four runs are in the table of Appendix A).
-  2. The paragraph "Two runs with the first settings" of Section 5, down to its last sentence (the rule is in
-     Appendix D).
-  3. The first three sentences of the paragraph "A larger model" of Section 4 (the runs of the d14 and the rule
-     are in Appendix D). Keep its last two sentences, the comparison of size and data.
-  4. The last sentence of the paragraph "Short solutions" (the shares of one-call problems, round 10) and the last
-     three rows of Table 4: the detail table of Appendix A holds them.
-  5. The paragraph "What did not help" of Section 3, down to one sentence (Table 1 and Appendix D hold the
-     numbers).
-  6. Last, Table 3 (compute) to Appendix B, next to the exploration table. The handout asks for the compute table
-     in the report, so keep it in the main text if there is any other way; Section 5 already gives the three
-     shares in words (the submission, the lineage of a checkpoint, the whole script).
+  2. The paragraph "Two runs with the first settings" of Section 5 (the rules are in Appendix D).
+  3. The last sentence of "Short solutions" (round 10).
+  4. In "Round 11", the sentence on calculator calls of the d14, and the comparison of size and data at the end
+     of "A larger model".
+  5. Last, Table 3 (compute) to Appendix B. The handout asks for the compute table in the report, so keep it in the
+     main text if there is any other way.
+- **What changed since the eighth draft.** Round 11 (`experiments/F3_F8_round11/`): the weight averages of the
+  second-pass checkpoints (`scripts/soup.py`), which qualified, and one larger pretraining run instead of two (a
+  d12 trained 2.2 times longer, a d14, both on the mixture), which did not. Section 5 has one paragraph on it, the
+  abstract, the introduction, the discussion and the limits follow; Appendix A has the names and the rows of the
+  round, Appendix B its cost (exploration 3.77e19 FLOPs, 556 runs), Appendix D its rules, Appendix E its
+  commands. The section "Ethical risks" now treats one risk in depth, the compute of the search and the shared
+  GPUs, with the energy reported by the cluster's scheduler (160.7 GPU-hours, 145 kWh). Two references were added
+  (model soups, the energy of NLP). The fifth run of the script, with the averages, is pending: by the rule of the
+  round its package replaces the submission only if it scores above 35.31 on one GPU.
+- **Not written yet: the appendix on the use of AI tools**, which the course requires.
 - **What changed since the seventh draft.** The submission is the package of the fourth run of the final script
   (rounds 9 and 10, `experiments/F7_final_run4/`): 35.35 selected, 35.31 on one GPU, against 29.04 and 27.78 for
   the third run. Section 5 now tells the answer template in one paragraph (its table moved to Appendix A) and adds

@@ -38,16 +38,14 @@
 We train a language model from scratch for arithmetic, word problems and short Python programs under a budget of
 $3\times10^{18}$ training FLOPs. On one pretrained model, changing only the fine-tuning data raises the validation
 score from \BaseScore{} to \EtwoFirstMean{} on average over five runs, for \SftExtraShare{} more of the budget.
-Math pages and Python code in the pretraining data add two points at no cost: each of \MixRuns{} pretraining runs
-on that mixture scores above each of four runs on web text. A larger model, at \BigPreRatio{} times the
-pretraining compute, gains less. A second fine-tuning pass that brings back calculator calls adds \EtwoGain{}
-points on the model we tuned
-it on and lowers the mean score on \DefaultDownRuns{} of \AllRuns{} pretrained models; at half its learning rate
-it raises the mean on all \HalfRuns{} models that have it. Reading the answers showed two mismatches with the
-evaluation: an answer template taught by one kind of question, and solutions longer than the evaluation asks for.
-In paired tests, removing the rows of the template gains \PairGainAbs{} points, and a second pass on short
-solutions adds \ShortGainAbs{} more. Our final script pretrains twice, trains 24 checkpoints and packages the best one within
-the budget. The submitted model scores \SubPackage{} for \SubShare{} of the budget.
+Math pages and Python code in the pretraining data add two points at no cost. A d14, or a d12 pretrained 2.2
+times longer, reaches a lower pretraining loss but scores no higher after our fine-tuning. A second fine-tuning
+pass that brings back calculator calls adds \EtwoGain{} points on the model we tuned it on and lowers the mean
+score on \DefaultDownRuns{} of \AllRuns{} pretrained models; at half its learning rate it raises the mean on all
+\HalfRuns{} models that have it. Reading the answers showed two mismatches with the evaluation, an answer template
+and solutions longer than the evaluation asks for: fixing them adds \PairGainAbs{} and \ShortGainAbs{} points in
+paired tests. Our final script pretrains twice, trains 24 checkpoints and packages the best one; the submitted
+model scores \SubPackage{} for \SubShare{} of the budget.
 \end{abstract}
 
 \section{Introduction}
@@ -57,10 +55,9 @@ compute, $C_\text{total} = C_\text{pretrain} + C_\text{SFT} + C_\text{RL}$, is a
 Weights start from random initialization, and the data catalog, the tokenizer and the inference procedure are
 fixed.
 
-The baseline spends 34\% of $B$ on pretraining and 1\% on supervised fine-tuning (SFT). A pretraining run takes
-41 minutes on our four GPUs, and an SFT run four minutes. We therefore study the cheap lever in depth, the
-post-training data, on one fixed pretrained model. We then repeat the expensive step: we pretrained \TotalRuns{}
-models with three recipes. Our findings are:
+The baseline spends 34\% of $B$ on pretraining and 1\% on supervised fine-tuning (SFT); a pretraining run takes
+41 minutes on our four GPUs, an SFT run four. We study the cheap lever, the post-training data, in depth on one
+pretrained model, then repeat the expensive step: we pretrained \TotalRuns{} models with five recipes. Findings:
 \begin{itemize}
   \item \textbf{The SFT data is the main lever:} on one pretrained model the validation score goes from
   \BaseScore{} to \EtwoFirstMean{} $\pm$ \EtwoFirstSd{} when the SFT uses every math and code source of the
@@ -68,14 +65,12 @@ models with three recipes. Our findings are:
   \item \textbf{Math and code in pretraining add two points:} \MixFirst{} on \MixRuns{} runs with math pages and
   Python code, against \WebFirst{} on four runs on web text alone (Section~\ref{sec:pretraining}).
   \item \textbf{Size gains less than data:} on web text, a d8 at \ProxyShare{} of $B$, the d12 at \DtwelveShare{}
-  and a d14 at \BigTotalShare{} score \ProxyWeb, \WebFirst{} and \BigFirst{} after the same SFT.
-  \item \textbf{The pretraining run is the unit to repeat.} A second SFT pass of 21 steps restores calculator use
-  and adds \EtwoGain{} points on the model we tuned it on. On three other runs of the same pretraining command it
-  lowers the score by \RerunDrop{} points.
-  \item \textbf{Reading answers found what scores did not:} an opening sentence that one kind of MetaMathQA
-  question taught the model, and solutions longer than the short problems of the evaluation. Without the rows of
-  the template two models gain \PairGainAbs{} points, and a second pass on short solutions adds \ShortGainAbs{}
-  more on four models (Section~\ref{sec:final}).
+  and a d14 at \BigTotalShare{} score \ProxyWeb, \WebFirst{} and \BigFirst{} after the same SFT. On the mixture,
+  a d14 and a longer d12 do not beat the d12 after both SFT passes (Section~\ref{sec:final}).
+  \item \textbf{The pretraining run is the unit to repeat.} A second SFT pass that adds \EtwoGain{} points on one
+  model lowers the score by \RerunDrop{} points on three other runs of the same pretraining command.
+  \item \textbf{Reading answers found what scores did not:} an answer template and solutions longer than the
+  problems of the evaluation. Fixing them adds \PairGainAbs{} and \ShortGainAbs{} points (Section~\ref{sec:final}).
   \item \textbf{The final script selects on its own models:} it pretrains twice, trains 24 checkpoints and
   packages the best one, for \CPipelineShare{} of $B$ in all (Section~\ref{sec:final}).
 \end{itemize}
@@ -93,8 +88,7 @@ GSM8K~\cite{cobbe2021gsm8k}.
 course's fork of nanochat~\cite{karpathy2025nanochat}, trained with Muon~\cite{jordan2024muon} and AdamW on 1.32B
 tokens of FineWeb~\cite{penedo2024fineweb}. Its SFT takes 84 steps on GSM8K, MBPP~\cite{austin2021mbpp}, 21K
 TinyGSM problems and 46K SmolTalk conversations~\cite{benallal2025smollm2}. Rebuilt on our cluster, it scores
-\BaseScore. Five runs of this recipe span 5.35 to 8.87: two reported by the course, one on a local GPU and two on
-the cluster.
+\BaseScore.
 
 \textbf{Evaluation.} The validation suite has 638 problems in four subsets: \texttt{arithmetic} (200),
 \texttt{gsm8k\_easy} (147), \pymath{} (200) and \texttt{mbpp\_easy} (91). The score is the mean of the math
@@ -104,10 +98,9 @@ checkpoints and to choose settings.
 \textbf{Protocol.} (i) One change at a time: every SFT variant starts from the same pretrained checkpoint.
 (ii) The hypothesis of each run and the rule for each decision are written in the repository before the run
 (\texttt{experiments/PLAN.md}), and every run is logged with its FLOPs (\texttt{experiments/LOG.md}).
-(iii) An error-analysis script measures, per subset, how often the model calls the calculator, how often the call
-is right, and whether answers loop or parse as Python. (iv) Recipes that matter are repeated and compared with
-exact permutation and sign-flip tests (Appendix~\ref{app:stats}), with $p$-values not corrected for multiple
-tests.
+(iii) An error-analysis script measures, per subset, calculator calls and their correctness, loops and valid
+Python. (iv) Recipes that matter are repeated and compared with exact permutation and sign-flip tests
+(Appendix~\ref{app:stats}), with $p$-values not corrected for multiple tests.
 
 % 1.0065 to 1.0066: the loss tables of experiments/C2_rehearsal/README.md and experiments/C3_rehearsal2/README.md.
 % Up to 1.3: 26.26 against 26.04 (A15), 20.51 against 20.13 (C2-sft1), 19.79 against 19.24 (C4-sft3), 24.08
@@ -115,12 +108,10 @@ tests.
 % against 35.31 (F8-sft3_s), same files and the READMEs of experiments/F1_final_run/, experiments/F3_final_run2/,
 % experiments/F5_final_run3/ and experiments/F7_final_run4/.
 % The same held-out loss: 0.2339 to 0.2343 bits per byte for the five first passes on E2, whose scores span 4.2.
-\textbf{Noise.} Training on GPUs is not deterministic: two runs with the same data, settings and seed have the
-same loss at step 1 and different losses from step 2. Over five runs, the final score of our SFT recipe has a
-standard deviation of \EtwoFirstSd{} points, while the five end at the same held-out loss: we select on the
-validation score only. Seven checkpoints scored up to 1.3 points apart on one and on four GPUs. Four pretraining
-runs of the baseline recipe end at the same validation loss and are not the same model
-(Section~\ref{sec:pretraining}).
+\textbf{Noise.} Training on GPUs is not deterministic: runs with the same data, settings and seed diverge from
+step 2. Five runs of our SFT recipe end at the same held-out loss, and their final scores have a standard
+deviation of \EtwoFirstSd{} points, so we select on the validation score only. A checkpoint can score up to 1.3
+points apart on one and on four GPUs.
 
 \section{Post-training data}
 \label{sec:sft}
@@ -150,34 +141,28 @@ TinyGSM, \pymath{} reaches 31.5\% (baseline 22.5\%). All sources together, with
 Magicoder~\cite{wei2024magicoder}, reach \AeightScore. Removing the remaining chat gives \EtwoFirstMean{} over
 five runs (\EtwoFirstMin{} to \EtwoFirstMax), for \CSftFirstShare{} of $B$ instead of \CSftBaseShare.
 
-\textbf{The calculator habit.} The calculator is the tool for arithmetic, and its use depends on what the model
-saw last. With the small baseline mixture without chat, it is called on 65\% of arithmetic questions. Each added
-source lowers that rate, MetaMathQA most, and the full mixture ends at \EtwoCalcFirst. A second SFT pass brings
-the calls back: 21 steps on the baseline mixture without chat, with a new optimizer. The calculator is then
-called on \EtwoCalcPass{} of arithmetic questions and arithmetic rises from \EtwoFirstArith\% to
-\EtwoPassArith\%, while \pymath{} falls from \EtwoFirstPy\% to \EtwoPassPy\%. On this pretrained model the final
-score rises in all five lineages, by \EtwoGainMin{} to \EtwoGainMax{} points (Fig.~\ref{fig:recipe} in
-Appendix~\ref{app:log}).
+\textbf{The calculator habit.} Calculator use depends on what the model saw last: with the small baseline mixture
+without chat it is called on 65\% of arithmetic questions, and each added source lowers that rate, MetaMathQA
+most, to \EtwoCalcFirst{} with the full mixture. A second SFT pass of 21 steps on the baseline mixture without
+chat, with a new optimizer, brings the calls back to \EtwoCalcPass: arithmetic rises from \EtwoFirstArith\% to
+\EtwoPassArith\% while \pymath{} falls from \EtwoFirstPy\% to \EtwoPassPy\%, and the final score rises in all
+five lineages, by \EtwoGainMin{} to \EtwoGainMax{} points (Fig.~\ref{fig:recipe} in Appendix~\ref{app:log}).
 
 \textbf{Why arithmetic stops at a third.} When the model calls the calculator on a bare arithmetic question, the
-answer is right in \EtwoRightPass{} of the calls: it often wraps the question in an invented word problem and
-computes something else (\texttt{390-126} for ``What is 126 plus 390?''). In the SFT data, calculator calls
-appear only inside GSM8K word problems; the catalog has no bare arithmetic, and the rules forbid writing our own.
-Section~\ref{sec:final} finds two more causes in the data.
+answer is right in \EtwoRightPass{} of the calls: it often wraps the question in an invented word problem
+(\texttt{390-126} for ``What is 126 plus 390?''). The catalog has calculator calls only inside word problems, and
+the rules forbid writing our own data.
 
-\textbf{What did not help.} On this model no change to the second pass was better on average
-(Table~\ref{tab:sft}): a quarter of the learning rate, twice the steps ($p=\PassLongP$) or 75\% of GSM8K rows
-($p=\PassGsmP$; paired tests over nine checkpoints). None of three reinforcement-learning runs improved on its
-starting point: with $10^7$ math and $10^7$ code tokens the score falls from \AeightScore{} to \RlLongScore, as
-MBPP programs stop being valid Python (79\% to 14\%). The final script has no RL stage.
+\textbf{What did not help.} No change to the second pass was better on this model (Table~\ref{tab:sft};
+Appendix~\ref{app:stats}), and none of three reinforcement-learning runs improved on its starting point: with
+$10^7$ math and $10^7$ code tokens, MBPP programs stop being valid Python (79\% to 14\%). The script has no RL.
 
 \section{Pretraining: repeated runs, data and size}
 \label{sec:pretraining}
 
-\textbf{Small proxies.} Four pretraining mixtures on d8 models, at \ProxyShare{} of $B$ each with our SFT, score
-\ProxyWeb{} (FineWeb alone), \ProxyMath{} (with FineMath), \ProxyCode{} (with CodeParrot) and \ProxyAll{} (with
-both). Single runs cannot separate the three best, so the question went to the d12, with repeated pretraining
-runs (Table~\ref{tab:bases}).
+\textbf{Small proxies.} Four pretraining mixtures on d8 models (\ProxyShare{} of $B$ each with our SFT) score
+\ProxyCode{} to \ProxyAll, highest with both FineMath and CodeParrot. Single runs cannot separate the three best,
+so the question went to repeated d12 runs (Table~\ref{tab:bases}).
 
 \begin{table*}[t]
   \centering
@@ -193,28 +178,24 @@ runs (Table~\ref{tab:bases}).
   \end{adjustbox}
 \end{table*}
 
-\textbf{The same pretraining, run again.} Two rehearsals of our final script pretrained the d12 of the baseline on
-FineWeb three more times, with the same code, data, settings and seed. After the first SFT pass the four models
-score the same (means \WebFirst). The second pass, which adds \EtwoGain{} points on the first model, lowers the
-score of the three others in all \RerunLineages{} lineages, by \RerunDrop{} points on average: afterwards
-\RerunLoopPass{} of their arithmetic answers loop (\EtwoLoopPass{} on the first). A setting tuned on one
-pretrained model need not hold on the next one, even from the same command. From here on, the unit of our
-comparisons is the pretraining run.
+\textbf{The same pretraining, run again.} Two rehearsals of our final script pretrained the baseline d12 on FineWeb
+three more times, with the same code, data, settings and seed. After the first SFT pass the four models score the
+same (means \WebFirst), but the second pass that adds \EtwoGain{} points on the first lowers the score of the
+three others in all \RerunLineages{} lineages, by \RerunDrop{} points on average, and \RerunLoopPass{} of their
+arithmetic answers loop (\EtwoLoopPass{} on the first). From here on, the unit of comparison is the pretraining run.
 
 \textbf{Math and code in pretraining.} We pretrained the d12 on 50\% FineWeb, 30\% FineMath and 20\% CodeParrot
 \MixRuns{} times, each at the cost of the baseline pretraining. After the first SFT pass, every run of the mixture
 is above every run on FineWeb: \MixFirst{} against \WebFirst, with \MixWebDiff{} points between the means (exact
-permutation test on the means of the runs, $p=\MixWebP$, the smallest value these group sizes allow). The mixture
+permutation test over runs, $p=\MixWebP$, the smallest possible). The mixture
 solves more word problems (GSM8K \MixFirstAllGsm\% against \WebFirstAllGsm\%), more \pymath{} (\MixFirstAllPy\%
 against \WebFirstAllPy\%) and more MBPP (\MixFirstAllMbpp\% against \WebFirstAllMbpp\%).
 
-\textbf{A larger model.} A d14 (164M matrix parameters) on FineWeb costs \BigPreShare{} of $B$, so the budget
-holds one such run or two of the d12. Its two runs score \BigFirst{} after the first pass, above the four d12 on
-FineWeb and below the mean of the mixture. By a rule set before the second runs, which asked a point more of one
-d14 than of the better of two d12, the final script keeps the d12 on the mixture (Appendix~\ref{app:stats}). From
-the d8 at \ProxyShare{} of $B$ to the d14 at \BigTotalShare, the score on web text rises by \SizeGain{} points; the
-SFT data adds \SftGain{} for \SftExtraShare{} of $B$ and the mixture \MixWebDiff{} at no cost. The d14 saw web text
-only, so how size and the mixture combine is untested.
+\textbf{A larger model.} A d14 (164M matrix parameters) on FineWeb costs \BigPreShare{} of $B$. Its two runs score
+\BigFirst{} after the first pass, above the four d12 on FineWeb and below the mean of the mixture, and by a rule
+set before the second runs the script keeps the d12 on the mixture (Appendix~\ref{app:stats}). From the d8 to the
+d14 the score on web text rises by \SizeGain{} points; the SFT data adds \SftGain{} for \SftExtraShare{} of $B$ and
+the mixture \MixWebDiff{} at no cost.
 
 \begin{figure}[t]
   \centering
@@ -226,34 +207,27 @@ only, so how size and the mixture combine is untested.
 \end{figure}
 
 \textbf{A second pass that holds.} Over the \AllRuns{} models, the default pass raises the mean score on
-\DefaultUpRuns{} and lowers it on \DefaultDownRuns{} (Fig.~\ref{fig:pass}). Where it lowers the score,
-\DownLoopDefault{} of the arithmetic answers loop afterwards and \pymath{} loses \DownPyDefault{} points. We
-reran the pass from every first-pass checkpoint we had kept, \VariantRuns{} runs on \ChoiceRuns{} models, in
-three gentler variants: a quarter of the learning rate, half of it, and a quarter with twice the steps. Each
-variant raises the mean score on each model. By the rule set before these runs, the final script took the
-variant with the best mean on the two mixture models, half the learning rate (\RuleHalf). The \FreshRuns{} models
-pretrained after that choice, by two runs of the final script, are its test: the default pass lowers their score
-in \FreshDefaultDown{} lineages, and half the learning rate raises it in \HalfFreshUp{} ($p=\HalfFreshP$, exact
-sign-flip test over the lineages). The gain differs between the two runs: \HalfFirstRun{} on the models of the
-first, \HalfSecondRun{} on those of the second. Arithmetic gains \HalfArith{} points and GSM8K loses
-\HalfGsmDrop: calculator solutions, which are less often right, replace written ones.
+\DefaultUpRuns{} and lowers it on \DefaultDownRuns{} (Fig.~\ref{fig:pass}); where it lowers it,
+\DownLoopDefault{} of the arithmetic answers loop and \pymath{} loses \DownPyDefault{} points. We reran the pass
+from every kept first-pass checkpoint (\VariantRuns{} runs on \ChoiceRuns{} models) in three gentler variants: a
+quarter of the learning rate, half of it, and a quarter with twice the steps. Each raises the mean on each model,
+and by the rule set before these runs the script took half the learning rate (\RuleHalf). On the \FreshRuns{}
+models pretrained after that choice, the default pass lowers the score in \FreshDefaultDown{} lineages and half
+the learning rate raises it in \HalfFreshUp{} ($p=\HalfFreshP$, exact sign-flip test), by \HalfFirstRun{} and
+\HalfSecondRun{} on the two runs. Arithmetic gains \HalfArith{} points and GSM8K loses \HalfGsmDrop: calculator
+solutions, less often right, replace written ones.
 
 \section{Final script and compute}
 \label{sec:final}
 
 The experiment runner builds the data and the tokenizer, pretrains the d12 on the mixture twice, and trains four
-lineages from each model: a first SFT pass, then two second passes from its checkpoint. It evaluates the 24
-checkpoints on the validation suite and packages the best one, so the choice between the two models and between
-the kinds of checkpoint is made on what the run has pretrained. We ran it four times from scratch: twice with
-the two passes of Section~\ref{sec:pretraining}, then once after each of the two changes of the SFT data found
-below. In its last version it trains \CPipelineShare{} of $B$, and the lineage of one checkpoint at most
-\CTotalFullShare{} (Table~\ref{tab:compute}).
-
-\textbf{The rest of the budget.} The budget bounds only the lineage of the submitted checkpoint, which leaves
-\CRestShare{} of $B$. It could buy a larger model, which gained less than the mixture
-(Section~\ref{sec:pretraining}), or more pretraining runs to select from. The best checkpoints of the
-\DtwelveRuns{} d12 of Table~\ref{tab:bases} span \BestSpan{} points, more than any gain from size that we
-measured, so the script pretrains twice, and we keep everything it trains within $B$.
+lineages from each model, a first SFT pass and two second passes from it. It evaluates the 24 checkpoints and
+packages the best, so the choices between models and kinds of checkpoint are made on what the run pretrained. The
+budget bounds only the lineage of the submitted checkpoint, and the best checkpoints of the \DtwelveRuns{} d12 of
+Table~\ref{tab:bases} span \BestSpan{} points, more than any gain from size we measured: the rest of the budget
+buys a second pretraining run to select from. The script trains \CPipelineShare{} of $B$, the lineage of one
+checkpoint at most \CTotalFullShare{} (Table~\ref{tab:compute}). We ran it four times from scratch, the last two
+after each change of the SFT data below.
 
 \begin{table}[t]
   \centering
@@ -265,53 +239,46 @@ measured, so the script pretrains twice, and we keep everything it trains within
   \end{adjustbox}
 \end{table}
 
-\textbf{Two runs with the first settings.} By a rule written before the first run, the package of one run on an
-empty folder is the submission if the run ends within budget with no manual step and no data warning, packages
-its best checkpoint, and rebuilds the data with the fingerprints of our earlier builds. The first run failed the
-last condition by one document (Section~\ref{sec:discussion}); we added a check of the built data and wrote that
-the package of the second run would be the submission whatever its score. With the same training commands the
-two runs selected checkpoints \RunsApart{} points apart, \FirstRunSelected{} and \SecondRunSelected.
+\textbf{Two runs with the first settings.} By rules written before each run (Appendix~\ref{app:stats}), the
+package of one clean run on an empty folder is the submission. With the same training commands the first two
+runs selected checkpoints \RunsApart{} points apart, \FirstRunSelected{} and \SecondRunSelected.
 
 % 80,000 of 240,000 rows: the build of metamathqa_fwd in experiments/F5_final_run3/data_check.txt. Half of their
 % answers: 39,646 of the 79,138 backward questions of the built metamathqa, and 1 of its 154,571 other rows
 % (experiments/F3_F4_round8/README.md).
 \textbf{An answer template.} Reading the answers of these models, we found that \TemplateFirst{} of the
 arithmetic answers after the first SFT pass open with ``To solve this problem, we need to determine the value of
-x'', and \TemplateHalf{} still do after the second pass. In the SFT data the sentence opens half of the answers
-to the backward questions of MetaMathQA, a third of its rows, which hide a number of a word problem as an
-``unknown variable x''. A string filter now drops these 80,000 rows from the first pass, and the second pass
-reads GSM8K 12 or 16 times instead of 4. In a test written before its runs, on the two models of the second run
-with four lineages each, the new settings score \PairTwelveGain{} and \PairSixteenGain{} points above the old
-ones ($p=\PairTwelveP$ and \PairSixteenP; Appendix~\ref{app:log}), most of it with the filter alone, and no
-arithmetic answer opens with the template. By the rule of that test, a third run of the script replaced the
-submission: \ThirdRunSelected{} (\ThirdRunPackage{} on one GPU).
+x'' (\TemplateHalf{} after the second). The sentence opens half of the answers to the backward questions of
+MetaMathQA, a third of its rows. A string filter now drops these 80,000 rows from the first pass, and the second
+pass reads GSM8K 12 or 16 times instead of 4. In a test written before its runs (two models, four lineages each),
+the new settings score \PairTwelveGain{} and \PairSixteenGain{} points above the old ones ($p=\PairTwelveP$ and
+\PairSixteenP; Appendix~\ref{app:log}), most of it from the filter, and no arithmetic answer opens with the
+template. By its rule, a third run of the script replaced the submission: \ThirdRunSelected{}
+(\ThirdRunPackage{} on one GPU).
 
 % Three calls or more in 64.3% of the 7,100 training rows of GSM8K, and two calls in 84% of the rows of
 % gsm8k_short: experiments/PLAN.md (round 9 and round 10). 2,579 of 7,473: the build of gsm8k_short in
 % experiments/F7_final_run4/data_check.txt (4,894 rows filtered).
 \textbf{Short solutions.} The evaluation holds the easy part of each task: one calculation, word problems of at
-most two steps, programs with one operation. Our models answered at greater length. After the second pass of the
-third run, on the 16 checkpoints of the test below, \LongGsmOld{} of the answers to these word problems make three
-calculator calls or more, and \LateOld{} of the arithmetic answers are wrong although their first call returned
-the result: the model computes
-\texttt{126+390}, then adds a step that it invents. The data explains it: 64\% of the GSM8K solutions have three
-calls or more. A filter with no model keeps the 2,579 problems of 7,473 with one or two calls, and the second
-pass reads them 35 times in the place of all problems 12 times. Before the runs we set the test, both passes
-from the same 16 first-pass checkpoints of four models, and the rule: a pass qualifies if it is above the earlier
-one on each model, with $p<0.05$ over the 16 pairs (Table~\ref{tab:short}). The new pass is \ShortGain{} points
-above (\ShortUp{} pairs, $p\ShortP$), through the word problems (\ShortGsmGain) and \pymath{} (\ShortPyGain);
-answers with three calls or more fall to \LongGsmShort. Its variant with one-operation TinyGSM programs also
-qualifies (\ShortTinyGain), and the script now runs both. Arithmetic did not follow ($p=\ShortArithP$): its
-answers have two calls more often (\TwoCallsShort{} against \TwoCallsOld), as 84\% of the short solutions do.
-Raising the share of one-call problems in the pass from 16\% to 58\%, 83\% and 100\% changes the score by
-\DoseHalfGain{} ($p=\DoseHalfP$), \DoseMostGain{} and \DoseAllGain: with one-call problems only, the model makes
-no call on \NoCallAll{} of arithmetic questions (\NoCallShort{} before).
+most two steps, programs with one operation. Our models answered at greater length: after the second pass of the
+third run, \LongGsmOld{} of the answers to these word problems make three calculator calls or more, and
+\LateOld{} of the arithmetic answers are wrong although their first call returned the result (the model computes
+\texttt{126+390}, then invents a step). 64\% of the GSM8K solutions have three calls or more. A filter with no
+model keeps the 2,579 of 7,473 problems with one or two calls, and the second pass reads them 35 times instead of
+all problems 12 times. The test, set before the runs, runs both passes from the same 16 first-pass checkpoints of
+four models; a pass qualifies if it is above on each model with $p<0.05$ over the 16 pairs
+(Table~\ref{tab:short}). The new pass is \ShortGain{} points above (\ShortUp{} pairs, $p\ShortP$), through GSM8K
+(\ShortGsmGain) and \pymath{} (\ShortPyGain), and answers with three calls or more fall to \LongGsmShort. Its
+variant with one-operation TinyGSM programs also qualifies (\ShortTinyGain), and the script runs both. Arithmetic
+did not follow ($p=\ShortArithP$): its answers have two calls more often (\TwoCallsShort{} against
+\TwoCallsOld). More one-call problems did not help: with 58\% to 100\% of them instead of 16\%, the score changes
+by \DoseHalfGain{} to \DoseAllGain{} (round 10).
 
 \begin{table}[t]
   \centering
   \caption{Second passes on short solutions, run from the same 16 first-pass checkpoints of four models. Accuracy
-  in \%, mean of the 16. Change, $p$: paired differences of the final score with an exact sign-flip test, against
-  the first row for the next two and against the second row for the last three.}
+  in \%, mean of the 16. Change, $p$: paired differences of the final score against the first row, with an exact
+  sign-flip test.}
   \label{tab:short}
   \small
   \begin{adjustbox}{max width=\columnwidth}
@@ -319,17 +286,25 @@ no call on \NoCallAll{} of arithmetic questions (\NoCallShort{} before).
   \end{adjustbox}
 \end{table}
 
-\textbf{The fourth run.} The script with the two new passes ran once from scratch and met the rule set before it:
-a clean run whose package scores above \ThirdRunPackage{} on one GPU. It packaged a checkpoint after the pass on
-short solutions: \SubSelected{} (\SubPackage{} on one GPU: arithmetic \SubArith\%, GSM8K \SubGsm\%, \pymath{}
-\SubPy\%, MBPP \SubMbpp\%) for \SubShare{} of $B$. The score of a best of 24 is optimistic: the \SubSecondRuns{}
-second-pass checkpoints of the run average \SubSecondMean. Its two models differ by more than the gain of the new
-pass: after it their lineages average \LastShort, with \LastArith{} on arithmetic and \LastPy{} on \pymath. Over
-the \ShortModels{} models that have this pass its mean ranges from \ShortSix, so another run from scratch can
-select a lower or a higher checkpoint. The main error left is on arithmetic. The selected checkpoint
-calls the calculator on \SubCalc{} of the questions and is right on \SubRight{} of these, and after this pass
-\LateRun{} (this run) to \LateShort{} (the test) of the arithmetic answers are still wrong although the first
-call returned the result.
+\textbf{The fourth run.} The script with both new passes ran once from scratch and met its rule, a clean run whose
+package scores above \ThirdRunPackage{} on one GPU. It packaged a checkpoint after the pass on short solutions:
+\SubSelected{} (\SubPackage{} on one GPU: arithmetic \SubArith\%, GSM8K \SubGsm\%, \pymath{} \SubPy\%, MBPP
+\SubMbpp\%) for \SubShare{} of $B$. A best of 24 is optimistic: the \SubSecondRuns{} second-pass checkpoints of the
+run average \SubSecondMean, and over the \ShortModels{} models that have this pass its mean ranges from
+\ShortSix. The main error left is arithmetic: the selected checkpoint calls the calculator on \SubCalc{} of the
+questions and is right on \SubRight{} of these.
+
+\textbf{Round 11: one larger run, and weight averages.} One pretraining run at 74.9\% of $B$ instead of two, a d12
+trained 2.2 times longer or a d14, both on the mixture, reaches a lower validation loss (\LongBpb{} and \WideBpb{}
+bits per byte, against \DtwelveBpb), and the d14 is our best model after the first pass (\WideFirst; the d12 at
+most \SixFirstMax). After the pass on short solutions their lineages average \LongShort{} and \WideShort, under
+the bar set before the runs (\ShortBar, one point above the mean of the better d12 of each of three runs of the
+script); on the d14 this pass brings the calculator back on only \WideCalc{} of arithmetic questions (\SixCalc{}
+on the d12). The uniform average of the weights of the eight second-pass checkpoints of a
+model~\cite{wortsman2022soups} trains nothing, and its ledger counts each averaged stage once (\SoupShare{} of
+$B$). On all six d12 that have these passes it scores above the mean of its checkpoints, by \SoupGain{} points on
+average, and above the best on \SoupBest; on the longer d12 and the d14, \LongSoup{} and \WideSoup. By the rule
+set before the runs, the script adds the average of each model to its candidates and runs once more from scratch.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -340,23 +315,21 @@ CodeParrot bring both into pretraining. The last two gains came from matching it
 by reading answers, not scores: one opening sentence, in a sixth of the rows of one source, went to nearly every
 bare arithmetic question, and solutions of three steps or more taught the model to add steps to two-step
 problems. The catalog has calculator calls only inside word problems, and what a second pass of 21 to 51 steps
-carries over to bare arithmetic varies from one pretraining run to the next.
+carries over to bare arithmetic varies from one pretraining run to the next. Averaging the weights of these
+passes smooths that variation at no training cost on our d12, but not on the two models they were not tuned on.
 
-\textbf{A data build that depends on the disk.} The source that differed is CodeParrot: one document of 470,278
-held text of another one. The standard pipeline reads documents back from a temporary file through a buffer that
-Python sizes on the block size of the disk, and after the file is emptied the first document can come from the
-old buffer: the document is wrong in every build on our scratch disk (blocks of 4~MiB) and right on a local disk
-(4~KiB; mechanism and replay in Appendix~\ref{app:data}). Pretraining stops before that document, so no model is
-affected, but the fingerprint of the source changes. Our script now checks every fingerprint against a record
-and rebuilds a source that differs on the local disk.
+\textbf{A data build that depends on the disk.} The first run of the script failed its data condition by one
+document of CodeParrot, which the standard pipeline writes with the text of another document when its temporary
+file is on a disk with large blocks (Appendix~\ref{app:data}). No model reads it, but the fingerprint changes:
+our script checks every fingerprint against a record and rebuilds a source that differs on the local disk.
 
-\textbf{Trade-offs and limits.} Arithmetic pulls against GSM8K and \pymath{} in every second pass. A longer
-pretraining of one d12 is untested, as are the learning rate of the first SFT pass and other proportions of the
-pretraining mixture at this size. The
-rule that adopted the mixture was written after its first run, and the last two changes of the SFT data were
-tested on two and on four pretrained models: these paired tests count the noise of SFT runs, not that of
-pretraining. We evaluated \NumRuns{} runs on the same 638 problems and chose settings on them, so the validation
-scores of selected checkpoints are optimistic.
+\textbf{Trade-offs and limits.} Arithmetic pulls against GSM8K and \pymath{} in every second pass, and our second
+passes were tuned on d12 models: on the d14 the pass on short solutions brings back fewer calculator calls. The
+longer d12 and the d14 on the mixture ran once each, and the learning rate of the first SFT pass and other
+proportions of the pretraining mixture are untested at this size. The rule that adopted the mixture was written
+after its first run, and the last two changes of the SFT data were tested on two and on four pretrained models:
+these paired tests count the noise of SFT runs, not that of pretraining. We evaluated \NumRuns{} runs on the same
+638 problems and chose settings on them, so the validation scores of selected checkpoints are optimistic.
 
 \textbf{Decontamination.} The standard pipeline removes training documents that share a 13-word or 8-word sequence
 with the evaluation suite: 16 FineMath pages, 5 MBPP problems and 1 TinyGSM problem in the sources of the final
@@ -369,16 +342,27 @@ $C_\text{data}=0$. Exploration cost \CExploration{} FLOPs, \CExplorationTimes{} 
 \bibliography{references}
 
 \section*{Ethical risks}
-The model is a small language model trained from scratch on the public datasets of the course catalog. It answers
-grade-school math questions and writes short Python functions, and it is wrong more often than right (a score of
-\SubPackage{} out of 100 on validation). The first risk is that someone relies on it, for example a pupil who
-checks homework with it: a wrong answer has the same fluent form as a right one. The model is not deployed, and we
-give its scores wherever we give its weights. The second risk is in the data. The pretraining text is web pages
-and public code that we did not read, and three SFT sources (TinyGSM, MetaMathQA and Magicoder) were written by a
-larger language model: our model can repeat their errors, and personal data or biased text of the web pages. We
-did not measure this. The third risk is the cost in energy. The submitted model costs \SubShare{} of the budget,
-and all our experiments together \CExplorationTimes{} times the budget (Appendix~\ref{app:exploration}). We kept
-this cost down by trying data choices on a smaller model and on saved checkpoints before any full run.
+The model is small, not deployed, and wrong more often than right (\SubPackage{} out of 100 on validation). That
+someone relies on its fluent but wrong answers, or that it repeats errors and biases of web text and of the SFT
+sources written by larger models, are real risks that we judge low; we give its scores wherever we give its
+weights. We focus on the risk we could measure: the cost of our compute.
+
+\textbf{The risk.} The budget bounds the training of the submitted model, not the search that chose it: our
+experiments cost \CExplorationTimes{} times $B$ (Appendix~\ref{app:exploration}), against \SubShare{} of $B$ for
+the submitted model. Two groups bear this cost: the environment, through the electricity and the hardware of the
+GPUs, and the other students of the course, who share the same GPUs (in the last week before the deadline, jobs
+of four GPUs waited for hours). The severity is low for one team, but the cost is certain, and it grows with
+every team that searches the same way.
+
+\textbf{How we evaluated it.} From the accounting of the cluster's scheduler: our 58 jobs used 160.7 GPU-hours of
+L40S GPUs, for which it reports 145~kWh. Our two runs on local GPUs are not metered. As
+\cite{strubell2019energy} recommend, we report the whole search next to the cost of the final model.
+
+\textbf{How we took it into account.} We tried data choices on saved checkpoints rather than new pretraining
+runs: a second SFT pass costs about 0.5\% of $B$, a pretraining run 34\%. Each round had its rule written before
+its runs, so that an idea that failed stopped there, and each change of the script was run from scratch once.
+When four-GPU jobs waited, we ran on one GPU, which fills gaps instead of holding four. We could not measure the
+carbon intensity of the cluster's electricity, so we report energy, not emissions.
 
 \clearpage
 \onecolumn
@@ -394,7 +378,10 @@ of its fourth run. In the runs of the paired test of round 8, \texttt{fwd} is a 
 questions of MetaMathQA and \texttt{g4}, \texttt{g12} and \texttt{g16} are second passes with that many passes
 over GSM8K. The second passes on short solutions are \texttt{s}, \texttt{st}, \texttt{s1t}, \texttt{o58},
 \texttt{o83} and \texttt{o100} (Table~\ref{tab:short} and below), and \texttt{one} is a first pass on
-one-operation TinyGSM programs. The \GOneRuns{} runs on the local d12 G1 (Appendix~\ref{app:exploration}) are in
+one-operation TinyGSM programs. In round 11, \texttt{soup} names the weight averages of the four \texttt{s}, the
+four \texttt{st} or all eight second-pass checkpoints of a model, and L and W are a d12 pretrained 5,540 steps and a
+d14, both on the mixture at 74.9\% of $B$, with the four lineages of the script (\texttt{l1} to \texttt{l4}).
+The \GOneRuns{} runs on the local d12 G1 (Appendix~\ref{app:exploration}) are in
 \texttt{experiments/G1\_local\_sft/runs.tsv}. The hypothesis, the date and
 the notes of every run are in \texttt{experiments/LOG.md}, and the findings of each round in the folders of
 \texttt{experiments/}. Results that the main text only names: the four d12 on FineWeb end their pretraining at a validation loss of
@@ -495,7 +482,9 @@ set aside and replaced, are counted here. The fourth run, which trains the submi
 pretrained with the command of the script on one local GPU, and \GOneRuns{} SFT runs on it that tried the settings
 of Section~\ref{sec:final} before the paired test of round 8 (\texttt{experiments/G1\_local\_sft/}, not in the
 table of Appendix~\ref{app:log}). On that model the new settings scored \GOneGain{} points above the earlier ones
-(\GOneNew{} against \GOneOld{}, one model), about three times the difference of the paired test.
+(\GOneNew{} against \GOneOld{}, one model), about three times the difference of the paired test. The pretraining
+runs L and W of round 11 ran on one GPU each, the others on four; the 24 weight averages of the round train
+nothing.
 
 \begin{center}
 \begin{small}
@@ -543,7 +532,8 @@ duplicates, none contaminated). The filters are a string test and two counts, an
 \end{small}
 \end{center}
 
-No pretraining source is read twice, and none is read to its end. Sources used in exploration only, with the
+No pretraining source of the submitted model is read twice, and none is read to its end (in exploration, the
+longer d12 of round 11 reached the end of the built FineWeb at its last step). Sources used in exploration only, with the
 items the pipeline removed as contaminated: SmolTalk (5 of 460,341), FineWeb in 6 files (0 of 6,275,704), all of
 MetaMathQA (0 of 240,000), the GSM8K problems with one calculator call (\texttt{gsm8k\_one}, 384 training rows,
 none contaminated) and the fixed RL problems (GSM8K 2, TinyGSM 55, MBPP 32).
@@ -652,7 +642,12 @@ Rules fixed before the runs, recorded with their dates in \texttt{experiments/PL
   If the script changes, one run from scratch replaces the submission if it ends cleanly and its package scores
   above \ThirdRunPackage{} on one GPU, and the script is not run again for a higher score;
   \item the share of one-call problems (round 10): the same rule against \texttt{s}; a qualifying pass would have
-  replaced \texttt{st}. None qualified.
+  replaced \texttt{st}. None qualified;
+  \item round 11: a kind of weight average joins the candidates of the script if it scores above the mean of its
+  checkpoints on at least five of the six d12 and by at least one point on average (only the average of all
+  eight qualified); L or W replaces the two d12 if the mean of its four lineages after \texttt{s} is at least
+  \ShortBar{} (neither did). A changed script runs once from scratch, and its package replaces the submission if
+  it scores above \SubPackage{} on one GPU.
 \end{itemize}
 
 Comparisons made after the runs: the mixture against FineWeb with all pretraining runs, since the models of the
@@ -674,6 +669,8 @@ the models of the final script, and the test of the settings of round 8 over bot
   \item The paired test of the SFT settings of round 8 on two pretrained models: \texttt{runs/paired\_sft.sh}.
   The second passes on short solutions on four: \texttt{runs/short\_sft.sh} (round 10:
   \texttt{PARTS="o58 o83 o100"}), and \texttt{analysis/answer\_length.py} for the length of the answers.
+  \item Round 11: \texttt{slurm/round11.sh} runs \texttt{runs/round11.sh} (the weight averages of
+  \texttt{scripts/soup.py}, and L and W), and \texttt{python -m analysis.round11} applies its rules.
   \item The data check and the replay of the temporary file: \texttt{scripts/check\_data.py} and
   \texttt{analysis/replay\_spill.py}.
   \item The numbers, tables and figures of this report: \texttt{python report/make\_assets.py}.
