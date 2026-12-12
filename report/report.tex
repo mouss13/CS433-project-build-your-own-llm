@@ -399,7 +399,9 @@ subset are in \texttt{experiments/B6\_C5\_round7/variants/}.
 
 \begin{center}
 \begin{small}
+\begin{adjustbox}{max width=\textwidth}
 \input{generated/tab_variants}
+\end{adjustbox}
 \end{small}
 \end{center}
 
@@ -429,7 +431,9 @@ third run in none.
 
 \begin{center}
 \begin{small}
+\begin{adjustbox}{max width=\textwidth}
 \input{generated/tab_round8_detail}
+\end{adjustbox}
 \end{small}
 \end{center}
 
@@ -503,7 +507,8 @@ duplicates, none contaminated). The filters are a string test and two counts, an
 
 \begin{center}
 \begin{small}
-\begin{tabular}{llrrrp{7.4cm}}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrp{6.2cm}}
   \toprule
   Source & Stage & Raw & Duplicates & Contaminated & How it is used \\
   \midrule
@@ -520,6 +525,7 @@ duplicates, none contaminated). The filters are a string test and two counts, an
   magicoder & SFT & 38,284 & 0 & 0 & first pass: every row once \\
   \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{small}
 \end{center}
 
@@ -539,6 +545,7 @@ pipeline's shuffle, and hashes the output:
 
 \begin{center}
 \begin{small}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{llrl}
   \toprule
   Temporary file on & Buffer of the reader & Documents read back with another text & Output files \\
@@ -549,6 +556,7 @@ pipeline's shuffle, and hashes the output:
   local disk & 256 KiB & 0 & those of the builds on the two other disks \\
   \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{small}
 \end{center}
 

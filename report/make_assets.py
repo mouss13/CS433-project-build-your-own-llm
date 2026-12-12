@@ -1200,8 +1200,10 @@ def tab_log():
 LOG_ROWS = tab_log()
 assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 556         # the evaluated runs of experiments/LOG.md
 num("NumRuns", str(LOG_ROWS.count("\\\\\n") + n_variants + len(G1)))
-# The appendix table runs over several pages: a whole longtable, whose header is repeated on every page.
-LOG_TABLE = ("\\begin{longtable}{llrrrrrr}\n\\toprule\n"
+# The appendix table runs over several pages: a whole longtable, whose header is repeated on every page. The
+# description column wraps (p{6.4cm}): with a plain l column, the longest descriptions pushed the last columns
+# past the right edge of the page.
+LOG_TABLE = ("\\begin{longtable}{lp{6.4cm}rrrrrr}\n\\toprule\n"
              + row(["Run", "What it is", "Arith.", "GSM8K", "Py. math", "MBPP", "Final", "$C_\\text{total}$"])
              + "\\midrule\n\\endhead\n" + LOG_ROWS + "\\bottomrule\n\\end{longtable}\n")
 
