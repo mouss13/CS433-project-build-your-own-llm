@@ -1,0 +1,28 @@
+     python -m scripts.check_data --config configs/data/experiment.json --expected configs/data/experiment_fingerprints.json \
+[fineweb] built: {'raw': 4188430, 'empty': 0, 'filtered': 0, 'duplicates': 4070, 'contaminated': 0, 'train': 4182360, 'val': 2000} -> /scratch/oghali/final6/data/fineweb (fingerprint 3ffcc40e161c)
+[finemath] built: {'raw': 1674880, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 16, 'train': 1672864, 'val': 2000} -> /scratch/oghali/final6/data/finemath (fingerprint 33af072ebb03)
+[codeparrot] built: {'raw': 477028, 'empty': 0, 'filtered': 0, 'duplicates': 4750, 'contaminated': 0, 'train': 470278, 'val': 2000} -> /scratch/oghali/final6/data/codeparrot (fingerprint 00fd9e700dc9)
+[gsm8k] built: {'raw': 7473, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 0, 'train': 7100, 'val': 373} -> /scratch/oghali/final6/data/sft/gsm8k (fingerprint 041b5f20507a)
+[mbpp] built: {'raw': 474, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 5, 'train': 446, 'val': 23} -> /scratch/oghali/final6/data/sft/mbpp (fingerprint b141a30b4cec)
+[tinygsm] built: {'raw': 696830, 'empty': 0, 'filtered': 0, 'duplicates': 17197, 'contaminated': 1, 'train': 21000, 'val': 500} -> /scratch/oghali/final6/data/sft/tinygsm (fingerprint 43de51a8a38a)
+[tinygsm_all] built: {'raw': 696830, 'empty': 0, 'filtered': 0, 'duplicates': 17197, 'contaminated': 1, 'train': 679132, 'val': 500} -> /scratch/oghali/final6/data/sft/tinygsm_all (fingerprint f7253d358440)
+[metamathqa_fwd] built: {'raw': 240000, 'empty': 0, 'filtered': 80000, 'duplicates': 5429, 'contaminated': 0, 'train': 154071, 'val': 500} -> /scratch/oghali/final6/data/sft/metamathqa_fwd (fingerprint a8634883a4a0)
+[magicoder] built: {'raw': 38284, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 0, 'train': 37784, 'val': 500} -> /scratch/oghali/final6/data/sft/magicoder (fingerprint bd343186f6f0)
+[gsm8k_short] built: {'raw': 7473, 'empty': 0, 'filtered': 4894, 'duplicates': 0, 'contaminated': 0, 'train': 2451, 'val': 128} -> /scratch/oghali/final6/data/sft/gsm8k_short (fingerprint ec5e8a079505)
+[tinygsm_one] built: {'raw': 696830, 'empty': 0, 'filtered': 573452, 'duplicates': 2971, 'contaminated': 0, 'train': 119907, 'val': 500} -> /scratch/oghali/final6/data/sft/tinygsm_one (fingerprint 49d1a2b6f306)
+[check_data] pretrain/fineweb: ok, fingerprint 3ffcc40e161c
+[check_data] pretrain/finemath: ok, fingerprint 33af072ebb03
+[check_data] pretrain/codeparrot: fingerprint 00fd9e700dc9 instead of e67c4bd81119 with the same counts: the text of at least one document differs. Rebuilding (1 of 2).
+[check_data] building pretrain/codeparrot again in /tmp/5276578/check_data_zvi2o2_c, where the block size of a file is 4,096 bytes
+[codeparrot] built: {'raw': 477028, 'empty': 0, 'filtered': 0, 'duplicates': 4750, 'contaminated': 0, 'train': 470278, 'val': 2000} -> /tmp/5276578/check_data_zvi2o2_c/data/codeparrot (fingerprint e67c4bd81119)
+[check_data] pretrain/codeparrot: ok, fingerprint e67c4bd81119 after 1 rebuild(s)
+[check_data] sft/gsm8k: ok, fingerprint 041b5f20507a
+[check_data] sft/mbpp: ok, fingerprint b141a30b4cec
+[check_data] sft/tinygsm: ok, fingerprint 43de51a8a38a
+[check_data] sft/tinygsm_all: ok, fingerprint f7253d358440
+[check_data] sft/metamathqa_fwd: ok, fingerprint a8634883a4a0
+[check_data] sft/magicoder: ok, fingerprint bd343186f6f0
+[check_data] sft/gsm8k_short: ok, fingerprint ec5e8a079505
+[check_data] sft/tinygsm_one: ok, fingerprint 49d1a2b6f306
+[check_data] the 11 sources are those of the record
+[2026-12-11 15:51:38] finished with exit code 0

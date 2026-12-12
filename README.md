@@ -55,6 +55,17 @@ the package above, which replaced the one of 8 December (27.78) by a rule writte
 ([`experiments/PLAN.md`](experiments/PLAN.md), round 9). A further test with more one-call problems in the pass found
 nothing better ([`experiments/F3_F6_round10/`](experiments/F3_F6_round10/)).
 
+### Round 11 (10 to 12 December): weight averages, and the rest of the budget
+
+On the six d12 that have the passes `s` and `st`, the uniform average of the weights of the eight second-pass
+checkpoints of a model (`scripts/soup.py`) scored 2.23 points above the mean of the eight on average, above it on
+all six. A d12 pretrained 2.2 times longer and a d14, each at 74.9% of B, did not beat the two d12 of the script
+([`experiments/F3_F8_round11/`](experiments/F3_F8_round11/)). By the rule of the round, the script with these
+averages among its candidates (commit `39c0b1c`) ran once from scratch, on one GPU: on its two new d12 the averages
+scored 29.46 and 31.23, again above the mean of their checkpoints (+2.0 and +1.2), but its best candidate was a
+single checkpoint, and its package scored 34.38, under 35.31. The submission did not change, and [`runs/experiment.sh`](runs/experiment.sh) is again the script of
+the submission ([`experiments/F9_final_run5/`](experiments/F9_final_run5/)).
+
 ### Reproduce it
 
 ```bash
@@ -73,7 +84,8 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
   it selected a checkpoint at 35.35, and on its two pretrained models the four lineages average
   28.23 and 33.11 after `s`, 28.60 and 29.57 after `st`. On four pretrained models of
   earlier runs the same second passes average 27.84 to 31.38 (`s`) and 27.06 to 29.46 (`st`).
-  The earlier versions of the script were run three times from scratch and selected 24.08, 27.88 and 29.04.
+  The earlier versions of the script were run three times from scratch and selected 24.08, 27.88 and 29.04; the
+  later version with the weight averages ran once, on one GPU, and selected 34.38.
 - **Data fingerprints.** On a disk with large blocks, the standard pipeline writes one document of CodeParrot with
   the text of another one, so the fingerprint of that source depends on the disk of the build: `e67c4bd81119…` on a
   local disk (blocks of 4 KiB) and on our course disk, `00fd9e700dc9…` on our scratch disk (blocks of 4 MiB). The
@@ -90,7 +102,7 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
 | Path | What it holds |
 |---|---|
 | [`experiments/PLAN.md`](experiments/PLAN.md) | The hypothesis of every round and the rule of every decision, written before the runs. |
-| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 556 evaluated runs, 3.773e19 FLOPs of exploration (12.6 times B). |
+| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 582 evaluated runs, 4.055e19 FLOPs of exploration (13.5 times B). |
 | `experiments/<round>/` | The result files, error analyses and findings of each round. [`F7_final_run4/`](experiments/F7_final_run4/) is the run of the submission, with the data card and the data manifest of the package. |
 | [`analysis/`](analysis/) | Error analysis, the exact tests of the report, the comparison of two data builds and the replay of the pipeline's temporary file. |
 | [`runs/`](runs/), [`slurm/`](slurm/) | The scripts of every round and the jobs that ran them on the cluster. |
@@ -105,7 +117,8 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
   change `nanochat/gpt.py`. With `--max-seq-len 1024` added, the same unchanged code reports a prefill estimate
   7.31% under the measured value (training and decode 0.00%).
 - **`make_submission` printed no data warning**, and every source of the data card has its `how_used` note.
-- **The runner rebuilt the model from scratch**, at full scale: this version once, and its earlier versions three times.
+- **The runner rebuilt the model from scratch**, at full scale: this version once, its earlier versions three times,
+  and a later version with the weight averages once.
 - **No fixed file of §7 is changed.** Apart from this section of the README, the repository only adds files to
   the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, three scripts (`scripts/check_data.py`,
   `scripts/select_checkpoint.py`, `scripts/soup.py`), our runners in `runs/`, our configs in `configs/`, the

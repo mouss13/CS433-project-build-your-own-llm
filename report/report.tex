@@ -226,7 +226,7 @@ outputs. The budget bounds only the lineage of the submitted checkpoint, and the
 \DtwelveRuns{} d12 of Table~\ref{tab:bases} span \BestSpan{} points, more than any scaling gain we measured: the
 remaining budget buys a second pretraining run to select from. The script
 uses \CPipelineShare{} of $B$, and the lineage of one checkpoint at most \CTotalFullShare{} (Table~\ref{tab:compute}).
-We ran it four times from scratch, each time under a rule fixed beforehand (Appendix~\ref{app:stats}); the first
+We ran it five times from scratch, each time under a rule fixed beforehand (Appendix~\ref{app:stats}); the first
 two runs, with identical training commands, selected checkpoints \RunsApart{} points apart (\FirstRunSelected{} and
 \SecondRunSelected).
 
@@ -297,8 +297,10 @@ d12 at most \SixFirstMax). After the pass on short solutions, however, their lin
 \WideCalc{} of arithmetic questions (\SixCalc{} on the d12). Averaging the weights of the eight second-pass
 checkpoints of a model~\cite{wortsman2022soups} trains nothing (its ledger counts \SoupShare{} of $B$): on all six
 d12 it beats the mean of its checkpoints, by \SoupGain{} points on average, and the best on \SoupBest; on the
-longer d12 and the d14, \LongSoup{} and \WideSoup. By the pre-registered rule, the script now adds these averages
-to its candidates and runs once more from scratch.
+longer d12 and the d14, \LongSoup{} and \WideSoup. By the pre-registered rule, the script took these averages as
+candidates and ran once more from scratch: on its two new d12 they again beat the mean of their checkpoints
+(\FifthSoupGain), but its best candidate was a single checkpoint, and its package scored \FifthPackage{} on one
+GPU, under \SubPackage: the submission stays.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -345,8 +347,8 @@ GPUs, and the other students of the course, who share the same GPUs (in the last
 of four GPUs waited for hours). The severity is low for one team, but the cost is certain, and it grows with
 every team that searches the same way.
 
-\textbf{How we evaluated it.} From the accounting of the cluster's scheduler: our 58 jobs used 160.7 GPU-hours of
-L40S GPUs, for which it reports 145~kWh. Our two runs on local GPUs are not metered. As
+\textbf{How we evaluated it.} From the accounting of the cluster's scheduler: by 12 December our 59 jobs used 168.2
+GPU-hours of L40S GPUs, for which it reports 164~kWh. Our two runs on local GPUs are not metered. As
 \cite{strubell2019energy} recommend, we report the whole search next to the cost of the final model.
 
 \textbf{How we took it into account.} We tried data choices on saved checkpoints rather than new pretraining
@@ -364,8 +366,8 @@ carbon intensity of the cluster's electricity, so we report energy, not emission
 
 Accuracy in \% on the validation suite (official evaluation), and $C_\text{total}$ of the lineage in \% of $B$.
 Runs A1--A40 fine-tune the cluster baseline E2 (d12, FineWeb). The other names correspond to the pretrained models
-(Table~\ref{tab:bases}); F5 and F6 are the two models of the third run of the final script, and F7 and F8 those of
-its fourth run. In the runs of the paired test of round 8, \texttt{fwd} is a first pass without the backward
+(Table~\ref{tab:bases}); F5 and F6 are the two models of the third run of the final script, F7 and F8 those of
+its fourth run, and F9 and F10 those of its fifth. In the runs of the paired test of round 8, \texttt{fwd} is a first pass without the backward
 questions of MetaMathQA and \texttt{g4}, \texttt{g12} and \texttt{g16} are second passes with that many passes
 over GSM8K. The second passes on short solutions are \texttt{s}, \texttt{st}, \texttt{s1t}, \texttt{o58},
 \texttt{o83} and \texttt{o100} (Table~\ref{tab:short} and below), and \texttt{one} is a first pass on
@@ -649,7 +651,7 @@ Rules fixed before the runs, recorded with their dates in \texttt{experiments/PL
   checkpoints on at least five of the six d12 and by at least one point on average (only the average of all
   eight qualified); L or W replaces the two d12 if the mean of its four lineages after \texttt{s} is at least
   \ShortBar{} (neither did). A changed script runs once from scratch, and its package replaces the submission if
-  it scores above \SubPackage{} on one GPU.
+  it scores above \SubPackage{} on one GPU (it scored \FifthPackage).
 \end{itemize}
 
 Comparisons made post hoc: the mixture vs FineWeb using all pretraining runs (since the final script's models
@@ -663,7 +665,8 @@ models, and the test of the settings of round 8 over both models.
   \item The submitted model: \texttt{NPROC=4 bash runs/experiment.sh} from the repository root, on an empty
   \texttt{NANOCHAT\_BASE\_DIR}. On four L40S GPUs, data building takes one hour to 1~h~15~min, each of the two
   pretraining runs takes 41 minutes, and one lineage takes about ten; the script excluding the data build took
-  2~h~30~min, 2~h~32~min, 2~h~29~min, and 2~h~28~min in its four runs.
+  2~h~30~min, 2~h~32~min, 2~h~29~min, and 2~h~28~min in its four runs; the fifth version, with the weight
+  averages (commit \texttt{39c0b1c}), took 7~h~31~min on one L40S.
   \item The SFT variants on one pretrained model: \texttt{BASE\_TAG=<tag> ONLY="A10 A15" bash runs/sft\_sweep.sh}.
   \item The d8 proxies, the d12 on the mixture, and the d14: \texttt{runs/proxy\_pretrain.sh},
   \texttt{runs/confirm\_mixture.sh}, and \texttt{runs/candidate.sh}. The second pass variants:

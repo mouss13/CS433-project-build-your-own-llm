@@ -37,6 +37,7 @@ F5D, R8D = "experiments/F5_final_run3", "experiments/F3_F4_round8"    # round 8:
 F7D = "experiments/F7_final_run4"                                     # round 9: its fourth run, the run of the submission
 R9D, R10D = "experiments/F3_F6_round9", "experiments/F3_F6_round10"   # the paired tests of the second passes on short solutions
 R11D = "experiments/F3_F8_round11"                                    # round 11: weight averages, and L and W
+F9D = "experiments/F9_final_run5"                                     # round 11, rule (c): the fifth run, with the averages
 G1D = "experiments/G1_local_sft"                                      # Georgi's runs on one local GPU, before round 8
 PAT = {"E2": AD + "/{}-*.{}", "B5": BD + "/B5-{}-*.{}", "C1": CD + "/C1-{}-*.{}", "C2": RD + "/C2-{}.{}",
        "C3": R2 + "/C3-{}.{}", "C4": R2 + "/C4-{}.{}", "B6": R7 + "/B6-{}-*.{}", "C5": R7 + "/C5-{}-*.{}",
@@ -712,7 +713,9 @@ for m in ("L", "W"):
 bar = st.mean(max(m9(a, "s"), m9(b, "s")) for a, b in (("F3", "F4"), ("F5", "F6"), ("F7", "F8"))) + 1
 assert f"{bar:.2f}" == "32.17" and all(round(LW[m]["s"], 2) < 32.17 for m in LW)   # rule (b): neither qualifies
 first_six = [st.mean(R9[(b, None, "final")]) for b in SIX]
-d12_bpb = [bpb_of(f"{F7D}/{n}.pretrain.txt") for n in ("F7-d12_final_b1", "F8-d12_final_b2")]
+# The d12 of the script pretrained on one GPU, as L and W: the validation loss of a run on four GPUs is not
+# comparable (0.980 for F7 and F8, and at step 0 already 3.654 against 3.708 on one GPU).
+d12_bpb = [bpb_of(f"{F9D}/{n}.pretrain.txt") for n in ("F9-d12_final_b1", "F10-d12_final_b2")]
 six_calc = [100 * load_json(stem9(b, i, "s") + ".analysis.json")["math"]["arithmetic"]["calculator_rate"] for b in SIX for i in range(1, 5)]
 assert LW["W"]["first"] > max(first_six) > LW["L"]["first"]              # "the d14 is our best model after the first pass"
 assert all(LW[m]["bpb"] < min(d12_bpb) for m in LW) and all(LW[m]["s"] < st.mean(six_short) for m in LW)
@@ -724,7 +727,24 @@ num("LongShort", f2(LW["L"]["s"])), num("WideShort", f2(LW["W"]["s"])), num("Sho
 num("WideCalc", rng0(LW["W"]["calc"])), num("SixCalc", rng0(six_calc))
 num("LongSoup", signed(LW["L"]["soup"])), num("WideSoup", signed(LW["W"]["soup"]))
 num("LongArith", f1(LW["L"]["arith"])), num("WideArith", f1(LW["W"]["arith"]))
-num("TotalRuns", WORDS[len(BASES) + len(NEWB) + len(LASTB) + 2])
+# (c) The fifth run of the script, with the average of the eight second-pass checkpoints of each model among its 26
+# candidates (F9 and F10, on one GPU). Its package replaces the submission only if it scores above it on one GPU.
+FIFTH = ["F9", "F10"]
+R5 = lambda n: load_json(f"{F9D}/{n}.json")
+selection5 = load_json(F9D + "/selection.json")
+chosen5 = max(selection5["candidates"], key=lambda c: c["final_score"])
+assert len(selection5["candidates"]) == 26 and selection5["chosen"] == chosen5["model"]
+package5 = load_json(F9D + "/package_eval.json")
+assert package5["budget"]["within_budget"] and abs(scores(package5)["final"] - chosen5["final_score"]) < 1e-9   # one GPU, as the run
+assert scores(package5)["final"] < scores(package4)["final"]             # rule (c) of round 11: the submission stays
+seconds5 = {b: [scores(R5(f"{b}-sft{i}_{p}"))["final"] for i in range(1, 5) for p in ("s", "st")] for b in FIFTH}
+soups5 = {b: scores(R5(f"{b}-soup_all"))["final"] for b in FIFTH}
+assert all(st.mean(seconds5[b]) < soups5[b] for b in FIFTH)            # "again above the mean of their checkpoints"
+assert not chosen5["model"].endswith("_soup") and chosen5["final_score"] > max(soups5.values())   # "the best was a single checkpoint"
+num("FifthPackage", f2(scores(package5)["final"]))
+num("FifthSoupGain", " and ".join(signed(soups5[b] - st.mean(seconds5[b]), 1) for b in FIFTH))
+WORDS.update({20: "twenty"})
+num("TotalRuns", WORDS[len(BASES) + len(NEWB) + len(LASTB) + 2 + len(FIFTH)])
 
 # Compute of the passes of rounds 9 and 10, and of their two tests (exploration).
 b9 = lambda b, p: r9(b, 1, p)["budget"]["sft_flops"]
@@ -816,6 +836,16 @@ def r11_cost(m):
     return b(f"{m}_l1")["pretrain_flops"] + sum(first) + sum(second)
 
 
+def fifth_cost(m):
+    """F9 or F10 of the fifth run of the script: the pretraining once, four first passes, eight second passes by their
+    own steps; the weight average trains nothing."""
+    b = lambda n: R5(f"{m}-{n}")["budget"]
+    first = [b(f"sft{i}")["sft_flops"] for i in range(1, 5)]
+    second = [b(f"sft{i}_{p}")["sft_flops"] - first[i - 1] for i in range(1, 5) for p in ("s", "st")]
+    assert all(x > 0 for x in second) and len({b(f"sft{i}")["pretrain_flops"] for i in range(1, 5)}) == 1
+    return b("sft1")["pretrain_flops"] + sum(first) + sum(second)
+
+
 def exploration():
     """Total exploration compute, as in experiments/LOG.md: every training stage that was run, counted once."""
     e = {os.path.basename(p).split("-")[0]: load_json(p)["budget"] for p in glob.glob(f"{AD}/A*.json") if not p.endswith(".analysis.json")}
@@ -856,13 +886,15 @@ def exploration():
         "shares of one-call problems in that pass (48 runs)": dose_cost,
         f"one d12 on a local GPU and its SFT runs (G1, {len(G1)} runs)": g1_cost(),
         "a longer d12 and a d14 on the mixture, with their lineages (L, W)": r11_cost("L") + r11_cost("W"),
+        # it did not train the submission, so it counts here, unlike the fourth run (F7, F8)
+        "fifth run of the final script, with the weight averages (F9, F10)": fifth_cost("F9") + fifth_cost("F10"),
     }
     return parts
 
 
 EXPL = exploration()
 expl_total = sum(EXPL.values())
-assert f"{expl_total:.3e}" == "3.773e+19", expl_total                   # the total of experiments/LOG.md
+assert f"{expl_total:.3e}" == "4.055e+19", expl_total                  # the total of experiments/LOG.md
 assert abs(EXPL["first run of the final script (F1, F2)"] - pipeline) < 1e-6 * pipeline
 assert abs(EXPL["second run of the final script (F3, F4)"] - pipeline) < 1e-6 * pipeline
 assert f"{short_cost:.3e}" == "1.259e+18" and f"{dose_cost:.3e}" == "6.751e+17" and f"{pipeline_new:.3e}" == "2.817e+18"   # as in LOG.md
@@ -1194,11 +1226,20 @@ def tab_log():
         for k, label in kinds:
             r = R11(f"{m}_soup_{k}")
             out += line(f"{m}-soup\\_{k}", f"weight average of {label} of {m}", scores(r), r["budget"])
+    out += "\\midrule\n"
+    for b in FIFTH:
+        for i in range(1, 5):
+            for q, label in (("", "filtered first pass"), ("_s", f"short solutions on {b}-sft{i}"),
+                             ("_st", f"short solutions, one-operation programs on {b}-sft{i}")):
+                r = R5(f"{b}-sft{i}{q}")
+                out += line(f"{b}-sft{i}{q}".replace("_", "\\_"), "fifth run of the final script; " + label, scores(r), r["budget"])
+        r = R5(f"{b}-soup_all")
+        out += line(f"{b}-soup\\_all", f"fifth run; weight average of the eight second passes of {b}", scores(r), r["budget"])
     return out
 
 
 LOG_ROWS = tab_log()
-assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 556         # the evaluated runs of experiments/LOG.md
+assert LOG_ROWS.count("\\\\\n") + n_variants + len(G1) == 582        # the evaluated runs of experiments/LOG.md
 num("NumRuns", str(LOG_ROWS.count("\\\\\n") + n_variants + len(G1)))
 # The appendix table runs over several pages: a whole longtable, whose header is repeated on every page. The
 # description column wraps (p{6.4cm}): with a plain l column, the longest descriptions pushed the last columns

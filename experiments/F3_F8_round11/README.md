@@ -10,7 +10,8 @@
   (b) **No.** Both pretrain to a lower validation bpb than the d12 of the script (0.9345 and 0.9279 against 0.980),
   and W has the highest first-pass mean of any pretraining run (25.56), but after the second pass `s` the means are
   29.45 (L) and 27.01 (W), under the bar of 32.17. (c) By (a), `runs/experiment.sh` adds the average `all` of each
-  base model to its candidates (commit `39c0b1c`), and runs once from scratch.
+  base model to its candidates (commit `39c0b1c`), and runs once from scratch: its package scores 34.38 on one
+  GPU, under 35.31, so the submission stays ([`../F9_final_run5/`](../F9_final_run5/)).
 - **Setup:** [`slurm/round11.sh`](../../slurm/round11.sh) runs [`runs/round11.sh`](../../runs/round11.sh) at
   commit `fd2a7d3`. `PART=soup`: for each of F3 to F8, [`scripts/soup.py`](../../scripts/soup.py) averages the
   four `s`, the four `st` and all eight second-pass checkpoints (those of [`../F3_F6_round9/`](../F3_F6_round9/) for
@@ -93,3 +94,10 @@ The weight average `all` of each base model becomes a candidate of the selection
 (`GPUS=1 TIME=12:00:00 DIR=/scratch/$USER/final6 TAG=d12_final OUT=results/final6 SUBMISSION=submission_final6 bash
 slurm/rehearsal.sh`, jobs 5276578 to 5276580). Its package replaces the submission only if it scores above 35.31
 on one GPU.
+
+**Result (12 Dec):** the run ended cleanly and selected F10-sft3_st, 34.38; its package scores 34.38 on one GPU, so
+the submission stays. On its two d12 (F9, F10) the averages score 29.46 and 31.23,
++2.00 and +1.20 against the mean of their components. Its two pretraining runs, on one GPU
+like L and W, end at a validation bpb of 0.9694 and 0.9693: the 0.980 of F7 and F8 above was
+measured on four GPUs, where the loss at step 0 differs as well. Details in
+[`../F9_final_run5/`](../F9_final_run5/).

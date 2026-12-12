@@ -1,0 +1,34 @@
+  sft:d12_final_b2_sft1_s: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft1_s step 34, 1.1072e+18 training FLOPs
+  sft:d12_final_b2_sft1_st: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft1_st step 31, 1.1060e+18 training FLOPs
+  sft:d12_final_b2_sft2_s: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft2_s step 34, 1.1072e+18 training FLOPs
+  sft:d12_final_b2_sft2_st: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft2_st step 31, 1.1060e+18 training FLOPs
+  sft:d12_final_b2_sft3_s: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft3_s step 34, 1.1072e+18 training FLOPs
+  sft:d12_final_b2_sft3_st: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft3_st step 31, 1.1060e+18 training FLOPs
+  sft:d12_final_b2_sft4_s: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft4_s step 34, 1.1072e+18 training FLOPs
+  sft:d12_final_b2_sft4_st: /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft4_st step 31, 1.1060e+18 training FLOPs
+soup of 8 checkpoints -> /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_soup: 13 ledger stages, 1.4119e+18 training FLOPs
+Autodetected device type: cuda
+Model: sft:d12_final_b2_soup | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 35.16% | 9s
+  [512/638] running accuracy 40.23% | 23s
+  [638/638] running accuracy 36.52% | 32s
+================================================================================
+              code/mbpp_easy:   5.49%  (n=91)
+            code/python_math:  59.50%  (n=200)
+             math/arithmetic:  39.50%  (n=200)
+             math/gsm8k_easy:  20.41%  (n=147)
+                 family code:  32.50%
+                 family math:  29.95%
+                 FINAL SCORE:  31.23
+--------------------------------------------------------------------------------
+      inference tokens: mean 137 / max 566 per problem (allowance 16,384; inference FLOPs, not charged: 3.06e+10 per problem)
+            C_pretrain: 1.022e+18 FLOPs ( 34.08% of budget)
+                 C_SFT: 3.895e+17 FLOPs ( 12.98% of budget)
+                  C_RL: 0.000e+00 FLOPs (  0.00% of budget)
+               C_total: 1.412e+18 FLOPs ( 47.06% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 32s
+Wrote results/final6/b2_soup.json
+Wrote results/final6/b2_soup.outputs.jsonl
