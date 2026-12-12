@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:55:52,333 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:55:52,335 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft1_st with step 31
+2026-12-12 13:55:52,755 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft1_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 37.5% | calculator 85.5% (correct when used 43.3%) | '####' 92.5% | no answer 0.0% | copied from question 29.5% | hit 512 tokens 1.5% | looping 1.5% | mean 56 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 2.4324324324324325
+      Q: 'What is 90 times 37?'
+      A: 'Let 90 be the number of times 37 equals 90.\nThus, 90 divided by 37 is <|python_start|>90/37<|python_end|><|output_start|>2.4324324324324325<|output_end|>2.4324324324324325.\n#### 2.4324324324324325'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+gsm8k_easy: n=147 | correct 16.3% | calculator 97.3% (correct when used 16.8%) | '####' 99.3% | no answer 0.0% | copied from question 14.3% | hit 512 tokens 0.7% | looping 2.0% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total cost of the 16 bolts is 16 * $0.03 = $4.0\nDavid has $12.48 - $4.0 = $<|python_start|>12.48-4.0<|python_end|><|output_start|>8.48<|output_end|>8.48 left\n#### 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 1040
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Since her bank account held $420 at the start of the week, and she received no other money into her bank account this week, her bank account held $420 + $200 = $<|python_start|>420+200<|python_end|><|output_start|>620<|output_end|>620 dollars.\nSince she received no other money into her bank account this week, her bank account now holds $620 + $420 = $<|python_start|>620+420<|python_end|><|output_start|>1040<|output_end|>1040 dollars.\n#### 1040'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 5.5% | empty 0.0% | valid Python 84.6% | defines the required function 96.7% | mean 155 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n): \n\tif (n <= 2): \n\t\treturn 2; \n\telse: \n\t\treturn n '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n string = re.sub('\\s+', '',text)\n return string\r"
+python_math: n=200 | correct 61.0% | empty 0.0% | valid Python 98.5% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?\n    """\n    num_of_slices = 4\n    num_of_slices_in_each_book = 17\n    \n    total_num_of_slices = num_of_slices_in_each_book * num_of_slices_in_each_book\n    \n    result = total_num_of_slices\n\n    return result'
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n    \n\n    return result'

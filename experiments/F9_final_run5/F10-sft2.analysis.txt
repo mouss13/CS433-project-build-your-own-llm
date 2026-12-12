@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:56:19,001 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:56:19,002 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft2 with step 175
+2026-12-12 13:56:19,426 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft2.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 10.5% | calculator 35.5% (correct when used 28.2%) | '####' 89.5% | no answer 0.5% | copied from question 19.0% | hit 512 tokens 7.0% | looping 8.5% | mean 131 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 27
+      Q: 'What is 90 times 37?'
+      A: "Let's assume the number of times 90 is x.\nAccording to the given information, 90x = 90 * 37.\nSimplifying the equation, we get 90x = 2700.\nDividing both sides by 90, we get x = 27.\nTherefore, 90 times 37 is 27.\n#### 27\nThe answer is: 27"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 36
+      Q: 'What is 126 plus 390?'
+      A: 'To find 126 plus 390, we need to add 390 to 126.\nFirst, we need to add 390 to 126, which is 126 + 390 = 516.\nThen, we need to subtract 516 from 126, which is 126 - 516 = 36.\nTherefore, 126 plus 390 is 36.\n#### 36\nThe answer is: 36'
+gsm8k_easy: n=147 | correct 21.8% | calculator 6.1% (correct when used 0.0%) | '####' 98.6% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 1.4% | looping 1.4% | mean 112 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 8
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 16 * $0.03 = $4.48 on bolts.\nEach bolt costs $0.03, so David will spend 16 * $0.03 = $4.48 on bolts.\nDavid started with $12.48 and spent $4.48, so he has $12.48 - $4.48 = $8.32 left.\n#### 8\nThe answer is: 8'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 720
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $200 at the start of the week, and she received no other money into her bank account this week, so her account balance is now $200 + $420 = $720.\nIf her weekly wage is $300, then her weekly wage is $300 / 7 days = $10 per day.\nTo find out how many dollars withheld her wage is, we subtract her weekly wage from her weekly wage: $720 - $10 = $720.\nTherefore, Sally's wage was $720 withheld from her wage.\n#### 720\nThe answer is: 720"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 76.9% | defines the required function 96.7% | mean 211 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n  for regex in re.finditer(r'\\b\\w+\\b', text):\n    if re.search(r'\\b\\w+\\b', text):\n        return (re.search(r'\\b\\w+\\b', text))\n  return (re.search(r'\\b', text))"
+  --- wrong [mbpp_easy/37] entry point 'sort_mixed_list'
+      Q: "Write a function to sort a given mixed list of integers and strings.\nYour code should pass this test:\nassert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+      program: 'def sort_mixed_list(list1):\n    mixed_list = []\n    for x in list1:\n        mixed_list.append(x)\n    return mixed_list'
+python_math: n=200 | correct 51.5% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 297 chars
+  --- wrong [python_math/B2V1yMqmfhizRerP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMelissa wants to share some Book among 11 friends.If each friend get 19 Book, then how many Book john would have?'
+      program: 'def solution() -> int:\n    """\n    Melissa wants to share some Book among 11 friends.\n    If each friend get 19 Book, then how many Book                                                                                                                                                                                                                                                                                                                                                                                                                                                                                '
+  --- wrong [python_math/FQAROK4eDjACnu2K] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVincent had 39 toy. Christopher presented him some more. Now Vincent has 139 toy. How many did Christopher present him?'
+      program: 'def solution() -> int:\n    """\n    Vincent had 39 toy.\n    Christopher presented him some more.\n    Now Vincent has 139 toy.\n    How many did Christopher present him?\n    """\n    toy_vincent = 39\n    toy_Christopher = 139\n    \n    result = toy_vincent + toy_Christopher\n    \n\n    return result'

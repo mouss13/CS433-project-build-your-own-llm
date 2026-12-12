@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:55:00,021 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:55:00,024 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft1 with step 175
+2026-12-12 13:55:00,440 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft1.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 15.0% | calculator 36.0% (correct when used 37.5%) | '####' 93.5% | no answer 0.5% | copied from question 20.0% | hit 512 tokens 5.0% | looping 6.5% | mean 126 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 125
+      Q: 'What is 90 times 37?'
+      A: "Let's assume the number of times 90 is x.\nAccording to the given information, 90 times 37 is equal to 90x.\nWe can set up the equation 90x = 90 * 37.\nSimplifying the equation, we get 90x = 2700.\nDividing both sides of the equation by 90, we get x = 2700/90 = 50.\nTherefore, 50 times 37 is equal to 50 * 37.\nTo find the value of x, we can substitute 50 for x in the equation 50x = 50 * 37.\nSimplifying the equation, we get 50x = 3750.\nDividing both sides of the equation by 50, we get x = 3750/50 = 125.\nTherefore, 125 times 37 is equal to 125 * 37.\n#### 125\nThe answer is: 125"
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 994
+      Q: 'What is 126 plus 390?'
+      A: 'To find 126 plus 390, we need to add 390 to the number of parts.\nThe number of parts is 126 + 390 = 516.\nTo find 126 plus 390, we need to add 516 to the number of parts.\n516 + 390 = 994.\nTherefore, 126 plus 390 is equal to 994.\n#### 994\nThe answer is: 994'
+gsm8k_easy: n=147 | correct 23.1% | calculator 2.7% (correct when used 0.0%) | '####' 99.3% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.7% | looping 1.4% | mean 109 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 28
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David has $12.48 and wants to buy 16 bolts, so he will spend 12.48 * 16 = $<<12.48*16=192.32>>192.32 on bolts.\nEach bolt costs $0.03, so David will spend 192.32 * $0.03 = $<<192.32*0.03=168.32>>168.32 on bolts.\nDavid started with $12.48 and spent $168.32, so he has $12.48 - $168.32 = $<<12.48-168.32=28>>28 left.\n#### 28\nThe answer is: 28'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 2400
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account holds $420 and she received no other money into her bank account this week, so her wage is now $420 + $300 = $720.\nIf her weekly wage is $720, then her weekly wage is $720 x 7 = $5040.\nTo find out how many dollars were withheld from Sally's wage, we subtract her weekly wage from her weekly wage: $5040 - $720 = $2400.\nTherefore, Sally's wage was $2400 withheld from her wage.\n#### 2400\nThe answer is: 2400"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 81.3% | defines the required function 96.7% | mean 217 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n): \n\tif (n <= 2): \n\t\treturn 2; \n\telse: \n\t\treturn -1; '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n for regex in re.finditer(r'\\b\\w+\\b', text):\n    return re.iter(r'\\b\\w+\\b', text)"
+python_math: n=200 | correct 54.0% | empty 0.0% | valid Python 99.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n    \n\n    return result'
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    kiwi = 163\n    joshua = 24\n    \n    result = joshua - kiwi\n    \n\n    return result'

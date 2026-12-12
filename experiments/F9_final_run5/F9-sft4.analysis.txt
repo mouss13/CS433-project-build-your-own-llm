@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:53:09,708 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:53:09,710 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b1_sft4 with step 175
+2026-12-12 13:53:10,130 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b1_sft4.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 5.5% | calculator 8.0% (correct when used 18.8%) | '####' 92.0% | no answer 0.0% | copied from question 14.0% | hit 512 tokens 6.5% | looping 8.5% | mean 129 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 16
+      Q: 'What is 90 times 37?'
+      A: 'To find 90 times 37, we need to multiply 37 by 90.\n90 * 90 = 6330\nSo, 90 times 37 is equal to 6330.\nTo find 90 times 37, we can divide 6330 by 90.\n6330 / 90 = 16\nTherefore, 90 times 37 is equal to 16.\n#### 16\nThe answer is: 16'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 504
+      Q: 'What is 126 plus 390?'
+      A: 'To find the number of plus pairs, we need to add 126 to the number of pairs.\n126 + 390 = 456\nSo, 456 plus 126 is equal to 456 + 126 = 504.\nTherefore, 126 plus 390 is equal to 504.\n#### 504\nThe answer is: 504'
+gsm8k_easy: n=147 | correct 19.7% | calculator 6.8% (correct when used 30.0%) | '####' 99.3% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 0.7% | looping 1.4% | mean 108 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 11
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $2.48.\nDavid has $12.48 and wants to spend $2.48 on bolts, so he has $12.48 - $2.48 = $11 left.\n#### 11\nThe answer is: 11'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account now holds $420, and she received no other money this week, so her bank account had $420 - $200 = $220 left.\nHer weekly wage should be $300, so her weekly wage should be $300 / 7 = $10.\nSince Sally received no other money into her bank account this week, her weekly wage should be $10.\nTo find out how much withheld from her wage, we subtract her weekly wage from her weekly wage: $300 - $10 = $300.\nTherefore, Sally had $300 withheld from her wage.\n#### 300\nThe answer is: 300"
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 189 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,d): \n    if (n%d!=0): \n        return 0;\n    occu = 1;\n    for i in range(2,n + 1): \n        if (i % d == 0): \n            occu *= d; \n    return occu; '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: 'def remove_splchar(test_str):\n  res = set()\n  for key, value in test_str.items():\n    if not isinstance(value, str):\n      res.add(key)\n  return (res) '
+python_math: n=200 | correct 50.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 306 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices.\n    How many Book slices did Ora make?\n    """\n    num_books = 4\n    num_slices = 17\n    \n    num_slices_per_book = num_slices / num_books\n    \n    result = num_slices_per_book\n\n    return result'
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry = 211\n    george = 65\n    \n    result = george - cherry\n    \n\n    return result'

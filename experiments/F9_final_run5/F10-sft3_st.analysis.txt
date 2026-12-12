@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:58:34,466 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:58:34,467 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft3_st with step 31
+2026-12-12 13:58:34,888 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft3_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 53.0% | calculator 95.5% (correct when used 55.5%) | '####' 97.0% | no answer 0.0% | copied from question 16.0% | hit 512 tokens 0.5% | looping 1.5% | mean 54 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\n#### 489'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 709
+      Q: 'What is 709 minus 312?'
+      A: '- 312 is - 709.\n- 312 is <|python_start|>-312<|python_end|><|output_start|>-312<|output_end|>-312.\n#### 709'
+gsm8k_easy: n=147 | correct 19.7% | calculator 97.3% (correct when used 20.3%) | '####' 98.6% | no answer 0.0% | copied from question 8.2% | hit 512 tokens 1.4% | looping 2.0% | mean 94 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 520
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Since Sally received no other money into her bank account this week, she received $420 - $200 = $<|python_start|>420-200<|python_end|><|output_start|>220<|output_end|>220.\nWhile her bank account holds $220 + $300 = $<|python_start|>220+300<|python_end|><|output_start|>520<|output_end|>520.\n#### 520'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 14
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob bought 3*2 = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6 orange fish.\nOrange fish came 17-3 = <|python_start|>17-3<|python_end|><|output_start|>14<|output_end|>14 white fish.\n#### 14'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 80.2% | defines the required function 96.7% | mean 182 chars
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n string = re.sub(r'\\s+', '',text)\n return string\r"
+  --- wrong [mbpp_easy/127] entry point 'multiply_int'
+      Q: 'Write a function to multiply two integers.\nYour code should pass this test:\nassert multiply_int(10,20)==200'
+      program: 'def multiply_int(x, y):\n    if x > y:\n        return x * y\n    else:\n        return x * y - 200'
+python_math: n=200 | correct 61.5% | empty 0.0% | valid Python 98.0% | defines the required function 100.0% | mean 296 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_Curtis = 211\n    cherry_George = 65\n    \n    result = cherry_George - cherry_George\n    \n\n    return result'
+  --- wrong [python_math/B2V1yMqmfhizRerP] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nMelissa wants to share some Book among 11 friends.If each friend get 19 Book, then how many Book john would have?'
+      program: 'def solution() -> int:\n    """\n    Melissa wants to share some Book among 11 friends.\n    If each friend get 19 Book, then how many Book                                                                                                                                                                                                                                                                                                                                                                                                                                                                                '

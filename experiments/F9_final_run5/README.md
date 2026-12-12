@@ -28,16 +28,17 @@
   on four). The averages train nothing; the ledger of each holds the pretraining and the eight lineages' SFT runs,
   47.1% of B.
 - **Jobs** (5276578 to 5276580): 1 h 03 min for the data build and its check, then 7 h 31 min on one L40S for the
-  script (143 and 144 minutes for the two pretraining runs). The job of the error analyses (5276580) was still
-  waiting for a GPU of the course when these files were added: its files come with it. The log of the
-  script has 8,848 lines, none of them an error.
+  script (143 and 144 minutes for the two pretraining runs), then 12 minutes for the error analyses, whose job
+  waited for a GPU of the course until 13:48 on 12 Dec. The log of the script has 8,848 lines, none of them an
+  error.
 - **Files here:** as in [`../F7_final_run4/`](../F7_final_run4/): for each checkpoint, `<base>-<name>.json` is the
-  official evaluation and `<base>-<name>.sft.txt` the settings and validation lines of the SFT log; `F9-d12_final_b1.pretrain.txt` and `F10-d12_final_b2.pretrain.txt`
+  official evaluation, `<base>-<name>.analysis.{json,txt}` the error
+  analysis and `<base>-<name>.sft.txt` the settings and validation lines of the SFT log; `F9-d12_final_b1.pretrain.txt` and `F10-d12_final_b2.pretrain.txt`
   keep those of the pretraining logs, and `F9-soup_all.soup.txt` and `F10-soup_all.soup.txt` the lines of the log on
   the two averages. `selection.json` is the choice among the 26, `package_eval.json` the evaluation of the package,
-  `package/` the data card, the data manifest and the index of the package, and `data_check.txt` the lines of the data
-  job. The error analyses and the counts of [`analysis/answer_length.py`](../../analysis/answer_length.py) need the
-  analysis job.
+  `package/` the data card, the data manifest and the index of the package, `data_check.txt` the lines of the data
+  job, and `answer_length.{json,txt}` the counts of [`analysis/answer_length.py`](../../analysis/answer_length.py)
+  on the saved answers of the 24 checkpoints of the lineages (the two averages aside).
 
 ## The rule
 
@@ -86,6 +87,18 @@ Means over the four lineages: first pass 20.09 (F9) and 23.24 (F10), `s` 27.25
 and 27.93, `st` 27.67 and 32.12. In the fourth run (F7 and F8, four
 GPUs): 20.71 and 19.50, 28.23 and 33.11, 28.60 and 29.57.
 
+## The length of the answers
+
+Counts of [`analysis/answer_length.py`](../../analysis/answer_length.py) on the saved answers of the eight
+checkpoints of each stage; the columns are those of [`../F7_final_run4/`](../F7_final_run4/README.md). The two
+averages are left out: their error analyses are `F9-soup_all.analysis.txt` and `F10-soup_all.analysis.txt`.
+
+| Checkpoints | Arithmetic: right | Wrong after a right first call | No call | One call (right) | Two calls (right) | gsm8k_easy: three calls or more | Two calls (right) | python_math: one operation (right) |
+|---|---|---|---|---|---|---|---|---|
+| First pass (8) | 10.0% | 10.1% | 79.2% | 4.3% (62.3%) | 11.1% (27.1%) | 3.1% | 1.7% (40.0%) | 80.8% (61.1%) |
+| `s` (8) | 31.2% | 34.4% | 15.3% | 29.5% (52.8%) | 45.9% (27.9%) | 19.9% | 66.8% (28.0%) | 81.4% (65.0%) |
+| `st` (8) | 37.3% | 35.2% | 8.8% | 32.5% (58.7%) | 49.9% (29.7%) | 18.4% | 67.9% (25.9%) | 95.8% (62.1%) |
+
 ## Findings
 
 - **The averages behave as in round 11.** On F9 and F10 the average of all eight second passes is
@@ -95,6 +108,11 @@ GPUs): 20.71 and 19.50, 28.23 and 33.11, 28.60 and 29.57.
   of its components on all eight and above the best on three.
 - **Two runs of one command, again far apart.** The best checkpoint of this run is 34.38, the best of the fourth
   run 35.35: the averages added two candidates, and the selection kept a single checkpoint both times.
+- **The selected checkpoint calls the calculator more often than the one of the submission, and is right less
+  often when it does.** F10-sft3_st calls it on 95.5% of the arithmetic questions and is right in
+  55.5% of those answers; F8-sft3_s, the checkpoint of the submission, on 85.5% and in 75.4%.
+  After the second passes of this run, 34.8% of the arithmetic answers are wrong although
+  the first call of the calculator returned the right number (fourth run: 19.2% after `s`, 29.8% after `st`).
 - **Validation loss on one GPU.** The two pretraining runs end at 0.9694 and 0.9693 bits per byte,
   against 0.9804 and 0.9808 for F7 and F8 on four GPUs with the same command. The loss at step 0 differs too
   (3.708185 against 3.653822), so the validation loss is not compared between runs on one and on four GPUs. L and

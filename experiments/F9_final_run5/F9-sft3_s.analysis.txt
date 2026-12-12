@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:52:22,663 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:52:22,665 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b1_sft3_s with step 34
+2026-12-12 13:52:23,090 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b1_sft3_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 29.5% | calculator 93.0% (correct when used 31.2%) | '####' 95.5% | no answer 0.0% | copied from question 11.5% | hit 512 tokens 2.0% | looping 2.5% | mean 73 tokens
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 736
+      Q: 'What is 298 minus 787?'
+      A: ' is 298-787=<|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489.\nThus, is -489=-736.\n#### 736'
+  --- wrong [arithmetic/3ds-1352] expected 397 | extracted 132
+      Q: 'What is 709 minus 312?'
+      A: ' is 709-312=<|python_start|>709-312<|python_end|><|output_start|>397<|output_end|>397.\n is 397/3=<|python_start|>397/3<|python_end|><|output_start|>132.33333333333334<|output_end|>132.33333333333334.\n#### 132'
+gsm8k_easy: n=147 | correct 23.8% | calculator 96.6% (correct when used 24.6%) | '####' 100.0% | no answer 0.0% | copied from question 9.5% | hit 512 tokens 0.0% | looping 0.0% | mean 88 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "Sally's bank account held $200 + $420 = $<|python_start|>200+420<|python_end|><|output_start|>620<|output_end|>620 of her bank account this week.\nSince her weekly wage is $300, with $620 of that money now, her wage is $300 + $620 = $<|python_start|>300+620<|python_end|><|output_start|>920<|output_end|>920.\nTherefore, $620 is withheld from Sally's wage, leaving her with $620 - $ cloud custody = $200 - $920 = $<|python_start|>620- cloud custody<|python_end|><|python_end|><|python_end|><|python_end|><|python_end|><|python_end|> of money.\n#### 200"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 25
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish * 3 orange = <|python_start|>7*3<|python_end|><|output_start|>21<|output_end|>21 orange fish.\nHe bought 21 orange fish + 4 white fish = <|python_start|>21+4<|python_end|><|output_start|>25<|output_end|>25 white fish.\n#### 25'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 4.4% | empty 0.0% | valid Python 89.0% | defines the required function 97.8% | mean 176 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,d): \n    occu = [0 for x in range(n)] \n    for i in range(d): \n        occu[i] = occu[i+1] \n    return occu '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n  if len(string) != len('\\n'):\n    return False\n  char = string[0]\n  if not char or not char[::-1]:\n    return False\n  return True"
+python_math: n=200 | correct 51.5% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 290 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_cherry = 211\n    george_cherry = 65\n    \n    result = george_cherry - cherry_cherry\n    \n\n    return result'
+  --- wrong [python_math/x02HlXY83X1uOjmY] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBeverly had 118 banana. Barbara clasped some banana. Now Beverly has 20  banana. How many did Barbara claspeds?'
+      program: 'def solution() -> int:\n    """\n    Beverly had 118 banana.\n    Barbara clasped some banana.\n    Now Beverly has 20  banana.\n    How many did Barbara claspeds?\n    """\n    banana_beverly = 118\n    banana_barbara = 20\n    \n    result = banana_barbara - banana_beverly\n\n    return result'

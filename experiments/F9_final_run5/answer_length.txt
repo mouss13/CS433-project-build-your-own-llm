@@ -1,0 +1,44 @@
+
+sft (8 checkpoints)
+  arithmetic   1600 answers: right 10.0%, wrong, first call right 10.1%, wrong, a later call right 0.4%, wrong, no call right 3.4%, wrong, no call 76.2%
+    by calls   0: 1267 (3.8% right) | 1: 69 (62.3% right) | 2: 177 (27.1% right) | 3+: 87 (24.1% right)
+  gsm8k_easy   by calls: 0: 1119 (22.7% right) | 1: 1 (0.0% right) | 2: 20 (40.0% right) | 3+: 36 (2.8% right)
+  python_math  by operations: 0: 47 (0.0% right) | 1: 1292 (61.1% right) | 2: 216 (16.7% right) | 3+: 32 (6.2% right) | not parsed: 13 (0.0% right)
+  mbpp_easy    728 answers: right 2.6%, not parsed 16.8%
+
+sft+s (8 checkpoints)
+  arithmetic   1600 answers: right 31.2%, wrong, first call right 34.4%, wrong, a later call right 0.2%, wrong, no call right 19.2%, wrong, no call 14.8%
+    by calls   0: 245 (3.3% right) | 1: 472 (52.8% right) | 2: 734 (27.9% right) | 3+: 149 (25.5% right)
+  gsm8k_easy   by calls: 0: 52 (3.8% right) | 1: 104 (13.5% right) | 2: 786 (28.0% right) | 3+: 234 (7.7% right)
+  python_math  by operations: 0: 45 (0.0% right) | 1: 1303 (65.0% right) | 2: 195 (12.8% right) | 3+: 37 (5.4% right) | not parsed: 20 (0.0% right)
+  mbpp_easy    728 answers: right 2.9%, not parsed 13.5%
+
+sft+st (8 checkpoints)
+  arithmetic   1600 answers: right 37.3%, wrong, first call right 35.2%, wrong, a later call right 0.4%, wrong, no call right 18.7%, wrong, no call 8.4%
+    by calls   0: 140 (4.3% right) | 1: 520 (58.7% right) | 2: 798 (29.7% right) | 3+: 142 (34.5% right)
+  gsm8k_easy   by calls: 0: 36 (2.8% right) | 1: 126 (8.7% right) | 2: 798 (25.9% right) | 3+: 216 (7.4% right)
+  python_math  by operations: 0: 48 (0.0% right) | 1: 1532 (62.1% right) | 2: 5 (60.0% right) | not parsed: 15 (0.0% right)
+  mbpp_easy    728 answers: right 2.6%, not parsed 17.3%
+
+all (24 checkpoints)
+  arithmetic   4800 answers: right 26.2%, wrong, first call right 26.6%, wrong, a later call right 0.3%, wrong, no call right 13.8%, wrong, no call 33.1%
+    by calls   0: 1652 (3.8% right) | 1: 1061 (56.3% right) | 2: 1709 (28.7% right) | 3+: 378 (28.6% right)
+  gsm8k_easy   by calls: 0: 1207 (21.3% right) | 1: 231 (10.8% right) | 2: 1604 (27.1% right) | 3+: 486 (7.2% right)
+  python_math  by operations: 0: 140 (0.0% right) | 1: 4127 (62.7% right) | 2: 416 (15.4% right) | 3+: 69 (5.8% right) | not parsed: 48 (0.0% right)
+  mbpp_easy    2184 answers: right 2.7%, not parsed 15.8%
+
+first passes (8 checkpoints)
+  arithmetic   1600 answers: right 10.0%, wrong, first call right 10.1%, wrong, a later call right 0.4%, wrong, no call right 3.4%, wrong, no call 76.2%
+    by calls   0: 1267 (3.8% right) | 1: 69 (62.3% right) | 2: 177 (27.1% right) | 3+: 87 (24.1% right)
+  gsm8k_easy   by calls: 0: 1119 (22.7% right) | 1: 1 (0.0% right) | 2: 20 (40.0% right) | 3+: 36 (2.8% right)
+  python_math  by operations: 0: 47 (0.0% right) | 1: 1292 (61.1% right) | 2: 216 (16.7% right) | 3+: 32 (6.2% right) | not parsed: 13 (0.0% right)
+  mbpp_easy    728 answers: right 2.6%, not parsed 16.8%
+
+second passes (16 checkpoints)
+  arithmetic   3200 answers: right 34.3%, wrong, first call right 34.8%, wrong, a later call right 0.3%, wrong, no call right 19.0%, wrong, no call 11.6%
+    by calls   0: 385 (3.6% right) | 1: 992 (55.8% right) | 2: 1532 (28.9% right) | 3+: 291 (29.9% right)
+  gsm8k_easy   by calls: 0: 88 (3.4% right) | 1: 230 (10.9% right) | 2: 1584 (27.0% right) | 3+: 450 (7.6% right)
+  python_math  by operations: 0: 93 (0.0% right) | 1: 2835 (63.5% right) | 2: 200 (14.0% right) | 3+: 37 (5.4% right) | not parsed: 35 (0.0% right)
+  mbpp_easy    1456 answers: right 2.7%, not parsed 15.4%
+
+counts written to results/final6/answer_length.json

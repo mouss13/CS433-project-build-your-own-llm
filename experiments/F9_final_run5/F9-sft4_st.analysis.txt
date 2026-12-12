@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:54:06,443 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:54:06,444 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b1_sft4_st with step 31
+2026-12-12 13:54:06,858 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b1_sft4_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 31.5% | calculator 92.5% (correct when used 34.1%) | '####' 94.5% | no answer 0.0% | copied from question 14.0% | hit 512 tokens 2.5% | looping 2.5% | mean 69 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 90
+      Q: 'What is 90 times 37?'
+      A: 'The number of times 37 is multiplied by 9, resulting in 90 * 9 = <|python_start|>90*9<|python_end|><|output_start|>810<|output_end|>810.\nThis is 90 times the sum of 37 and 9, resulting in 810 / 9 = <|python_start|>810/9<|python_end|><|output_start|>90.0<|output_end|>90.\n#### 90'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number of added products is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe total of products is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642 products.\n#### 642'
+gsm8k_easy: n=147 | correct 17.7% | calculator 96.6% (correct when used 18.3%) | '####' 99.3% | no answer 0.0% | copied from question 6.8% | hit 512 tokens 1.4% | looping 2.0% | mean 89 tokens
+  --- wrong [gsm8k_easy/873] expected 12 | extracted 187.200000000002
+      Q: 'David has $12.48 and wants to buy 16 bolts from a bin at the hardware store. Each bolt costs $0.03. How much money does David have left after paying for the bolts?'
+      A: 'The total amount of money David will have is $12.48 x 16 = $<|python_start|>12.48*16<|python_end|><|output_start|>199.68<|output_end|>199.68.\nHe will have $12.48 - $199.68 = $<|python_start|>12.48-199.68<|python_end|><|output_start|>-187.20000000000002<|output_end|>-187.200000000002.\n#### 187.200000000002'
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 200
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Since her bank account held $200 at the start of the week, and she received no other money into her bank account this week, her wage increased to $300+$200 = $<|python_start|>300+200<|python_end|><|output_start|>500<|output_end|>500.\nSince Sally’s wage was $500, and her weekly wage was $300, her withheld money was $500 - $300 = $<|python_start|>500-300<|python_end|><|output_start|>200<|output_end|>200.\n#### 200'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 84.6% | defines the required function 97.8% | mean 146 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n,divisor): \n    if (n % divisor == 0): \n        return 1\n    res = 1\n    while (res > 0): \n        for i in range(0, n): \n            if (res % i == 0): \n                res = i \n                break \n        if (res > 0): \n            l = i  \n            right = (res - 1) // divisor \n            left = ((res - 1) % divisor) \n            right = ((res - 1) % divisor) \n        return right \n    return res '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "def remove_splchar(string):\n  result = string.replace(' ','')\n  return result"
+python_math: n=200 | correct 62.0% | empty 0.0% | valid Python 100.0% | defines the required function 100.0% | mean 286 chars
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    kiwi = 163\n    kiwi_taken_hold = 24\n    \n    result = kiwi_taken_hold\n\n    return result'
+  --- wrong [python_math/FQAROK4eDjACnu2K] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nVincent had 39 toy. Christopher presented him some more. Now Vincent has 139 toy. How many did Christopher present him?'
+      program: 'def solution() -> int:\n    """\n    Vincent had 39 toy.\n    Christopher presented him some more.\n    Now Vincent has 139 toy.\n    How many did Christopher present him?\n    """\n    Vincent_toy = 39\n    Christopher_toy = 139\n    \n    Christopher_toy = Vincent_toy - Christopher_toy\n    \n    result = Christopher_toy\n\n    return result'

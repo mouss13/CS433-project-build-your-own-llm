@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:58:08,820 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:58:08,821 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft3_s with step 34
+2026-12-12 13:58:09,248 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft3_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 35.0% | calculator 89.0% (correct when used 39.3%) | '####' 94.0% | no answer 0.0% | copied from question 21.0% | hit 512 tokens 1.5% | looping 1.5% | mean 67 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 1
+      Q: 'What is 90 times 37?'
+      A: '```python\ndef 90 times 37?\n    """\n    result = 0\n    for i in range(90):\n        result += 1\n    return result\n```'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 126
+      Q: 'What is 126 plus 390?'
+      A: 'The number 126 is base number, so we add 390 to get 126.\nThe number 390 is also base, so we add 390 to get 126.\nTo get the number 126, we need to subtract 390 from 126, which gives us 126.\n#### 126'
+gsm8k_easy: n=147 | correct 17.0% | calculator 95.9% (correct when used 17.7%) | '####' 99.3% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 0.7% | looping 1.4% | mean 93 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 2220
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: "To account for the $420 she received this week, Sally has only $420 - $300 = $<|python_start|>420-300<|python_end|><|output_start|>120<|output_end|>120 left.\nSince her weekly wage is $300, with $120 of that left, her weekly wage is $300 * 7 = $<|python_start|>300*7<|python_end|><|output_start|>2100<|output_end|>2100.\nThus, there were $2100 + $120 = $<|python_start|>2100+120<|python_end|><|output_start|>2220<|output_end|>2220 dollars withheld from Sally's wage.\n#### 2220"
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 29
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'After adding the orange fish, twice the number of white fish, there were 2*3=<|python_start|>2*3<|python_end|><|output_start|>6<|output_end|>6 white fish.\nO were able to add 17 fish to the tank and find that he had twice as many orange fish, 2*6=<|python_start|>2*6<|python_end|><|output_start|>12<|output_end|>12 orange fish.\nSince Bob bought 12 more orange fish than white fish, he bought 12+17=<|python_start|>12+17<|python_end|><|output_start|>29<|output_end|>29 white fish.\n#### 29'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 86.8% | defines the required function 97.8% | mean 152 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(interval): \n\tdivisor = [0] * interval.size \n\tdivisor[0] = 1\n\tfor i in range(1, interval.size): \n\t\tif (interval[i] == interval[0]): \n\t\t\tdivisor[i] = i \n\treturnivor'
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar(text):\n return (re.sub('[\\w\\s]', '',text))"
+python_math: n=200 | correct 52.0% | empty 0.0% | valid Python 96.0% | defines the required function 100.0% | mean 301 chars
+  --- wrong [python_math/xqNHNf18thgykLAa] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nOra had 4 Book . He mince each Book into 17 slices . How many Book slices did Ora make?'
+      program: 'def solution() -> int:\n    """\n    Ora had 4 Book . He mince each Book into 17 slices                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            '
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    total_cherry = 211\n    george_cherry = 65\n    \n    george_cherry -= 6\n    \n    result = george_cherry\n\n    return result'

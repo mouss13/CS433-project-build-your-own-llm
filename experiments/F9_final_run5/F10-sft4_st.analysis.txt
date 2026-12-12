@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:59:53,115 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:59:53,117 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b2_sft4_st with step 31
+2026-12-12 13:59:53,540 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b2_sft4_st.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 47.0% | calculator 90.5% (correct when used 51.9%) | '####' 96.0% | no answer 0.0% | copied from question 12.5% | hit 512 tokens 1.0% | looping 0.5% | mean 59 tokens
+  --- wrong [arithmetic/2dm-1411] expected 3330 | extracted 27
+      Q: 'What is 90 times 37?'
+      A: 'Let 90 be the number of times 90 equals 60.\nThus, 60 divided by 90 is 60/90 = <|python_start|>60/90<|python_end|><|output_start|>0.6666666666666666<|output_end|>0.6666666666666666.\n#### <|python_start|>27'
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 1
+      Q: 'What is 126 plus 390?'
+      A: 'The 390 is + 126 because 390 divided by 390 equals <|python_start|>390/390<|python_end|><|output_start|>1.0<|output_end|>1.0.\n#### 1'
+gsm8k_easy: n=147 | correct 22.4% | calculator 98.6% (correct when used 22.8%) | '####' 100.0% | no answer 0.0% | copied from question 11.6% | hit 512 tokens 0.0% | looping 0.0% | mean 84 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 300
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'If $420 is $200, then $300 is $300-$420 = $<|python_start|>300-420<|python_end|><|output_start|>-120<|output_end|>-120\nSince Sally received no other money into her bank account this week, with $120 she received $420, $120-$420 = $<|python_start|>120-420<|python_end|><|output_start|>-300<|output_end|>-300\n#### 300'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 10
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob bought 3*2 = <|python_start|>3*2<|python_end|><|output_start|>6<|output_end|>6 orange fish.\nHe added 4 more orange fish, so he now has 6+4 = <|python_start|>6+4<|python_end|><|output_start|>10<|output_end|>10 white fish.\n#### 10'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 2.2% | empty 0.0% | valid Python 81.3% | defines the required function 96.7% | mean 195 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'import math \ndef find_Divisor(n): \n\tdivisor = math.sqrt(2 * math.pow(2,(n - 1)) - 1) \n\treturn round(divisor, 2) '
+  --- wrong [mbpp_easy/173] entry point 'remove_splchar'
+      Q: "Write a function to remove everything except alphanumeric characters from a string.\nYour code should pass this test:\nassert remove_splchar('python  @#&^%$*program123')==('pythonprogram123')"
+      program: "import re\ndef remove_splchar( string):\n for char in string:\n    return re.sub('[\\w\\s]+', '', char)"
+python_math: n=200 | correct 60.0% | empty 0.0% | valid Python 98.0% | defines the required function 100.0% | mean 291 chars
+  --- wrong [python_math/smjqv5PrRHuGja3W] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nCurtis had 211 cherry. George get hold of some cherry. Now Curtis has 65  cherry. How many did George get hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Curtis had 211 cherry.\n    George get hold of some cherry.\n    Now Curtis has 65  cherry.\n    How many did George get hold ofs?\n    """\n    cherry_curtis = 211\n    cherry_george = 65\n    \n    result = cherry_george - cherry_curtis\n    \n\n    return result'
+  --- wrong [python_math/x02HlXY83X1uOjmY] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBeverly had 118 banana. Barbara clasped some banana. Now Beverly has 20  banana. How many did Barbara claspeds?'
+      program: 'def solution() -> int:\n    """\n    Beverly had 118 banana.\n    Barbara clasped some banana.\n    Now Beverly has 20  banana.\n    How many did Barbara claspeds?\n    """\n    banana = 118\n    banana_clasped = 20\n    \n    result = banana_clasped - banana_clasped_newspapers(banana)\n\n    return result'

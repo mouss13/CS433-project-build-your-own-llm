@@ -1,0 +1,35 @@
+Autodetected device type: cuda
+2026-12-12 13:49:39,493 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-12 13:49:39,494 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /scratch/oghali/final6/chatsft_checkpoints/d12_final_b1_sft1_s with step 34
+2026-12-12 13:49:39,903 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+=== MATH (completions regenerated, saved to results/final6/b1_sft1_s.raw_math.jsonl; same verdict as the official run on 347/347) ===
+arithmetic: n=200 | correct 27.5% | calculator 79.5% (correct when used 32.7%) | '####' 86.5% | no answer 0.0% | copied from question 21.0% | hit 512 tokens 3.5% | looping 3.5% | mean 73 tokens
+  --- wrong [arithmetic/3da-1885] expected 516 | extracted 642
+      Q: 'What is 126 plus 390?'
+      A: 'The number is 126 + 390 = <|python_start|>126+390<|python_end|><|output_start|>516<|output_end|>516.\nThe number is 516 + 126 = <|python_start|>516+126<|python_end|><|output_start|>642<|output_end|>642.\n#### 642'
+  --- wrong [arithmetic/3ds-50] expected -489 | extracted 489
+      Q: 'What is 298 minus 787?'
+      A: '```python\n# 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489\nThe answer is: 489'
+gsm8k_easy: n=147 | correct 25.9% | calculator 93.9% (correct when used 27.5%) | '####' 98.6% | no answer 0.0% | copied from question 6.1% | hit 512 tokens 0.7% | looping 0.7% | mean 92 tokens
+  --- wrong [gsm8k_easy/653] expected 80 | extracted 500
+      Q: 'Sally has realized she did not receive a full wage this week. Her bank account, which held $200 at the start of the week, now holds $420. She has received no other money into her bank account this week. If her weekly wage should be $300, ho'
+      A: 'Sally has received no other money into her bank account this week, so her wage is $420 + $300 = $<|python_start|>420+300<|python_end|><|output_start|>720<|output_end|>720.\nSince her bank account now holds $200, this week’s wage is $720 + $200 = $<|python_start|>720+200<|python_end|><|output_start|>920<|output_end|>920.\nThus, $420 - $920 = $<|python_start|>420-920<|python_end|><|output_start|>-500<|output_end|>-500 that Sally had withheld from her wage.\n#### 500'
+  --- wrong [gsm8k_easy/783] expected 4 | extracted 2
+      Q: 'Bob had 7 fish in his ornamental fish pond. 3 were orange, and 4 were white. He decided he wanted to get some more, so he went to the pet store. He had a sales assistant at the pet shop dip out 17 fish out of a mixed tank of both white and '
+      A: 'Bob had 7 fish in his ornamental fish pond.\nHe then added 3 orange fish, so he had 7 + 3 = 10 fish in total.\nHe decided to get some more, so he bought 10 fish - 17 fish = 2 white fish.\n#### 2\nThe answer is: 2'
+
+=== CODE (programs of the official run, parsed, not executed) ===
+mbpp_easy: n=91 | correct 3.3% | empty 0.0% | valid Python 86.8% | defines the required function 97.8% | mean 223 chars
+  --- wrong [mbpp_easy/339] entry point 'find_Divisor'
+      Q: 'Write a python function to find the maximum occuring divisor in an interval.\nYour code should pass this test:\nassert find_Divisor(2,2) == 2'
+      program: 'def find_Divisor(n, occu):\n    if ( occu >= occu * 10):\n        return occu * 10\n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu == occu * 10):\n        return occu\n    \n    occu = occu * 10\n    \n    if ( occu'
+  --- wrong [mbpp_easy/127] entry point 'multiply_int'
+      Q: 'Write a function to multiply two integers.\nYour code should pass this test:\nassert multiply_int(10,20)==200'
+      program: 'def multiply_int(x,y):\n    tot = x * y\n    x = x * y / tot\n    return x,y'
+python_math: n=200 | correct 54.5% | empty 0.0% | valid Python 99.5% | defines the required function 100.0% | mean 293 chars
+  --- wrong [python_math/dYliK9JVJhRcFXeU] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nClifford had 163 kiwi. Joshua take hold of some kiwi. Now Clifford has 24  kiwi. How many did Joshua take hold ofs?'
+      program: 'def solution() -> int:\n    """\n    Clifford had 163 kiwi.\n    Joshua take hold of some kiwi.\n    Now Clifford has 24  kiwi.\n    How many did Joshua take hold ofs?\n    """\n    kiwis = 163\n    kiwis_taken_hold = 24\n    \n    result = kiwis_taken_hold\n\n    return result'
+  --- wrong [python_math/x02HlXY83X1uOjmY] entry point 'solution'
+      Q: 'Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nBeverly had 118 banana. Barbara clasped some banana. Now Beverly has 20  banana. How many did Barbara claspeds?'
+      program: 'def solution() -> int:\n    """\n    Beverly had 118 banana.\n    Barbara clasped some banana.\n    Now Beverly has 20  banana.\n    How many did Barbara claspeds?\n    """\n    banana = 118\n    clasped = 20\n    \n    result = clasped\n\n    return result'
