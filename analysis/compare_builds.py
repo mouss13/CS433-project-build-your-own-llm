@@ -37,7 +37,7 @@ def part_bounds(log_path, name, n_val):
     """[(input file number, first train row, end)] from the pipeline's lines in a job log. The first input file also gives the validation documents."""
     text = re.sub(r"\x1b\[[0-9;]*m", "", open(log_path, encoding="utf-8", errors="replace").read()).replace("\r", "\n")
     bounds, start = [], 0
-    for k, n, unique, contaminated in re.findall(rf"^\[{re.escape(name)}\] part (\d+)/(\d+): ([0-9,]+) unique documents, ([0-9,]+) contaminated", text, flags=re.M):
+    for k, _total, unique, contaminated in re.findall(rf"^\[{re.escape(name)}\] part (\d+)/(\d+): ([0-9,]+) unique documents, ([0-9,]+) contaminated", text, flags=re.M):
         kept = int(unique.replace(",", "")) - int(contaminated.replace(",", "")) - (n_val if int(k) == 1 else 0)
         bounds.append((int(k), start, start + kept))
         start += kept

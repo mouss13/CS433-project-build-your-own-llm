@@ -1,115 +1,163 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
-> **Repository of team Three Exaflops:** Oussama Ghali, Houssein Chebaane, Georgi Hrusanov. The next section
-> describes our submission. After it, the README of the course's starter kit is unchanged.
+> **Team Three Exaflops:** Oussama Ghali, Houssein Chebaane, Georgi Hrusanov. This first part of the README is ours:
+> what we built, how to run it and where everything is. After the line comes the README of the course's starter
+> kit, unchanged: it is the reference for the pipeline and the rules, and the "§" numbers below point to it.
 
-## Our submission
+## What we built
 
-| | |
-|---|---|
-| **Model** | The d12 of the baseline (architecture unchanged), pretrained on 50% FineWeb, 30% FineMath and 20% CodeParrot. SFT on every math and code source of the catalog, without general chat and without the backward questions of MetaMathQA, then a second SFT pass of 33 steps at half the default learning rate on short solutions: the GSM8K problems with one or two calculator calls. No RL. |
-| **Validation score** | 35.31 for the package (`python -m scripts.evaluate --submission`, one GPU). The script selected this checkpoint at 35.35, evaluated on four GPUs. |
-| **Compute** | C_total = 1.106e18 FLOPs, 36.9% of B: C_pretrain 34.1%, C_SFT 2.8%, C_RL 0. C_data = 0 (the selection filters use no model: a string test and a count of calculator calls). |
-| **Runner** | [`runs/experiment.sh`](runs/experiment.sh) |
-| **Report** | [`report/`](report/) (source, and the script that writes its numbers, tables and figures) |
+A small language model, trained from scratch within a budget of B = 3·10¹⁸ FLOPs, that solves easy math and Python
+problems. The score is the mean accuracy over the four subsets of the validation suite. We kept the model and the
+training code of the baseline and changed the data and the fine-tuning (SFT):
 
-### The SFT settings of 8 December
+| | Baseline of the starter kit | Our submission |
+|---|---|---|
+| **Model** | d12 Transformer (110M scaling parameters) | the same |
+| **Pretraining data** | web text (FineWeb) | 50% web text, 30% math pages (FineMath), 20% Python files (CodeParrot) |
+| **SFT** | GSM8K, MBPP, TinyGSM and general chat (SmolTalk) | every math and code source of the catalog, no general chat, MetaMathQA without its backward questions |
+| **Second SFT pass** | – | 33 steps at half the learning rate, on short solutions: GSM8K problems with one or two calculator calls |
+| **RL** | – | – (it did not help) |
+| **arithmetic / gsm8k_easy / python_math / mbpp_easy** | 3.5 / 4.1 / 22.5 / 0.0 | 65.0 / 19.7 / 51.0 / 5.5 |
+| **Validation score** | **7.52** (our run of it on the cluster) | **35.31** (the package, evaluated on one GPU) |
+| **Compute** | 35.2% of B | 36.9% of B (C_total = 1.106e18 FLOPs): pretraining 34.1%, SFT 2.8%, RL 0, C_data = 0 |
 
-The submission of 2 December (package score 27.37, commit `2099e35`) used all of MetaMathQA in the first SFT pass and
-4 passes over GSM8K in the second. Round 8 changed two things in [`runs/experiment.sh`](runs/experiment.sh):
+The report is in [`report/`](report/).
 
-- **First pass:** MetaMathQA without its backward questions ("unknown variable x", a third of the rows), dropped by
-  the selection filter [`my_filters.py`](my_filters.py) (`metamath_forward`, a string test, C_data = 0). Their
-  answer template ("To solve this problem, we need to determine the value of x") opened 96% of the arithmetic
-  answers after the first pass, and none after the filtered one.
-- **Second pass:** 12 and 16 passes over GSM8K (`g12`, `g16`), both at half the default learning rate, instead of 4
-  at the default rate and at half of it.
-
-On the two pretrained models of 2 December, with four SFT lineages each, the new settings average
-28.45 and 27.29 (`g12`) and 27.70 and 29.01 (`g16`), against 25.33 and 25.61 for
-the settings of 2 December; arithmetic goes from 24% to 44%. Most of the gain is there with the filter
-alone, and after it 4, 12 and 16 passes are not separated ([`experiments/F3_F4_round8/`](experiments/F3_F4_round8/)). One run of
-the new script from scratch then gave a package at 27.78, which replaced the one of 2 December by a rule written
-before the runs ([`experiments/PLAN.md`](experiments/PLAN.md), round 8). The settings were first tried on a d12
-pretrained on another machine (22.4 with the old settings, 30.4 with the new ones; all its runs are in
-[`experiments/G1_local_sft/`](experiments/G1_local_sft/)).
-
-### The second passes of 9 December: short solutions
-
-The evaluation holds the easy part of each task: one calculation, word problems of at most two steps, programs with
-one operation. 64% of the GSM8K solutions have three calculator calls or more, and the models of 8 December
-went on after the step that answers the question: 31.6% of their arithmetic answers were wrong although the first
-calculator call had returned the reference. Round 9 changed the two second passes of
-[`runs/experiment.sh`](runs/experiment.sh):
-
-- **`s`:** the GSM8K problems with one or two calculator calls, read 35 times (as many rows as 12 passes over all of
-  GSM8K). The selection filter `gsm8k_short` of [`my_filters.py`](my_filters.py) keeps them by counting the calls
-  (C_data = 0).
-- **`st`:** the same, with TinyGSM programs that have one arithmetic operation (filter `tinygsm_one_step`) in the
-  place of the first problems of TinyGSM.
-
-On the 16 first-pass checkpoints of four pretrained models, `s` is 2.37 points above the second pass of
-8 December (14 pairs of 16, p < 0.001) and `st` 1.31 (p = 0.012); the gain is on the word problems and on
-python_math ([`experiments/F3_F6_round9/`](experiments/F3_F6_round9/)). One run of the new script from scratch gave
-the package above, which replaced the one of 8 December (27.78) by a rule written before the runs
-([`experiments/PLAN.md`](experiments/PLAN.md), round 9). A further test with more one-call problems in the pass found
-nothing better ([`experiments/F3_F6_round10/`](experiments/F3_F6_round10/)).
-
-### Round 11 (10 to 12 December): weight averages, and the rest of the budget
-
-On the six d12 that have the passes `s` and `st`, the uniform average of the weights of the eight second-pass
-checkpoints of a model (`scripts/soup.py`) scored 2.23 points above the mean of the eight on average, above it on
-all six. A d12 pretrained 2.2 times longer and a d14, each at 74.9% of B, did not beat the two d12 of the script
-([`experiments/F3_F8_round11/`](experiments/F3_F8_round11/)). By the rule of the round, the script with these
-averages among its candidates (commit `39c0b1c`) ran once from scratch, on one GPU: on its two new d12 the averages
-scored 29.46 and 31.23, again above the mean of their checkpoints (+2.0 and +1.2), but its best candidate was a
-single checkpoint, and its package scored 34.38, under 35.31. The submission did not change, and [`runs/experiment.sh`](runs/experiment.sh) is again the script of
-the submission ([`experiments/F9_final_run5/`](experiments/F9_final_run5/)).
-
-### Reproduce it
+## Run it
 
 ```bash
-NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $NANOCHAT_BASE_DIR
+# 1. Install (Python >= 3.10, CUDA GPU). Or: pip install -r requirements.txt (the same packages, from uv.lock)
+uv sync --extra gpu && source .venv/bin/activate
+
+# 2. Check the install: the whole pipeline on a tiny model, on CPU or GPU, in about 10 minutes
+bash runs/smoke_cpu.sh
+
+# 3. Rebuild our submission from scratch, from the repository root, into an empty folder
+export NANOCHAT_BASE_DIR=/path/to/an/empty/folder      # data and checkpoints (default: ~/.cache/nanochat)
+NPROC=4 bash runs/experiment.sh                        # NPROC = number of GPUs
+
+# 4. Evaluate the package as the graders do (the last step of the runner does the same)
+python -m scripts.evaluate --submission submission/    # ends with "status: OK, within budget"
 ```
 
-- **Dependencies:** `uv sync --extra gpu` (§2), or `pip install -r requirements.txt`, the same packages exported
-  from `uv.lock` (PyTorch 2.9.1 for CUDA 12.8).
-- **What the script does.** It builds the eleven data sources and checks them, trains the tokenizer, and pretrains
-  the d12 twice with the same command. From each pretrained model it trains four SFT lineages: a first pass, then
-  two second passes from its checkpoint (`s` and `st`, both at half the default learning rate). It evaluates the
-  24 checkpoints on the validation suite and packages the best one. Everything it trains costs
-  2.817e18 FLOPs, 93.9% of B; the lineage of one checkpoint costs at most 36.9%.
-- **Time on four L40S GPUs:** about 1 h 15 min for the data build, then 2 h 30 min.
-- **What to expect from a new run.** Training on GPUs is not deterministic. We ran this script once from scratch:
-  it selected a checkpoint at 35.35, and on its two pretrained models the four lineages average
-  28.23 and 33.11 after `s`, 28.60 and 29.57 after `st`. On four pretrained models of
-  earlier runs the same second passes average 27.84 to 31.38 (`s`) and 27.06 to 29.46 (`st`).
-  The earlier versions of the script were run three times from scratch and selected 24.08, 27.88 and 29.04; the
-  later version with the weight averages ran once, on one GPU, and selected 34.38.
-- **Data fingerprints.** On a disk with large blocks, the standard pipeline writes one document of CodeParrot with
-  the text of another one, so the fingerprint of that source depends on the disk of the build: `e67c4bd81119…` on a
-  local disk (blocks of 4 KiB) and on our course disk, `00fd9e700dc9…` on our scratch disk (blocks of 4 MiB). The
-  counts are the same. [`scripts/check_data.py`](scripts/check_data.py) compares every built source with the record
-  of our builds ([`configs/data/experiment_fingerprints.json`](configs/data/experiment_fingerprints.json)) and
-  rebuilds a source that differs on the local disk, with the unchanged pipeline. The submitted model was trained
-  on the `e67c4bd81119…` build: its run built the data on the scratch disk of Kuma, then built CodeParrot again
-  on the local disk of the compute node. The course staff confirmed on 8 December that this is the fingerprint
-  to keep. The cause and its proof are in
-  [`experiments/F1_final_run/`](experiments/F1_final_run/).
+- **Time:** on four L40S GPUs, about 1 h 15 min to build the data, then 2 h 30 min.
+- **Output:** the evaluation of every checkpoint in `results/experiment/` (`selection.json` says which one won)
+  and the package in `submission/`.
+- **A smaller run:** `BASES=1 LINEAGES=1 bash runs/experiment.sh` pretrains one model and trains one SFT lineage.
+- **On the cluster:** [`slurm/README.md`](slurm/README.md).
+- **What to expect.** Training on GPUs is not deterministic, so a new run trains other models. We ran this script
+  once from scratch: it selected a checkpoint at 35.35, and on its two pretrained models the four lineages average
+  28.23 and 33.11 after `s`, 28.60 and 29.57 after `st`. On four pretrained models of earlier runs the same second
+  passes average 27.84 to 31.38 (`s`) and 27.06 to 29.46 (`st`).
 
-### Where things are
+## How `runs/experiment.sh` builds the model
+
+```
+1  data          build the 11 data sources with the standard pipeline; check them against our earlier builds
+2  tokenizer     the fixed tokenizer of the course
+3  pretraining   2 times: a d12, 2,520 steps on web text, math pages and Python code        34.1% of B each
+4  SFT           4 lineages from each pretrained model:
+                   first pass: math and code data, no general chat (about 175 steps)
+                   then two second passes from it, at half the learning rate, on short solutions:
+                     s    GSM8K problems with one or two calculator calls, MBPP, TinyGSM   (about 34 steps)
+                     st   the same, with TinyGSM programs of one operation               (about 32 steps)
+5  evaluation    the 24 checkpoints on the validation suite
+6  selection     the checkpoint with the best score
+7  packaging     make_submission, then the evaluation the graders run
+```
+
+Two runs of the same training command give different models, a few points apart. So the runner trains several
+and keeps the best checkpoint on the validation suite, which the rules allow (§4.3, §8). The budget counts only the
+lineage of the submitted checkpoint: 36.9% of B. Everything the script trains, 2.817e18 FLOPs (93.9% of B), fits
+in B as well.
+
+Our files that the runner reads:
+
+| Step | File | What it is |
+|---|---|---|
+| 1 | [`configs/data/experiment.json`](configs/data/experiment.json) | The data sources to build. |
+| 1 | [`my_filters.py`](my_filters.py) | The selection filters of three sources. They are string tests that keep or drop a document and never change it (no model, C_data = 0). |
+| 1 | [`scripts/check_data.py`](scripts/check_data.py), [`configs/data/experiment_fingerprints.json`](configs/data/experiment_fingerprints.json) | The check of the built data against our earlier builds (see [Data fingerprints](#data-fingerprints)). |
+| 3 | [`configs/mixtures/web_math_code.json`](configs/mixtures/web_math_code.json) | The pretraining mixture. |
+| 4 | the runner itself | The SFT mixtures are written in the `chat_sft` commands. |
+| 6 | [`scripts/select_checkpoint.py`](scripts/select_checkpoint.py) | Picks the checkpoint with the best validation score. |
+| 7 | [`configs/data/experiment_card.json`](configs/data/experiment_card.json) | The notes of the data card. |
+
+## What we changed, and the evidence
+
+We tested every change before it went into the runner, on several pretrained models. The decision rule was
+written in [`experiments/PLAN.md`](experiments/PLAN.md) before the runs. The whole story, round by round, is in
+[`experiments/README.md`](experiments/README.md).
+
+1. **SFT without general chat, on every math and code source.** On the same pretrained model the score goes from
+   7.52 (baseline) to 21.87. This is the largest gain of the project
+   ([`A_sft_sweep/`](experiments/A_sft_sweep/)).
+2. **Math and code in pretraining.** After the first SFT pass, the two d12 we pretrained on the mixture score above
+   each of the four d12 we pretrained on web text alone
+   ([`B_pretrain_mixtures/`](experiments/B_pretrain_mixtures/), [`B6_C5_round7/`](experiments/B6_C5_round7/)).
+3. **A short second SFT pass at half the learning rate.** It teaches the calculator again on bare arithmetic. At
+   half the default learning rate the gain is steadier from one pretrained model to the next
+   ([`B6_C5_round7/`](experiments/B6_C5_round7/)).
+4. **MetaMathQA without its backward questions** (filter `metamath_forward`). A third of MetaMathQA asks for "the
+   value of unknown variable x", and its answer template opened 96% of the arithmetic answers. Dropping these
+   questions gives most of the gain of round 8: 2.08 of 2.40 points, over two pretrained models
+   ([`F3_F4_round8/`](experiments/F3_F4_round8/)).
+5. **Short solutions in the second pass** (filters `gsm8k_short` and `tinygsm_one_step`). The validation suite
+   holds the easy part of each task, but 64% of the GSM8K solutions have three calculator calls or more, and the
+   models went on after the step that answers the question. On 16 first-pass checkpoints, `s` gains 2.37 points
+   (p < 0.001) and `st` 1.31 (p = 0.012) ([`F3_F6_round9/`](experiments/F3_F6_round9/)).
+
+What we tried and dropped:
+
+- **RL** (the fixed stage of the course): no gain ([`A9_rl_test/`](experiments/A9_rl_test/),
+  [`A17_rl_on_A10/`](experiments/A17_rl_on_A10/)).
+- **A larger model or a longer pretraining** at 74.9% of B: neither a d14 nor a d12 trained 2.2 times longer
+  beat our d12 ([`C1_d14_candidate/`](experiments/C1_d14_candidate/), [`F3_F8_round11/`](experiments/F3_F8_round11/)).
+- **More one-step problems in the second pass:** level or lower ([`F3_F6_round10/`](experiments/F3_F6_round10/)).
+- **Averaging the weights of the second-pass checkpoints:** 2.23 points above the mean of the checkpoints it
+  averages. But in a full run of the script a single checkpoint still won, and its package scored 34.38, under
+  35.31 ([`F3_F8_round11/`](experiments/F3_F8_round11/), [`F9_final_run5/`](experiments/F9_final_run5/)).
+
+How the submission changed. Each replacement followed a rule written before the run:
+
+| Date | The runner | Package score | Run |
+|---|---|---|---|
+| 2 Dec | first version | 27.37 | [`F3_final_run2/`](experiments/F3_final_run2/) |
+| 8 Dec | + MetaMathQA without its backward questions, more GSM8K in the second pass | 27.78 | [`F5_final_run3/`](experiments/F5_final_run3/) |
+| 9 Dec | + second passes on short solutions | **35.31: the submission** | [`F7_final_run4/`](experiments/F7_final_run4/) |
+| 12 Dec | + weight averages | 34.38: not submitted | [`F9_final_run5/`](experiments/F9_final_run5/) |
+
+`runs/experiment.sh` is the runner of 9 Dec, byte for byte the copy in the package. The first final run (1 Dec,
+[`F1_final_run/`](experiments/F1_final_run/)) was not submitted, because of the data fingerprint below.
+
+## Where things are
 
 | Path | What it holds |
 |---|---|
-| [`experiments/PLAN.md`](experiments/PLAN.md) | The hypothesis of every round and the rule of every decision, written before the runs. |
-| [`experiments/LOG.md`](experiments/LOG.md) | Every run with its scores and its FLOPs: 582 evaluated runs, 4.055e19 FLOPs of exploration (13.5 times B). |
-| `experiments/<round>/` | The result files, error analyses and findings of each round. [`F7_final_run4/`](experiments/F7_final_run4/) is the run of the submission, with the data card and the data manifest of the package. |
-| [`analysis/`](analysis/) | Error analysis, the exact tests of the report, the comparison of two data builds and the replay of the pipeline's temporary file. |
-| [`runs/`](runs/), [`slurm/`](slurm/) | The scripts of every round and the jobs that ran them on the cluster. |
-| [`configs/`](configs/) | The data config, the pretraining mixtures and the record of the data fingerprints. |
-| [`report/`](report/) | The report. `python report/make_assets.py` rebuilds its numbers, tables and figures from `experiments/`. |
+| [`runs/experiment.sh`](runs/experiment.sh) | Our runner. **Start here.** |
+| [`my_filters.py`](my_filters.py) | The selection filters of our data. |
+| [`configs/`](configs/README.md) | Data configs, pretraining mixtures, the record of our data builds. |
+| [`scripts/check_data.py`](scripts/check_data.py), [`select_checkpoint.py`](scripts/select_checkpoint.py), [`soup.py`](scripts/soup.py) | Our three scripts: check the built data, choose the checkpoint, average the weights of checkpoints. |
+| [`experiments/`](experiments/README.md) | Every result, round by round, with the plan and the log of all runs. |
+| [`analysis/`](analysis/README.md) | Tools to read the results: error analysis, exact statistical tests. |
+| [`runs/`](runs/README.md), [`slurm/`](slurm/README.md) | The scripts of the past rounds and the jobs that ran them on the cluster. |
+| [`report/`](report/) | The report. `python report/make_assets.py` writes its numbers, tables and figures from `experiments/`. |
+| `nanochat/`, `scripts/`, `tasks/`, `solvers/`, `data/val/` | The starter kit (§10). |
 
-### The submission checklist of §9
+## Data fingerprints
+
+The graders rebuild every data source and compare its fingerprint with the one in our package. On a disk with large
+blocks, the standard pipeline writes one document of CodeParrot with the text of another one, so the fingerprint of
+that source depends on the disk of the build: `e67c4bd81119…` on a local disk (blocks of 4 KiB) and on our course
+disk, `00fd9e700dc9…` on our scratch disk (blocks of 4 MiB). The counts are the same.
+[`scripts/check_data.py`](scripts/check_data.py) compares every built source with the record of our builds
+([`configs/data/experiment_fingerprints.json`](configs/data/experiment_fingerprints.json)) and rebuilds a source
+that differs on the local disk, with the unchanged pipeline. The submitted model was trained on the
+`e67c4bd81119…` build: its run built the data on the scratch disk of Kuma, then built CodeParrot again on the local
+disk of the compute node. The course staff confirmed on 8 December that this is the fingerprint to keep. The cause
+and its proof are in [`experiments/F1_final_run/`](experiments/F1_final_run/).
+
+## The submission checklist of §9
 
 - **`python -m scripts.evaluate --submission <package>`** ends with `status: OK, within budget`
   ([`experiments/F7_final_run4/package_eval.json`](experiments/F7_final_run4/package_eval.json)).
@@ -121,8 +169,8 @@ NPROC=4 bash runs/experiment.sh        # from the repository root, on an empty $
   and a later version with the weight averages once.
 - **No fixed file of §7 is changed.** Apart from this section of the README, the repository only adds files to
   the starter kit: `analysis/`, `experiments/`, `report/`, `slurm/`, three scripts (`scripts/check_data.py`,
-  `scripts/select_checkpoint.py`, `scripts/soup.py`), our runners in `runs/`, our configs in `configs/`, the
-  selection filters of `my_filters.py` and `requirements.txt`.
+  `scripts/select_checkpoint.py`, `scripts/soup.py`), our runners and their README in `runs/`, our configs and
+  their README in `configs/`, the selection filters of `my_filters.py` and `requirements.txt`.
 
 ---
 
