@@ -46,6 +46,23 @@ scancel <jobid>                                                                 
 
 [`setup.sbatch`](setup.sbatch) is the one-off job that built the data, the tokenizer and the RL problems (40 minutes).
 
+## The files
+
+| File | What it does | Results |
+|---|---|---|
+| [`run.sbatch`](run.sbatch) | The wrapper of every job: sets the environment, then runs the command it is given. | – |
+| [`rehearsal.sh`](rehearsal.sh) | Runs [`runs/experiment.sh`](../runs/experiment.sh) from scratch on an empty folder: the rehearsals and every final run. | `C2`, `C3`, `F1`, `F3`, `F5`, `F7`, `F9` |
+| [`setup.sbatch`](setup.sbatch) | The first job: data, tokenizer, RL problems and a speed test. | [`E1_cluster_setup/`](../experiments/E1_cluster_setup/) |
+| [`stage1.sh`](stage1.sh) | The baseline, then the first SFT sweep (A1 to A8). | `E2`, [`A_sft_sweep/`](../experiments/A_sft_sweep/) |
+| [`round3.sh`](round3.sh) to [`round6.sh`](round6.sh) | Rounds 3 to 6: SFT variants, RL, pretraining mixtures, repeats. | [`A_sft_sweep/`](../experiments/A_sft_sweep/), [`A17_rl_on_A10/`](../experiments/A17_rl_on_A10/), [`B_pretrain_mixtures/`](../experiments/B_pretrain_mixtures/) |
+| [`c1.sh`](c1.sh) | The d14 candidate. | [`C1_d14_candidate/`](../experiments/C1_d14_candidate/) |
+| [`round7.sh`](round7.sh) | Round 7. | [`B6_C5_round7/`](../experiments/B6_C5_round7/) |
+| [`paired.sh`](paired.sh) | Round 8. | [`F3_F4_round8/`](../experiments/F3_F4_round8/) |
+| [`short.sh`](short.sh) | Rounds 9 and 10. | [`F3_F6_round9/`](../experiments/F3_F6_round9/), [`F3_F6_round10/`](../experiments/F3_F6_round10/) |
+| [`round11.sh`](round11.sh) | Round 11. | [`F3_F8_round11/`](../experiments/F3_F8_round11/) |
+
+The folders of the results are described in [`experiments/README.md`](../experiments/README.md).
+
 ## First-time setup of a clone
 
 ```bash
